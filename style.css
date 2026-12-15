@@ -394,9 +394,13 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .paris .selection-bar{display:none}
 }
 .paris #menuDialog #catalogThemeToggle{display:flex;margin:0 0 16px}
-.paris .whatsapp-quick{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;background:#157c51;color:white;border-radius:50%}
-.whatsapp-quick svg{width:24px;height:24px}
-.whatsapp-quick span{display:none}
+@media(max-width:760px){
+ body.paris .header-contact.whatsapp-floating{
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  right:12px;width:48px;height:48px;min-height:48px
+ }
+ .paris .whatsapp-floating svg{width:26px;height:26px}
+}
 .paris .results-row .sort{margin-left:auto}
 .paris .catalog-tools:has(#searchPanel:not([hidden])) #searchArea{grid-row:1}
 .paris #portraits button:focus-visible{outline-offset:-1px}
