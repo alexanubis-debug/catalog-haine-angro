@@ -432,3 +432,76 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .campaign-photo .photo{animation:appear .38s ease-out}
  @keyframes appear{from{opacity:.35}to{opacity:1}}
 }
+
+/* Coș și trimitere pe WhatsApp */
+.paris .product-tile button.selection-toggle,.paris .detail-info button.selection-toggle{
+ width:100%;display:flex;align-items:center;justify-content:center;min-height:46px;
+ font:600 14px Arial;letter-spacing:0;border:1px solid var(--ink);border-radius:8px;
+ background:var(--ink);color:var(--surface);padding:10px 6px
+}
+.paris .product-tile button.selection-toggle.added,.paris .detail-info button.selection-toggle.added{
+ background:var(--paper);color:var(--ink);border-color:var(--accent)
+}
+.paris button.selection-toggle:hover{box-shadow:0 2px 8px #0002}
+.paris #reviewSelection{background:var(--ink);color:var(--surface)}
+.paris #selectionDialog{
+ --pad:22px;padding:0 var(--pad);background:var(--surface);color:var(--ink);
+ scroll-padding-block:82px 120px;overscroll-behavior:contain
+}
+.cart-top,.cart-bottom{
+ position:sticky;z-index:3;display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px var(--pad);margin-inline:calc(-1 * var(--pad));background:var(--surface)
+}
+.cart-top{top:0;border-bottom:1px solid var(--line)}
+.cart-bottom{bottom:0;border-top:1px solid var(--line);box-shadow:0 -4px 12px #291b1008}
+#selectionTitle{font:normal 30px Georgia,serif;margin:0}
+#selectionClose{margin:0;font:14px Arial;min-height:44px;color:inherit;background:transparent}
+#selectionDialog .selection-intro{margin:14px 0 0}
+#selectionDialog #selectionList{margin:0}
+#selectionList li{padding-block:18px}
+#selectionList .selection-photo,#selectionList .selection-photo .photo{width:64px;height:85px}
+#selectionDialog #selectionList li{grid-template-columns:64px minmax(0,1fr) auto}
+#selectionList .remove-product,#selectionClear{color:var(--accent);text-decoration:underline}
+#selectionList .color-order-hint{margin-bottom:8px;color:inherit}
+#selectionList .color-option[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);box-shadow:none}
+#selectionList .chosen-quantities{display:grid;gap:6px;margin:6px 0 0}
+#selectionList .chosen-quantities:empty{display:none}
+#selectionList .chosen-quantity{display:grid;grid-template-columns:minmax(0,1fr) 44px 62px 44px;gap:4px;padding:5px 6px 5px 12px;background:var(--paper);border:0}
+#selectionList .chosen-quantity button{border:1px solid var(--line);border-radius:50%;font:22px Arial;background:var(--surface);color:var(--ink);height:44px}
+#selectionList .chosen-quantity button:disabled{opacity:.42;cursor:default}
+#selectionList .chosen-quantity input{width:100%;text-align:center;appearance:textfield;padding-inline:2px;background:var(--surface)}
+.chosen-quantity input::-webkit-inner-spin-button,.chosen-quantity input::-webkit-outer-spin-button{appearance:none;margin:0}
+#selectionList .cart-error{margin:8px 0 0;font:600 14px/1.45 Arial;color:#a23a23}
+[data-theme=dark] #selectionList .cart-error{color:#ffb898}
+#selectionDialog .order-pdf{border:0;margin:0;padding-top:20px}
+#selectionDialog .order-pdf h3{font:24px Georgia,serif}
+#selectionDialog .order-customer-fields{margin:0}
+#selectionDialog .order-customer-fields label{min-width:0}
+#selectionDialog .order-link-note{color:inherit;opacity:.82}
+#orderPdfStatus:empty{display:none}
+#selectionClear{margin:5px auto 10px}
+#cartTotal{font-size:15px}
+#selectionDialog #orderPdfCreate{margin:0;width:auto;border-radius:12px;background:#126642;color:#fff;font-weight:bold;padding:14px 22px}
+#orderRecipientList .order-contact-link{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px}
+#orderRecipientList .order-contact-link span{grid-row:2}
+#orderRecipientList .order-contact-link:after{content:"WhatsApp →";grid-area:1/2/3/3;color:var(--accent);font-size:14px}
+@media(max-width:760px){
+ .paris.has-selection{padding-bottom:calc(145px + env(safe-area-inset-bottom))}
+ .paris.has-selection #selectionBar:not([hidden]){
+  display:block;bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:72px;
+  padding:0;background:transparent;box-shadow:none;border:0
+ }
+ #selectionBar #reviewSelection{width:100%;min-height:48px;box-shadow:0 3px 14px #0003}
+ .paris #selectionDialog{--pad:15px;width:100%;max-width:100%;max-height:96dvh;border-radius:18px 18px 0 0;margin:auto auto 0}
+ .cart-bottom{flex-direction:column;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+ #selectionDialog #orderPdfCreate{width:100%}
+ #selectionTitle{font-size:26px}
+ .paris .product-tile button.selection-toggle{font-size:13px}
+}
+#contactCart:not([hidden]){display:block;width:100%;margin:16px 0;padding:14px 8px;background:#126642;color:#fff;border:0;border-radius:12px;font:600 15px Arial;cursor:pointer}
+#selectionDialog input{scroll-margin-block:16px}
+#selectionDialog .cart-top .selection-close{flex:none}
+@media(max-height:500px){
+ #selectionDialog .cart-top{position:static}
+ #selectionDialog .cart-bottom{position:static}
+}

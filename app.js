@@ -239,7 +239,7 @@ function addPhotoControls(tile,card,p){
 function productCard(p,priority=false){
  const card=el('button',null,'product');card.type='button';card.dataset.code=p.code;card.setAttribute('aria-label','Deschide '+p.name+' '+p.code);
  const body=el('span',null,'card-info'),bottom=el('span',null,'card-bottom'),arrow=el('span',null,'arrow');arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
- bottom.append(el('span','Cere preț','details-label'),arrow);
+ bottom.append(el('span','Vezi detalii','details-label'),arrow);
  body.append(el('span',(p.internalCode?'Cod intern: ':'')+p.code,'code'),el('span',p.name,'name'),el('span',p.colors.length===1?'1 culoare':p.colors.length+' culori','color-count'));if(p.sizes?.length)body.append(el('span',(p.sizes.includes('TU')?'':'Mărimi: ')+sizeText(p),'card-sizes'));body.append(bottom);
  if(isNewProduct(p))card.append(el('span','NEW','new-badge'));
  const image=photo(p,p.image,'card');if(priority){image.loading='eager';image.fetchPriority='high';}
@@ -319,6 +319,9 @@ const whatsappDialog=$('#whatsappDialog');
 function productLink(product){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('produs',product.code);return url.href;}
 function priceInquiryMessage(product){return 'Bună! Aș dori prețul pentru modelul '+product.code+' – '+product.name+'. Îmi confirmați și disponibilitatea și condițiile pentru angro?\n'+productLink(product);}
 function openWhatsApp(product,customMessage){
+ const cart=$('#contactCart');
+ cart.hidden=!!product||!selectedCodes.size;
+ cart.textContent='Continuă comanda ('+selectedCodes.size+') →';
  let message=customMessage||(Array.isArray(product)?selectionMessage(product):product?priceInquiryMessage(product):'Bună! Mă interesează produsele din catalogul AJ Paris Fashion.');
  if(product&&!Array.isArray(product)&&!message.includes(productLink(product)))message+='\n'+productLink(product);
  whatsappDialog.querySelectorAll('.contact-list a').forEach(link=>{link.href='https://wa.me/'+link.dataset.phone+'?text='+encodeURIComponent(message);});
@@ -326,6 +329,10 @@ function openWhatsApp(product,customMessage){
  whatsappDialog.showModal();document.body.style.overflow='hidden';
 }
 $('.header-contact').onclick=event=>{event.preventDefault();openWhatsApp();};
+$('#contactCart').onclick=()=>{
+ whatsappDialog.close();
+ $('#reviewSelection').click();
+};
 $('#whatsappClose').onclick=()=>whatsappDialog.close();
 whatsappDialog.addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';});
 whatsappDialog.addEventListener('click',event=>{if(event.target===whatsappDialog){const r=whatsappDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)whatsappDialog.close();}});
@@ -364,7 +371,13 @@ function cleanRequestLine(product,line={}){
  const quantity=String(line?.quantity??'');
  return {image:[product.image,...(product.images||[])].includes(line?.image)?line.image:product.image,color:product.colors.includes(line?.color)?line.color:(line?.color===undefined&&product.colors.length===1?product.colors[0]:''),size:product.sizes?.length?(product.sizes.includes(line?.size)?line.size:(line?.size===undefined&&product.sizes.length===1?product.sizes[0]:'')):String(line?.size??'').replace(/[\r\n\t]+/g,' ').slice(0,40),quantity:quantity&&Number.isSafeInteger(Number(quantity))&&Number(quantity)>0?String(Number(quantity)):''};
 }
-function requestLines(product){if(!requestDetails.has(product.code))requestDetails.set(product.code,[cleanRequestLine(product)]);return requestDetails.get(product.code);}
+function requestLines(product){
+ if(!requestDetails.has(product.code)){
+  const single=product.colors.length===1 && !(product.sizes?.length>1);
+  requestDetails.set(product.code,[cleanRequestLine(product,{quantity:single?'1':''})]);
+ }
+ return requestDetails.get(product.code);
+}
 function persistSelection(){
  window.invalidateOrderPdf?.();
  try{sessionStorage.setItem('ajparis-selection',JSON.stringify([...selectedCodes]));sessionStorage.setItem('ajparis-request-details',JSON.stringify(Object.fromEntries([...selectedCodes].map(code=>[code,requestDetails.get(code)||[]]))));}catch{}
@@ -375,15 +388,29 @@ function restoreSelection(){
  for(const product of selectedProducts()){const lines=details?.[product.code];requestDetails.set(product.code,Array.isArray(lines)&&lines.length?lines.map(line=>cleanRequestLine(product,line)):[cleanRequestLine(product)]);}
 }
 function selectedProducts(){return [...selectedCodes].map(code=>catalog.products.find(p=>p.code===code)).filter(Boolean);}
+function syncCartButton(button){
+ const code=button.dataset.selectCode,added=selectedCodes.has(code);
+ button.classList.toggle('added',added);
+ button.textContent=added?'✓ Vezi coșul':'+ Adaugă în coș';
+ button.setAttribute('aria-label',button.textContent+' · '+code);
+}
 function selectionControl(product){
- const label=el('label',null,'selection-toggle'),input=el('input'),text=el('span',selectedCodes.has(product.code)?'Selectat':'Selectează');
- input.type='checkbox';input.dataset.selectCode=product.code;input.checked=selectedCodes.has(product.code);input.setAttribute('aria-label','Selectează '+product.name+' '+product.code);
- input.onchange=()=>{if(input.checked)selectedCodes.add(product.code);else{selectedCodes.delete(product.code);requestDetails.delete(product.code);}updateSelection();$('#selectionStatus').textContent=(input.checked?'Adăugat: ':'Eliminat: ')+product.code+'. '+selectedCodes.size+' modele selectate.';};
- label.append(input,text);return label;
+ const button=el('button',null,'selection-toggle');
+ button.type='button';
+ button.dataset.selectCode=product.code;
+ syncCartButton(button);
+ button.onclick=()=>{
+  if(selectedCodes.has(product.code)){$('#reviewSelection').click();return;}
+  selectedCodes.add(product.code);
+  updateSelection();
+  $('#selectionStatus').textContent=product.code+' a fost adăugat în coș.';
+ };
+ return button;
 }
 function updateSelection(){
- for(const product of selectedProducts())requestLines(product);persistSelection();
- document.querySelectorAll('[data-select-code]').forEach(input=>{input.checked=selectedCodes.has(input.dataset.selectCode);input.nextElementSibling.textContent=input.checked?'Selectat':'Selectează';});
+ for(const product of selectedProducts())requestLines(product);
+ persistSelection();
+ document.querySelectorAll('[data-select-code]').forEach(syncCartButton);
  for(const id of ['#headerBag','#dockBag'])$(id).dataset.count=selectedCodes.size||'';
  $('#bagHint').hidden=true;
  $('#selectionBar').hidden=!selectedCodes.size;$('#selectionCount').textContent=selectedCodes.size;document.body.classList.toggle('has-selection',!!selectedCodes.size);
@@ -391,17 +418,21 @@ function updateSelection(){
 }
 function renderSelection(){
  $('#selectionList').replaceChildren(...selectedProducts().map(product=>{
-  const row=el('li'),text=el('div'),remove=el('button','Elimină');remove.type='button';remove.className='remove-product';remove.setAttribute('aria-label','Elimină '+product.code+' din selecție');
+  const row=el('li'),text=el('div'),remove=el('button','Elimină');row.dataset.code=product.code;remove.type='button';remove.className='remove-product';remove.setAttribute('aria-label','Elimină '+product.code+' din selecție');
   const preview=el('button',null,'selection-photo');preview.type='button';preview.setAttribute('aria-label','Vezi modelul și culorile: '+product.name+' · '+product.code);preview.title='Vezi modelul și culorile';preview.setAttribute('aria-haspopup','dialog');preview.setAttribute('aria-controls','photoViewer');
   const icon=el('span','⌕','selection-photo-icon');icon.setAttribute('aria-hidden','true');preview.append(photo(product,product.image,'thumb'),icon);preview.onclick=()=>openPhotoViewer(product,product.image,preview);
   text.append(el('strong',product.code),el('span',product.name));row.append(preview,text,remove,requestEditor(product));
   remove.onclick=()=>{const index=[...$('#selectionList').children].indexOf(row);selectedCodes.delete(product.code);requestDetails.delete(product.code);updateSelection();$('#selectionStatus').textContent='Eliminat: '+product.code+'. '+selectedCodes.size+' modele selectate.';if($('#selectionDialog').open){const buttons=$('#selectionList').querySelectorAll('.remove-product');(buttons[Math.min(index,buttons.length-1)]||$('#selectionSend')).focus();}};return row;
  }));
+ updateCartTotal();
 }
-$('#reviewSelection').onclick=()=>{if(!selectedCodes.size)return;renderSelection();$('#selectionDialog').showModal();document.body.style.overflow='hidden';};
-$('#selectionClose').onclick=()=>$('#selectionDialog').close();
+$('#reviewSelection').onclick=()=>{if(!selectedCodes.size)return;renderSelection();$('#selectionDialog').showModal();$('#selectionDialog').scrollTop=0;document.body.style.overflow='hidden';};
+$('#selectionClose').onclick=()=>{
+ $('#selectionDialog').close();
+ if($('#detail').open)$('#detail').close();
+};
 $('#selectionDialog').addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';if(!selectedCodes.size)$('#searchToggle').focus({preventScroll:true});});
-$('#selectionClear').onclick=()=>{selectedCodes.clear();requestDetails.clear();updateSelection();$('#selectionStatus').textContent='Selecția a fost golită.';};
+$('#selectionClear').onclick=()=>{if(!confirm('Elimini toate produsele din coș?'))return;selectedCodes.clear();requestDetails.clear();updateSelection();$('#selectionStatus').textContent='Selecția a fost golită.';};
 $('#selectionSend').onclick=()=>{const products=selectedProducts();if(products.length&&validateRequest())openWhatsApp(products);};
 
 // The viewer enlarges the original file and preserves left/right studio frames.
@@ -478,29 +509,121 @@ function orderRequestLines(product){
  });
  return [...groups.values(),...invalid].sort((a,b)=>product.colors.indexOf(a.color)-product.colors.indexOf(b.color));
 }
+function updateCartTotal(){
+ const items=selectedProducts();
+ const pieces=items.flatMap(orderRequestLines).reduce((sum,line)=>{
+  const qty=Number(line.quantity);
+  return Number.isSafeInteger(qty)&&qty>0 ? sum+qty : sum;
+ },0);
+ $('#cartTotal').textContent=items.length+(items.length===1?' model':' modele')+' · '+pieces+(pieces===1?' bucată':' bucăți');
+}
 function requestEditor(product){
  const editor=el('div',null,'request-editor compact-color-editor'),options=el('div',null,'color-options'),quantities=el('div',null,'chosen-quantities');
- options.setAttribute('role','group');options.setAttribute('aria-label','Alege culorile pentru '+product.code);
+ const colors=product.colors.length?product.colors:[''];
+ const sizes=product.sizes?.length?product.sizes:[''];
+ const multiple=sizes.length>1;
+ const hint=el('p',multiple?'Alege culoarea și cantitatea pe mărime.':'Alege una sau mai multe culori.','color-order-hint');
+ const error=el('p',null,'cart-error');
+ error.hidden=true;
+ error.setAttribute('role','alert');
+ options.setAttribute('role','group');
+ options.setAttribute('aria-label','Culori pentru '+product.code);
+ function save(){
+  error.hidden=true;
+  persistSelection();
+  updateCartTotal();
+ }
  function draw(){
-  options.replaceChildren();quantities.replaceChildren();
-  for(const color of product.colors.length?product.colors:['De confirmat']){
-   const matches=requestLines(product).filter(l=>l.color===color||(product.colors.length<=1&&!l.color)),active=matches.length>0&&(matches.some(l=>l.quantity)||matches.some(l=>l.color));
-   const button=el('button',color,'color-option');button.type='button';button.setAttribute('aria-pressed',String(!!active));
-   button.onclick=()=>{const lines=requestLines(product).filter(l=>l.color!==color&&l.color);if(!active)lines.push(cleanRequestLine(product,{color:product.colors.length?color:'',quantity:'1'}));requestDetails.set(product.code,lines);persistSelection();draw();if(!active)quantities.querySelector('input[data-request-color="'+CSS.escape(color)+'"]')?.focus();};options.append(button);
+  options.replaceChildren();
+  quantities.replaceChildren();
+  for(const color of colors){
+   const lines=requestLines(product);
+   const active=colors.length===1||lines.some(l=>l.color===color);
+   if(colors.length>1){
+    const button=el('button',(active?'✓ ':'')+color,'color-option');
+    button.type='button';
+    button.setAttribute('aria-pressed',String(active));
+    button.onclick=()=>{
+     const next=requestLines(product).filter(l=>l.color&&l.color!==color);
+     if(!active)next.push(cleanRequestLine(product,{color,quantity:multiple?'':'1'}));
+     requestDetails.set(product.code,next);
+     draw();save();
+     options.children[colors.indexOf(color)].focus({preventScroll:true});
+    };
+    options.append(button);
+   }
    if(!active)continue;
-   const row=el('label',null,'chosen-quantity'),input=el('input');input.type='number';input.min='1';input.step='1';input.inputMode='numeric';input.value=matches.reduce((n,l)=>n+Number(l.quantity||0),0)||'';input.placeholder='Cant.';input.dataset.requestField='quantity';input.dataset.requestCode=product.code;input.dataset.requestColor=color;input.setAttribute('aria-label','Cantitate '+color+' pentru '+product.code);
-   row.append(el('span',color),input);quantities.append(row);
-   input.oninput=()=>{input.setCustomValidity('');const lines=requestLines(product).filter(l=>l.color!==color&&l.color),line={...matches[0],color:product.colors.length?color:'',quantity:input.value};lines.push(line);requestDetails.set(product.code,lines);persistSelection();};
+   // Keep previously saved quantities without a size visible until edited.
+   const hasUnspecified=multiple&&lines.some(line=>line.color===color&&!line.size&&Number(line.quantity)>0);
+   const available=hasUnspecified?['',...sizes]:sizes;
+   for(const size of available){
+    const label=[color||'Cantitate',size||(multiple?'Mărime de confirmat':'')].filter(Boolean).join(' · ');
+    const row=el('div',null,'chosen-quantity'),input=el('input');
+    const minus=el('button','−'),plus=el('button','+');
+    const matches=lines.filter(l=>l.color===color&&l.size===size);
+    input.type='number';input.min=multiple?'0':'1';input.step='1';input.inputMode='numeric';
+    input.value=matches.reduce((n,l)=>n+Number(l.quantity||0),0)||'';
+    input.placeholder=multiple?'0':'Cant.';
+    input.dataset.requestField='quantity';
+    input.dataset.requestCode=product.code;
+    input.dataset.requestColor=color;
+    input.setAttribute('aria-label','Cantitate '+label+' pentru '+product.code);
+    function sync(){
+     minus.disabled=Number(input.value)<=Number(input.min);
+    }
+    input.oninput=()=>{
+     const remaining=requestLines(product).filter(l=>l.color!==color||l.size!==size);
+     remaining.push({...cleanRequestLine(product,{color,size,image:matches[0]?.image}),quantity:input.value});
+     requestDetails.set(product.code,remaining);
+     sync();save();
+    };
+    for(const [button,delta] of [[minus,-1],[plus,1]]){
+     button.type='button';
+     button.setAttribute('aria-label',(delta>0?'Adaugă':'Scade')+' o bucată · '+label+' · '+product.code);
+     button.onclick=()=>{
+      input.value=String(Math.max(Number(input.min),Math.floor(Number(input.value))+delta));
+      input.oninput();
+     };
+    }
+    sync();
+    row.append(el('span',label),minus,input,plus);
+    quantities.append(row);
+   }
   }
  }
- editor.append(el('p','Alege culorile, apoi cantitatea.','color-order-hint'),options,quantities);draw();return editor;
+ if(colors.length>1)editor.append(hint,options);
+ else if(multiple)editor.append(el('p','Adaugă cantitatea pentru fiecare mărime dorită.','color-order-hint'));
+ editor.append(quantities,error);
+ draw();
+ return editor;
 }
 
 function validateRequest(){
- for(const input of $('#selectionList').querySelectorAll('input')){
-  input.setCustomValidity('');
-  if(input.dataset.requestField==='quantity'&&input.value&&(!Number.isSafeInteger(Number(input.value))||Number(input.value)<0))input.setCustomValidity('Introdu o cantitate întreagă pozitivă sau lasă câmpul necompletat.');
-  if(!input.reportValidity())return false;
+ for(const row of $('#selectionList').children){
+  const inputs=[...row.querySelectorAll('input')];
+  const colors=new Set(inputs.map(input=>input.dataset.requestColor));
+  let problem=inputs.find(input=>!input.validity.valid);
+  let message='Introdu o cantitate întreagă pozitivă.';
+  if(!inputs.length){
+   problem=row.querySelector('.color-option');
+   message='Alege o culoare pentru acest model.';
+  }else if(!problem){
+   for(const color of colors){
+    const group=inputs.filter(input=>input.dataset.requestColor===color);
+    if(group.some(input=>Number(input.value)>0))continue;
+    problem=group[0];
+    message='Adaugă cel puțin o bucată pentru '+(color||'acest model')+'.';
+    break;
+   }
+  }
+  if(problem){
+   const error=row.querySelector('.cart-error');
+   error.textContent=message;
+   error.hidden=false;
+   problem.focus({preventScroll:true});
+   problem.scrollIntoView({block:'center'});
+   return false;
+  }
  }
  return true;
 }

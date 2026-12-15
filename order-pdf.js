@@ -4,12 +4,12 @@
  let prepared=null,job=0,assetsPromise;
  const contacts=[...document.querySelectorAll('#whatsappDialog .contact-list a')].map(a=>({name:a.querySelector('strong').textContent,phone:a.dataset.phone,display:a.querySelector('span').textContent}));
  const customer=()=>({name:$('#orderCustomerName').value.trim(),phone:$('#orderCustomerPhone').value.trim(),address:'',notes:''});
- function clear(){job++;prepared=null;ready.hidden=true;$('#orderLinkPreview').removeAttribute('href');status.textContent='';create.disabled=false;create.textContent='Trimite comanda';if(dialog.open)dialog.close();}
+ function clear(){job++;prepared=null;ready.hidden=true;$('#orderLinkPreview').removeAttribute('href');status.textContent='';create.disabled=false;create.textContent='Continuă pe WhatsApp →';if(dialog.open)dialog.close();}
  window.invalidateOrderPdf=clear;
  $('#orderRecipientClose').onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';});
  for(const id of ['Name','Phone'])$('#orderCustomer'+id).addEventListener('input',clear);
- $('#orderCustomerForm').onsubmit=e=>e.preventDefault();
+ $('#orderCustomerForm').onsubmit=e=>{e.preventDefault();prepare();};
  function loadScript(){return new Promise((resolve,reject)=>{
   if(window.jspdf?.jsPDF){resolve();return;}
   const script=document.createElement('script');script.src='assets/vendor/jspdf-4.2.1.umd.min.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Biblioteca PDF nu s-a încărcat. Reîncearcă.'));};document.head.append(script);
@@ -104,12 +104,12 @@
    if(url.href.length>18000)throw Error('Comanda este prea mare pentru un singur link WhatsApp. Împarte selecția în două comenzi.');
    if(current!==job)return;
    prepared={url:url.href,rows,person,id,created};ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' bucăți · Linkul comenzii este gata.';
-   $('#orderRecipientIntro').textContent='Alege persoana. WhatsApp se deschide cu linkul întregii comenzi; apasă Trimite în conversație.';
+   $('#orderRecipientIntro').textContent='Alege un contact, apoi apasă „Trimite” în WhatsApp. Mesajul include întreaga comandă.';
    $('#orderRecipientFallback').hidden=true;
    list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Bună, '+contact.name+'! Sunt '+person.name+' ('+person.phone+'). Comanda mea AJ Paris, '+id+':\n'+url.href+'\nTe rog să confirmi disponibilitatea.');return a;}));
    dialog.showModal();document.body.style.overflow='hidden';
   }catch(error){if(current===job)status.textContent=error.message||'Linkul nu a putut fi pregătit. Reîncearcă.';}
-  finally{if(current===job){create.disabled=false;create.textContent='Trimite comanda';}}
+  finally{if(current===job){create.disabled=false;create.textContent='Continuă pe WhatsApp →';}}
  }
  create.onclick=prepare;
  download.onclick=async()=>{if(!prepared)return;const p=prepared;download.disabled=true;try{const blob=await makePdf(p.rows,p.person,p.id,p.created),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Comanda-'+p.id+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(error){status.textContent=error.message;}finally{download.disabled=false;}};
