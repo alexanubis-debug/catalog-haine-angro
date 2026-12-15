@@ -405,3 +405,26 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .paris .filter-panel summary{padding:8px}
  .paris .filter-panel:not([open]){min-width:72px}
 }
+
+/* Răsfoire manuală în colecție și în grila de produse */
+#campaign i{color:var(--tone)}
+#campaign .look-controls{display:flex;align-items:center;gap:14px;margin-top:18px;pointer-events:auto}
+.look-controls button{width:44px;height:44px;border-radius:50%;border:1px solid #34261e55;background:transparent;font:21px Arial;color:#33251e;cursor:pointer}
+.look-controls button:hover{background:#ffffff80}
+#lookCount{font:12px Arial;letter-spacing:1.5px;font-variant-numeric:tabular-nums}
+#campaign,.paris #products .product{touch-action:pan-y pinch-zoom}
+.look-detail{position:absolute;bottom:10%;right:10%;width:36px;height:36px;display:grid;place-items:center;border:1px solid #fffc;outline:1px solid #fff9;outline-offset:4px;background:#fffdf9dd;font:24px/1 Arial;color:#382a22;border-radius:50%}
+.paris .photo-next{position:absolute;left:8px;top:10px;height:36px;padding:0 12px;border:0;border-radius:20px;background:#fffdf9ec;color:#30251e;font:600 12px Arial;cursor:pointer}
+.paris .product-tile:has(.new-badge) .photo-next{top:48px}
+@media(max-width:760px){
+ #campaign h1{margin:12px 0 16px}
+ #campaign .look-controls{gap:7px;margin-top:12px}
+ #lookCount{font-size:11px;letter-spacing:.8px}
+ .look-detail{right:18%;bottom:12%;width:28px;height:28px;font-size:20px}
+ .paris .photo-next{top:7px;left:6px;padding:0 9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #campaign{transition:background-color .45s}
+ .campaign-photo .photo{animation:appear .38s ease-out}
+ @keyframes appear{from{opacity:.35}to{opacity:1}}
+}
