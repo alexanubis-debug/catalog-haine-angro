@@ -294,3 +294,114 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .catalog-options .filter-panel summary{min-height:42px;padding:10px 15px}
  #favorites{min-height:44px;padding:0 14px}
 }
+
+/* Paris Luxury – catalog */
+:root:not([data-theme=dark]) .paris{--ink:#28221f;--surface:#fffdf9;--paper:#f5efe6;--accent:#785333;--purple:#785333;--line:#e6ded3;background:var(--surface);color:var(--ink)}
+.paris .site-header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:0;min-height:0;padding:0;background:var(--surface);border-color:var(--line)}
+.paris .site-header .brand{grid-column:2;grid-row:1;justify-self:center;margin:15px auto;min-width:0}
+.paris .header-actions{display:contents}
+.paris .header-catalog-title,.paris #desktopContact,#dock,.paris #mobileCategories[hidden]{display:none}
+.paris .header-actions button:not(#desktopContact),#dock button,#portraits button,.campaign-photo{position:relative;border:0;border-radius:0;color:inherit;background:transparent;cursor:pointer;padding:0;font:inherit}
+.paris .header-actions button:not(#desktopContact){grid-row:1;display:grid;place-items:center;width:44px;height:44px}
+.paris #menuToggle,.paris #searchToggle,.paris #headerThemeToggle{grid-column:1;justify-self:start;margin-left:max(3vw,calc(50vw - 600px))}
+.paris #searchToggle{translate:46px 0}
+.paris #headerThemeToggle{translate:92px 0}
+.paris #headerFavorites,.paris #headerBag{grid-column:3;justify-self:end;margin-right:max(3vw,calc(50vw - 600px))}
+.paris #headerFavorites{translate:-46px 0}
+.paris button[data-count]:not([data-count=""]):after{content:attr(data-count);position:absolute;top:2px;right:0;font:11px/17px Arial;min-width:17px;background:var(--ink);color:var(--surface);border-radius:16px}
+.paris #desktopCategories{grid-column:1/-1;grid-row:2;gap:12px;border-top:1px solid var(--line);padding:3px}
+.paris #desktopCategories .category-button{font-size:14px;font-weight:400;border:0;border-radius:0}
+.paris #desktopCategories .category-button[aria-pressed=true]{font-weight:bold;text-decoration:underline;text-underline-offset:6px}
+.paris main{max-width:1320px;padding-inline:clamp(14px,4vw,48px)}
+#campaign:not([hidden]){display:flex;height:clamp(310px,34vw,440px);background:#f1e9dd;color:#292420;overflow:hidden}
+#campaign>div{width:43%;padding-left:6%;display:flex;flex-direction:column;justify-content:center;align-items:start;z-index:1}
+#campaign p{font:11px Arial;letter-spacing:2px;color:#795934;margin:0}
+#campaign h1{font:normal clamp(52px,6vw,80px)/1.02 'Times New Roman',serif;letter-spacing:-.04em;margin:20px 0 30px}
+#campaign i{color:#855e3f}
+#discover{background:#292420;border:0;color:white;font:14px Arial;padding:16px 25px;cursor:pointer}
+#discover:hover{background:#65492f}
+.campaign-photo{width:30%;overflow:hidden}
+.campaign-photo:last-child{width:27%}
+.campaign-photo .photo{width:100%;height:136%;object-fit:cover;object-position:top;transition:scale .4s}
+.campaign-photo:last-child .photo{height:151%}
+.campaign-photo:hover .photo{scale:1.025}
+#portraits:not([hidden]){display:flex;justify-content:space-evenly;gap:16px;padding:24px 0 18px;overflow-x:auto;scrollbar-width:none}
+#portraits button{flex:none;font:14px Arial;display:grid;justify-items:center;gap:10px;padding:3px}
+#portraits .photo{width:clamp(74px,7vw,98px);height:auto;aspect-ratio:1!important;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--surface);outline:1px solid #cbb699}
+#portraits button:hover .photo{outline:2px solid var(--accent)}
+.paris .catalog-tools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:12px 0 24px}
+.paris .results-row,.paris .catalog-options{margin:0}
+.paris .results-row{justify-content:space-between}
+.paris .catalog-tools>:not(.results-row,.catalog-options){grid-column:1/-1}
+.paris .catalog-options:has(details[open]){grid-column:1/-1}
+.paris .filter-panel:not([open]){min-width:116px}
+.paris #favorites,.paris .filter-panel,.paris .sort select{font-size:14px;border-radius:4px;min-height:42px}
+.paris .filter-panel summary{min-height:40px;padding-block:10px}
+.paris .collection-section-header h2,.paris #collectionTitle{font-family:'Times New Roman',serif}
+.paris .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 14px}
+.paris .product-tile{background:var(--surface);border-radius:0;box-shadow:none;border:0}
+.paris .product-tile .product{background:transparent;border-radius:0}
+.paris .product-tile .card-info{padding:14px 3px 10px}
+.paris .product-tile .name{font:normal 16px/1.35 Arial}
+.paris .product-tile .code{font:12px Arial;letter-spacing:1px}
+.paris .product-tile .color-count{margin-bottom:6px}
+.paris .product-tile .card-bottom{padding-top:10px;border-color:var(--line)}
+.paris .product-tile .arrow{color:inherit;background:none;width:24px;height:24px}
+.paris .product-tile .selection-toggle{border:1px solid var(--line);justify-content:center;background:transparent;color:inherit}
+.paris .selection-toggle input{accent-color:var(--accent)}
+.paris .product-tile .selection-toggle:has(:checked){background:var(--paper)}
+.paris .whatsapp-floating{animation:none}
+#bagHint{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);padding:14px;background:var(--ink);color:var(--surface);z-index:50;width:max-content;max-width:90vw;font-size:14px}
+@media(max-width:1099px){
+ .paris #mobileCategories:not([hidden]){display:flex}
+ .paris .grid:not(.category-preview){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .paris,.paris.has-selection{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .paris .site-header .wordmark-logo{width:clamp(104px,31vw,133px)}
+ .paris .header-actions button:not(#desktopContact){width:38px;margin-inline:3px}
+ .paris #searchToggle{translate:38px 0}
+ .paris #headerFavorites{translate:-38px 0}
+ .paris .header-actions #headerThemeToggle:not(#desktopContact){display:none}
+ .paris #backToTop{display:none}
+ #campaign:not([hidden]){height:clamp(245px,72vw,375px);position:relative;margin-inline:clamp(-31px,-4vw,-14px)}
+ #campaign>div{width:57%;padding-left:5%;pointer-events:none}
+ #discover{pointer-events:auto;font-size:12px;padding:13px 15px}
+ #campaign h1{font-size:clamp(33px,10vw,56px);margin:16px 0 22px}
+ #campaign p{font-size:9px;letter-spacing:1.1px}
+ #campaign .campaign-photo{position:absolute;right:-7%;height:100%;width:61%;mask-image:linear-gradient(to right,transparent,#000 22%)}
+ .campaign-photo:last-child{display:none}
+ #portraits:not([hidden]){justify-content:start;padding:16px 0 10px;gap:8px}
+ #portraits .photo{width:65px}
+ #portraits button{font-size:12px;gap:7px}
+ .paris .catalog-tools{gap:6px;margin:6px 0 14px}
+ .paris #favorites{display:none}
+ .paris .catalog-options{order:0}
+ .paris .filter-panel:not([open]){min-width:78px}
+ .paris .filter-panel summary{padding:10px;font-size:12px;gap:3px}
+ .paris .results-row{gap:4px;min-width:0}
+ .paris .sort{min-width:0}
+ .paris .sort select{width:100%;font-size:12px}
+ .paris #count{white-space:nowrap;font-size:12px}
+ .paris .grid,.paris .grid:not(.category-preview){grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+ .paris .product-tile .name{font-size:14px}
+ .paris .product-tile .code{font-size:11px;letter-spacing:.3px}
+ .paris .product-tile .card-info{padding:10px 0 7px}
+ #dock{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);z-index:40;padding:8px 0 calc(9px + env(safe-area-inset-bottom))}
+ #dock button{display:grid;justify-items:center;align-content:center;gap:5px;font:11px Arial;min-height:46px}
+ #dock button[aria-pressed=true] svg{fill:currentColor}
+ #dock button[data-count]:not([data-count=""]):after{right:calc(50% - 23px);top:0}
+ .paris .selection-bar{display:none}
+}
+.paris #menuDialog #catalogThemeToggle{display:flex;margin:0 0 16px}
+.paris .whatsapp-quick{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;background:#157c51;color:white;border-radius:50%}
+.whatsapp-quick svg{width:24px;height:24px}
+.whatsapp-quick span{display:none}
+.paris .results-row .sort{margin-left:auto}
+.paris .catalog-tools:has(#searchPanel:not([hidden])) #searchArea{grid-row:1}
+.paris #portraits button:focus-visible{outline-offset:-1px}
+@media(max-width:370px){
+ .paris .sort select{padding:9px 3px}
+ .paris .filter-panel summary{padding:8px}
+ .paris .filter-panel:not([open]){min-width:72px}
+}

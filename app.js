@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s);let catalog;let selectedCategory="";const PAGE_SIZE=12;const PREVIEW_SIZE=6;const NEW_CATEGORY='__new';const CATEGORIES=['Compleuri','Bluze și tricouri','Pulovere și cardigane','Pantaloni și jeans','Rochii','Fuste','Veste și jachete'];let visibleCount=PAGE_SIZE;
+const $=s=>document.querySelector(s);let catalog;let selectedCategory="";const PAGE_SIZE=12;const PREVIEW_SIZE=4;const NEW_CATEGORY='__new';const CATEGORIES=['Compleuri','Bluze și tricouri','Pulovere și cardigane','Pantaloni și jeans','Rochii','Fuste','Veste și jachete'];let visibleCount=PAGE_SIZE;
 // New arrivals expire 14 days after their first catalog addition.
 const NEW_WINDOW_MS=14*24*60*60*1000;
 function isNewProduct(product,now=Date.now()){
@@ -75,6 +75,36 @@ function syncProductRoute(){
  else if($('#detail').open)$('#detail').close();
 }
 window.addEventListener('popstate',syncProductRoute);
+function buildShowcase(){
+ const byCode = new Map(catalog.products.map(p=>[p.code,p]));
+ for(const code of ['W2625AB','J566']){
+  const product=byCode.get(code);
+  if(!product)continue;
+  const link=el('button',null,'campaign-photo');
+  link.type='button';
+  link.setAttribute('aria-label','Vezi '+product.name+' · '+code);
+  const image=photo(product,product.image,'card');
+  image.loading='eager';
+  image.fetchPriority='high';
+  link.append(image);
+  link.onclick=()=>detail(product);
+  $('#campaign').append(link);
+ }
+ const covers=[
+  ['Compleuri','W2553AB'],['Pulovere','AC19728'],['Rochii','AJ-FOTO-064'],
+  ['Bluze','MA3263'],['Pantaloni','MA1377'],['Jachete','MA3603-1'],['Fuste','QF9123']
+ ];
+ for(const [label,code] of covers){
+  const product=byCode.get(code);
+  if(!product)continue;
+  const button=el('button'),image=photo(product,product.image,'thumb');
+  image.alt='';
+  button.type='button';
+  button.append(image,el('span',label));
+  button.onclick=()=>openCollection(product.category);
+  $('#portraits').append(button);
+ }
+}
 function renderCategories(){
  const categories=['',...CATEGORIES];
  const shortNames={'Bluze și tricouri':'Bluze și tricouri','Pulovere și cardigane':'Pulovere','Pantaloni și jeans':'Pantaloni','Veste și jachete':'Veste și jachete'};
@@ -105,6 +135,10 @@ try {
 } catch {}
 let onlyFavorites = false;
 function updateFavorites(){
+ for(const id of ['#headerFavorites','#dockFavorites']){
+  $(id).setAttribute('aria-pressed',String(onlyFavorites));
+  $(id).dataset.count=favoriteCodes.size||'';
+ }
  $('#favorites').textContent = 'Favorite ('+favoriteCodes.size+')';
  $('#favorites').setAttribute('aria-pressed',String(onlyFavorites));
 }
@@ -180,6 +214,10 @@ function render(append=false){
  if($('#sort').value==='code')products.sort((a,b)=>a.code.localeCompare(b.code,'ro',{numeric:true}));
  syncFilterSummary();
  const overview=!onlyFavorites&&!selectedCategory&&!query&&!filtersActive();
+ const showCampaign=overview&&$('#searchPanel').hidden;
+ $('#campaign').hidden=!showCampaign;
+ $('#portraits').hidden=!showCampaign;
+ $('#mobileCategories').hidden=showCampaign;
  $('#products').classList.toggle('grid',!overview);
  $('#products').classList.toggle('collections-overview',overview);
  $('#collectionNavigation').hidden=overview;
@@ -196,7 +234,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=67').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreSelection();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=67').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#backToCollections').onclick=()=>openCollection('');
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
@@ -232,7 +270,7 @@ menuDialog.addEventListener('close',()=>{document.body.style.overflow=(whatsappD
 $('#menuContact').onclick=()=>{menuDialog.close();openWhatsApp();};
 $('#searchToggle').onclick=()=>{
  const panel=$('#searchPanel'),opening=panel.hidden;panel.hidden=!opening;$('#searchToggle').setAttribute('aria-expanded',String(opening));
- if(opening){$('#search').focus();}else{$('#search').value='';hideSuggestions();render();}
+ if(opening){render();window.scrollTo(0,0);$('#search').focus();}else{$('#search').value='';hideSuggestions();render();}
 };
 $('#search').addEventListener('focus',updateSuggestions);
 $('#searchArea').addEventListener('focusout',event=>{if(!$('#searchArea').contains(event.relatedTarget))hideSuggestions();});
@@ -274,6 +312,8 @@ function selectionControl(product){
 function updateSelection(){
  for(const product of selectedProducts())requestLines(product);persistSelection();
  document.querySelectorAll('[data-select-code]').forEach(input=>{input.checked=selectedCodes.has(input.dataset.selectCode);input.nextElementSibling.textContent=input.checked?'Selectat':'Selectează';});
+ for(const id of ['#headerBag','#dockBag'])$(id).dataset.count=selectedCodes.size||'';
+ $('#bagHint').hidden=true;
  $('#selectionBar').hidden=!selectedCodes.size;$('#selectionCount').textContent=selectedCodes.size;document.body.classList.toggle('has-selection',!!selectedCodes.size);
  if($('#selectionDialog').open){if(selectedCodes.size)renderSelection();else $('#selectionDialog').close();}
 }
@@ -426,3 +466,32 @@ photoStage.addEventListener('pointercancel',()=>{viewerSwipe=null;});
 function syncThemeControls(){const dark=document.documentElement.dataset.theme==='dark';document.querySelectorAll('.theme-toggle').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.title=dark?'Activează tema albă':'Activează tema neagră';});}
 for(const button of document.querySelectorAll('.theme-toggle'))button.onclick=()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('ajparis-theme',theme);}catch{}syncThemeControls();};
 syncThemeControls();
+
+function resetView(){
+ $('#filterSize').value='';
+ $('#filterColor').value='';
+ $('#filterNew').checked=false;
+ $('#filterPanel').open=false;
+ $('#searchPanel').hidden=true;
+ $('#searchToggle').setAttribute('aria-expanded','false');
+ openCollection('');
+}
+$('#discover').onclick=()=>openCollection('Compleuri');
+$('#dockHome').onclick=resetView;
+$('#dockMenu').onclick=()=>$('#menuToggle').click();
+$('#dockSearch').onclick=()=>{
+ if($('#searchPanel').hidden)$('#searchToggle').click();
+ else {window.scrollTo(0,0);$('#search').focus();}
+};
+$('#headerFavorites').onclick=$('#dockFavorites').onclick=()=>{
+ const wasOpen=onlyFavorites;
+ resetView();
+ if(!wasOpen)$('#favorites').click();
+};
+let hintTimeout;
+$('#headerBag').onclick=$('#dockBag').onclick=()=>{
+ if(selectedCodes.size){$('#reviewSelection').click();return;}
+ clearTimeout(hintTimeout);
+ $('#bagHint').hidden=false;
+ hintTimeout=setTimeout(()=>$('#bagHint').hidden=true,3200);
+};
