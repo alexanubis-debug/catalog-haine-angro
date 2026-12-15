@@ -1,0 +1,26 @@
+header a:last-child, .import {font-size:14px}
+main {padding-block:32px}
+.import {margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:20px}
+.import label {font-weight:600}
+.import textarea, .import input {
+  display:block;width:100%;border:1px solid var(--line);border-radius:12px;
+  padding:12px;font:16px/1.45 Arial,sans-serif;background:transparent;color:inherit
+}
+.import textarea {resize:vertical;margin:12px 0}
+.actions, #share:not([hidden]) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.actions small {flex:1 1 240px;line-height:1.55}
+.import button {font:inherit;cursor:pointer;min-height:44px;background:transparent;color:inherit;border:0;padding:0;text-decoration:underline}
+#share {margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#url {flex:1 1 260px;min-width:0}
+#copy {background:#7057c4;color:white;border-radius:24px;padding:0 20px;text-decoration:none}
+#feedback:not(:empty) {display:block;margin-top:12px}
+#status {margin:24px 0 16px;font-weight:600}
+#missing {overflow-wrap:anywhere;line-height:1.5}
+#results .product {text-decoration:none}
+#results .code {font-size:14px;color:var(--purple);font-weight:bold}
+#results .missing {aspect-ratio:3/4}
+@media(max-width:600px){
+  .import {padding:14px}
+  #url {flex-basis:100%}
+  #share {font-size:13px}
+}

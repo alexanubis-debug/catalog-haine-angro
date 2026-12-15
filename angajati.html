@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Comenzi WhatsApp · AJ Paris Fashion</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ajparis-theme')==='dark'?'dark':'light';}catch{document.documentElement.dataset.theme='light';}</script><link rel="stylesheet" href="style.css?v=72">
+  <link rel="stylesheet" href="selectie.css">
+  <script type="module" src="selectie.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./" aria-label="AJ Paris Fashion, pagina principală"><img class="wordmark-logo" src="assets/ajparis-wordmark.svg?v=73" alt="AJ Paris Fashion" width="168" height="60"></a><a href="./">Catalog complet →</a></header>
+  <main>
+    <p class="eyebrow">ANGAJAȚI</p>
+    <h1>Comenzi WhatsApp</h1>
+    <section class="import">
+      <label for="message">Lipește mesajul din WhatsApp</label>
+      <textarea id="message" rows="5" spellcheck="false" autocomplete="off" disabled
+        placeholder="De exemplu, A-86952 negru, 2 buc. și DR207AB gri"></textarea>
+      <div class="actions">
+        <small>Mesajul rămâne în acest browser. Linkul include doar codurile unice, fără cantități sau date de contact.</small>
+        <button id="clear" type="button">Șterge mesajul</button>
+      </div>
+      <div id="share" hidden>
+        <input id="url" aria-label="Link pentru toate produsele" readonly>
+        <button id="copy" type="button">Copiază linkul</button>
+        <a id="preview" target="_blank" rel="noopener">Verifică linkul ↗</a>
+      </div>
+      <small id="feedback" role="status"></small>
+    </section>
+    <p id="status" role="status">Se încarcă produsele…</p>
+    <p id="missing"></p>
+    <div class="grid" id="results"></div>
+  </main>
+</body>
+</html>
