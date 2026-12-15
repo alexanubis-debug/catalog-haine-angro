@@ -26,3 +26,22 @@ test('ignore unrelated digits, substrings and unknown products', () => {
   assert.deepEqual(parse('ZZ999 ZZ999').missing, ['ZZ999']);
   assert.deepEqual(codes(resolve(['055','UNKNOWN','055'])), ['055']);
 });
+
+test('combine quantities only for the same product, size and color', () => {
+  const {rows, missing} = parse('A86952 negru TU 3 buc\nDR207AB gri 2 buc\nA-86952 negru TU 4 buc\nP1559 alb 5 buc\nXYZ999 2 buc');
+  assert.deepEqual(rows.map(row=>row.qty),[7,2,5]);
+  assert.deepEqual(missing,['XYZ999']);
+  const order = parse('A86952 negru S/M 1 buc, A86952 negru L/XL 2 buc, A86952 verde L/XL 3 buc');
+  assert.equal(order.products.length,1);
+  assert.deepEqual(order.rows.map(row=>[row.color,row.size,row.qty]),[['Negru','S/M',1],['Negru','L/XL',2],['Verde','L/XL',3]]);
+});
+
+test('missing and ambiguous quantities require review', () => {
+  assert.equal(parse('DR207AB').rows[0].qty,null);
+  assert.equal(parse('DR207AB negru 2 gri 3').rows[0].uncertain,true);
+});
+
+test('catalog WhatsApp links do not add a quantity', () => {
+  const {rows} = parse('A-86952\nhttps://example.org/?produs=A-86952\nVarianta 1: culoare negru; mărime TU; cantitate dorită 2\nVarianta 2: culoare verde; mărime TU; cantitate dorită 3');
+  assert.deepEqual(rows.map(row=>row.qty),[2,3]);
+});

@@ -259,3 +259,38 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 
 /* Logo 03: complete outlined serif identity, including Fashion. */
 .brand .wordmark-logo{width:168px;height:auto}.site-header .brand{min-width:168px}.menu-header .brand .wordmark-logo{width:174px;height:auto}@media(max-width:700px){.site-header .brand{min-width:132px}.brand .wordmark-logo{width:132px;height:auto}}@media(max-width:350px){.site-header .brand{min-width:118px}.brand .wordmark-logo{width:118px}}
+
+/* AJ Paris · collection and selection pages */
+:root:not([data-theme="dark"]){--purple:#664363;--line:#e7e1df;--muted:#746a72}
+:root{--surface:#fff;--paper:#f8f5f2;--ink:#281e26;--accent:#63415f}
+:root[data-theme="dark"]{--surface:#241d29;--paper:#302737;--ink:#faf3fa;--accent:#dcbbea}
+.collection-section-header h2,#collectionTitle,main>h1{font:normal clamp(27px,3vw,40px)/1.1 Georgia,serif;letter-spacing:-.7px;color:var(--ink)}
+.collection-section-header{align-items:center}
+.collection-section-header:after{content:"";height:1px;background:var(--line);flex:1}
+.collection-total{order:1}
+.catalog-options{display:flex;align-items:start;gap:10px;margin:12px 0;flex-wrap:wrap}
+.catalog-options .filter-panel{margin:0;flex:1;order:-1;border-radius:22px}
+.catalog-options .filter-panel[open]{flex-basis:100%}
+.catalog-options summary{list-style:none;display:flex;gap:8px;align-items:center}
+.catalog-options summary::-webkit-details-marker{display:none}
+.catalog-options summary:after{content:"+";margin-left:auto;font:20px/1 Arial}
+.catalog-options details[open] summary:after{content:"−"}
+#favorites{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:0 20px;min-height:48px;cursor:pointer;font:600 14px Arial}
+#favorites:before{content:"♡";font:20px Georgia;margin-right:8px;vertical-align:middle}
+#favorites[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.product-tile{position:relative;box-shadow:0 5px 16px #30152b07}
+.product-tile .heart{position:absolute;right:10px;top:10px;border:none;border-radius:50%;display:grid;place-items:center;width:40px;height:40px;background:#fffc;color:#332632;cursor:pointer;box-shadow:0 2px 8px #16071612}
+.heart[aria-pressed=true] svg{fill:#953859;color:#953859}
+.heart:hover{background:white}
+.product .code{letter-spacing:1px;font-weight:600;color:var(--accent)}
+.product .name{letter-spacing:-.25px}
+.product .arrow{background:var(--accent);color:var(--surface)}
+:root:not([data-theme="dark"]) .product-tile .selection-toggle{background:var(--paper)}
+:root:not([data-theme="dark"]) #mobileCategories button[aria-pressed=false]{background:var(--paper)}
+@media(max-width:700px){
+ .site-header .header-catalog-title h1{display:none}
+ .site-header .header-catalog-title p{margin:0;letter-spacing:1.6px;text-transform:uppercase;font-size:10px}
+ .product-tile .heart{top:7px;right:7px;width:36px;height:36px}
+ .catalog-options .filter-panel summary{min-height:42px;padding:10px 15px}
+ #favorites{min-height:44px;padding:0 14px}
+}

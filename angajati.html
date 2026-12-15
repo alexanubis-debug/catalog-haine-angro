@@ -6,33 +6,53 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Comenzi WhatsApp · AJ Paris Fashion</title>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ajparis-theme')==='dark'?'dark':'light';}catch{document.documentElement.dataset.theme='light';}</script><link rel="stylesheet" href="style.css?v=72">
-  <link rel="stylesheet" href="selectie.css">
-  <script type="module" src="selectie.js"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ajparis-theme')==='dark'?'dark':'light';}catch{document.documentElement.dataset.theme='light';}</script><link rel="stylesheet" href="style.css?v=74">
+  <link rel="stylesheet" href="selectie.css?v=74">
+  <script type="module" src="selectie.js?v=74"></script>
 </head>
 <body>
   <header><a class="brand" href="./" aria-label="AJ Paris Fashion, pagina principală"><img class="wordmark-logo" src="assets/ajparis-wordmark.svg?v=73" alt="AJ Paris Fashion" width="168" height="60"></a><a href="./">Catalog complet →</a></header>
   <main>
     <p class="eyebrow">ANGAJAȚI</p>
     <h1>Comenzi WhatsApp</h1>
+    <div class="workspace">
     <section class="import">
       <label for="message">Lipește mesajul din WhatsApp</label>
-      <textarea id="message" rows="5" spellcheck="false" autocomplete="off" disabled
-        placeholder="De exemplu, A-86952 negru, 2 buc. și DR207AB gri"></textarea>
+      <textarea id="message" rows="6" spellcheck="false" autocomplete="off" disabled
+        placeholder="A-86952 negru 2 buc.&#10;DR207AB gri 3 buc."></textarea>
       <div class="actions">
-        <small>Mesajul rămâne în acest browser. Linkul include doar codurile unice, fără cantități sau date de contact.</small>
+        <button id="sample" type="button">Încearcă un exemplu</button>
         <button id="clear" type="button">Șterge mesajul</button>
       </div>
+      <p class="note">Mesajul rămâne în browser. Linkul include doar modelele. Dacă modifici mesajul, lista și bifele se refac.</p>
       <div id="share" hidden>
         <input id="url" aria-label="Link pentru toate produsele" readonly>
         <button id="copy" type="button">Copiază linkul</button>
-        <a id="preview" target="_blank" rel="noopener">Verifică linkul ↗</a>
+        <a id="preview" target="_blank" rel="noopener">Verifică linkul →</a>
       </div>
       <small id="feedback" role="status"></small>
     </section>
+    <section class="packing">
+    <h2>Pregătire colet</h2>
     <p id="status" role="status">Se încarcă produsele…</p>
     <p id="missing"></p>
-    <div class="grid" id="results"></div>
+    <div id="tracking" hidden>
+      <div class="actions"><strong id="pieces"></strong><span id="packed"></span></div>
+      <progress id="progress" aria-label="Variante pregătite"></progress>
+    </div>
+    <div id="results"></div>
+    </section>
+    </div>
+    <template id="variant">
+      <div class="variant">
+        <div class="fields">
+          <label>Culoare<input class="shade" placeholder="Culoare" autocomplete="off"></label>
+          <label>Mărime<input class="size" placeholder="Mărime" autocomplete="off"></label>
+          <label>Bucăți<input type="number" min="1" max="99999" inputmode="numeric" placeholder="?" class="qty"></label>
+        </div>
+        <div class="actions"><small class="review"></small><label class="check"><input type="checkbox"> Pregătit</label></div>
+      </div>
+    </template>
   </main>
 </body>
 </html>
