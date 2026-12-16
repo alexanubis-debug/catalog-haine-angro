@@ -35,9 +35,7 @@
 
 .product{position:relative}
 .new-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;padding:7px 12px;background:#19191d;color:#fff;font-size:11px;line-height:1;font-weight:700;letter-spacing:1px;white-space:nowrap}
-.product>.new-badge{position:absolute;top:12px;left:12px;z-index:1;box-shadow:0 2px 8px #0002}
 .detail-info>.new-badge{margin-bottom:12px}
-@media(max-width:700px){.product>.new-badge{top:9px;left:9px;padding:6px 10px;font-size:10px}}
 
 /* Category overview, followed by paginated category browsing. */
 .collections-overview{display:block}
@@ -447,7 +445,6 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 #campaign,.paris #products .product{touch-action:pan-y pinch-zoom}
 .look-detail{position:absolute;bottom:10%;right:10%;width:36px;height:36px;display:grid;place-items:center;border:1px solid #fffc;outline:1px solid #fff9;outline-offset:4px;background:#fffdf9dd;font:24px/1 Arial;color:#382a22;border-radius:50%}
 .paris .photo-next{position:absolute;left:8px;top:10px;height:36px;padding:0 12px;border:0;border-radius:20px;background:#fffdf9ec;color:#30251e;font:600 12px Arial;cursor:pointer}
-.paris .product-tile:has(.new-badge) .photo-next{top:48px}
 @media(max-width:760px){
  #campaign h1{margin:12px 0 16px}
  #campaign .look-controls{gap:7px;margin-top:12px}
@@ -532,4 +529,35 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 @media(max-height:500px){
  #selectionDialog .cart-top{position:static}
  #selectionDialog .cart-bottom{position:static}
+}
+
+/* Product colors and availability */
+.paris .product-tile .color-count{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:9px}
+.color-preview{display:flex;flex-wrap:wrap;gap:4px}
+.swatch{display:flex;width:14px;height:14px;overflow:hidden;border-radius:50%;border:1px solid #0003;transform:rotate(35deg)}
+.swatch>span{flex:1}
+[data-theme=dark] .swatch{border-color:#ffffff60}
+.paris .new-badge{
+ align-self:flex-start;width:fit-content;margin:0 0 8px;padding:5px 9px;
+ background:var(--ink);color:var(--surface);font:600 10px/1.2 Arial;letter-spacing:.5px
+}
+.paris .new-badge.restocked{background:#e2eee7;color:#23503e}
+[data-theme=dark] .new-badge.restocked{background:#193728;color:#ceefdc}
+.paris .product-tile:has(.photo-next) .photo{cursor:grab;user-select:none;-webkit-user-drag:none}
+.paris .product-tile:has(.photo-next) .photo:active{cursor:grabbing}
+@media(max-width:760px){
+ .paris.dock-hidden #dock:not(:has(:focus-visible)){
+  transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)));
+  opacity:0;pointer-events:none
+ }
+ body.paris.dock-hidden:not(:has(#dock :focus-visible)) .whatsapp-floating,
+ body.paris.dock-hidden:not(:has(#dock :focus-visible)) #selectionBar:not([hidden]){
+  transform:translateY(60px)
+ }
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ #dock,.paris .whatsapp-floating,.paris #selectionBar{transition:transform .26s ease,opacity .2s ease}
+}
+.paris :is(.product-tile,.detail-info) button.selection-toggle.added.confirmed{
+ background:#155c41;color:white;border-color:#155c41
 }

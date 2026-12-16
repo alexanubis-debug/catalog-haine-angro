@@ -173,3 +173,9 @@ Trei fotografii ale aceleiași ținute: fără copii binare în catalog/surse. C
 
 ### v55 — pantaloni numai maro
 Utilizatorul confirmă că deține doar maro. AJ-FOTO-006 afișează exclusiv culoarea Maro și cele două cadre studio maro; eliminată din galerie și opțiuni fotografia variantei închise. Prețul, mărimile și NEW păstrate.
+
+## v82 · Culori, fotografii și etichete
+
+- Cardurile ilustrează nuanțele din `colors` prin mostre orientative. Combinațiile separate prin „ / ” sunt afișate într-un singur cerc.
+- „Nou” respectă fereastra existentă de 14 zile de la `addedAt` și opțiunea `isNew: false`.
+- Pentru o revenire confirmată, completați `restockedAt` cu data și ora reală în format ISO 8601 cu fus orar. Eticheta „Revenit în stoc” are prioritate pentru 14 zile și este ascunsă când `inStock` este `false`. Actualizarea unei fotografii nu indică revenirea în stoc.

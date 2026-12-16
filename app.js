@@ -61,7 +61,7 @@ function detail(p,{fromRoute=false,initialPhoto=0}={}){
  if(images.length>1){images.forEach((source,index)=>{const thumb=el('button');thumb.type='button';thumb.setAttribute('aria-label','Fotografia '+(index+1)+' pentru '+p.code);thumb.setAttribute('aria-pressed',String(index===0));thumb.append(photo(p,source,'thumb'));thumb.onclick=()=>showImage(index);thumbnails.append(thumb);});gallery.append(thumbnails);}
  if(initialPhoto)showImage(initialPhoto);
  if(p.colorVariantsImage){const variants=galleryPhoto(p,p.colorVariantsImage);variants.classList.add('color-variants');variants.alt='Variante de culoare pentru '+p.name+' · '+p.code;gallery.append(variants);}
- c.replaceChildren(gallery,description);if(isNewProduct(p))description.append(el('span','NEW','new-badge'));info(p,description);description.append(selectionControl(p),el('p','Vânzare exclusiv angro.','wholesale'));
+ c.replaceChildren(gallery,description);productBadge(p,description);info(p,description);description.append(selectionControl(p),el('p','Vânzare exclusiv angro.','wholesale'));
  if(catalog.whatsapp){const link=el('a','Cere preț pe WhatsApp','contact');link.href='https://wa.me/'+catalog.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(priceInquiryMessage(p));link.target='_blank';link.rel='noopener';link.setAttribute('aria-haspopup','dialog');link.onclick=event=>{event.preventDefault();openWhatsApp(p);};description.append(link);}
  description.querySelector('h2').id='productTitle';$('#detail').dataset.code=p.code;if(!$('#detail').open)$('#detail').showModal();$('#detail').scrollTop=0;document.body.style.overflow='hidden';
  document.title=p.name+' · '+p.code+' · AJ Paris Fashion';
@@ -76,23 +76,33 @@ function syncProductRoute(){
  else if($('#detail').open)$('#detail').close();
 }
 window.addEventListener('popstate',syncProductRoute);
+function animateFeedback(node,frames,duration=360){
+ if(node?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  node.animate(frames,{duration,easing:'cubic-bezier(.22,.7,.32,1)'});
+}
 function enableSwipe(target,change){
  let start,swiped=false;
- target.addEventListener('touchstart',event=>{
+ target.addEventListener('dragstart',e=>e.preventDefault());
+ target.addEventListener('pointerdown',e=>{
   swiped=false;
-  start=event.touches.length===1?event.touches[0]:null;
- },{passive:true});
- target.addEventListener('touchend',event=>{
-  if(!start)return;
-  const end=event.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+  start=e.isPrimary&&e.button===0?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+ });
+ target.addEventListener('pointermove',e=>{
+  if(start?.id===e.pointerId&&Math.abs(e.clientX-start.x)>10)
+   target.setPointerCapture(e.pointerId);
+ });
+ target.addEventListener('pointercancel',()=>{start=null;});
+ target.addEventListener('pointerup',e=>{
+  if(start?.id!==e.pointerId)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
   start=null;
-  if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy)){
+  if(Math.abs(dx)>32&&Math.abs(dx)>1.35*Math.abs(dy)){
    swiped=true;
    change(dx<0?1:-1);
   }
- },{passive:true});
+ });
  target.addEventListener('click',event=>{
-  if(swiped&&event.detail&&event.sourceCapabilities?.firesTouchEvents){event.stopPropagation();event.preventDefault();}
+  if(swiped&&event.detail){event.stopImmediatePropagation();event.preventDefault();}
   swiped=false;
  },true);
 }
@@ -212,6 +222,9 @@ function favoriteButton(p){
   else favoriteCodes.add(p.code);
   try{localStorage.setItem('aj-favorites',JSON.stringify([...favoriteCodes]));}catch{}
   updateFavorites();
+  animateFeedback(button.querySelector('svg'),[
+   {transform:'scale(1)'},{transform:'scale(.83)'},{transform:'scale(1.24)'},{transform:'scale(1)'}
+  ]);
   if(onlyFavorites) render();
   else button.setAttribute('aria-pressed',String(favoriteCodes.has(p.code)));
  };
@@ -226,7 +239,12 @@ function addPhotoControls(tile,card,p){
  let index=0;
  function change(step){
   index=(index+step+sources.length)%sources.length;
-  if(step)card.querySelector('.photo').replaceWith(photo(p,sources[index],'card'));
+  if(step){
+   const image=photo(p,sources[index],'card');
+   image.loading='eager';
+   card.querySelector('.photo').replaceWith(image);
+   animateFeedback(image,[{transform:'translateX('+step*12+'%)',opacity:.45},{transform:'none',opacity:1}],270);
+  }
   next.textContent=(index+1)+' / '+sources.length+'  ›';
   next.setAttribute('aria-label','Fotografia '+(index+1)+' din '+sources.length+' pentru '+p.code+'. Vezi următoarea');
  }
@@ -234,14 +252,58 @@ function addPhotoControls(tile,card,p){
  card.onclick=()=>detail(p,{initialPhoto:index});
  next.onclick=()=>change(1);
  enableSwipe(card,change);
+ card.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();
+   change(e.key==='ArrowLeft'?-1:1);
+  }
+ });
  tile.append(next);
+}
+const swatchPalette={
+ 'Alb':'#fff','Negru':'#191919','Albastru':'#3065a4','Albastru deschis':'#94bce0','Albastru închis':'#223e68',
+ 'Bej':'#d7bfa2','Bej deschis':'#ebdac4','Bej ovăz':'#d8cbb1','Bej taupe':'#ab9787',
+ 'Bleu':'#90bcdc','Bleu deschis':'#c3dff1','Bleumarin':'#18253f','Bordo':'#751c36','Camel':'#bf8858',
+ 'Cappuccino':'#b28e78','Coffee':'#614135','Coffee închis':'#3e2a24','Crem':'#f6ead3',
+ 'Fucsia':'#cd2478','Galben':'#f0ca37','Galben pal':'#f6e5a1','Gri':'#99999b','Gri albăstrui':'#78899a',
+ 'Gri antracit':'#42454a','Gri deschis':'#c9c9c8','Gri taupe':'#918782','Gri închis':'#535355',
+ 'Indigo':'#404480','Khaki':'#77774e','Khaki închis':'#484e34','Lila':'#c5a1da',
+ 'Maro':'#795039','Maro mocha':'#886354','Maro taupe':'#897367','Maro tobacco':'#945b31','Maro închis':'#452d23',
+ 'Mov':'#885995','Mov prună':'#613351','Muștar':'#c39224','Portocaliu':'#ee8234','Roz':'#ecacbd',
+ 'Roșu':'#ce2e36','Roșu cărămiziu':'#ab4534','Verde':'#28724a','Verde deschis':'#a2c695',
+ 'Multicolor':'conic-gradient(#db9268,#64887e,#8574a2,#db9268)'
+};
+function colorPreview(colors){
+ const row=el('span',null,'color-preview');
+ for(const color of colors){
+  const dot=el('span',null,'swatch');
+  dot.title=color;
+  for(const part of color.split(' / ')){
+   const key=part.replace(/ (floral|melanj)$/,'').replace('Gri-albăstrui','Gri albăstrui');
+   const segment=el('span');
+   segment.style.background=swatchPalette[key]||'transparent';
+   dot.append(segment);
+  }
+  row.append(dot);
+ }
+ return row;
+}
+function productBadge(product,parent){
+ const restock=Date.parse(product.restockedAt),now=Date.now();
+ const returned=product.inStock!==false&&restock<=now&&now-restock<NEW_WINDOW_MS;
+ if(!returned&&!isNewProduct(product,now))return;
+ const label=returned?'Revenit în stoc':'Nou';
+ parent.prepend(el('span',label,returned?'new-badge restocked':'new-badge'));
+ return label;
 }
 function productCard(p,priority=false){
  const card=el('button',null,'product');card.type='button';card.dataset.code=p.code;card.setAttribute('aria-label','Deschide '+p.name+' '+p.code);
  const body=el('span',null,'card-info'),bottom=el('span',null,'card-bottom'),arrow=el('span',null,'arrow');arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
  bottom.append(el('span','Vezi detalii','details-label'),arrow);
  body.append(el('span',(p.internalCode?'Cod intern: ':'')+p.code,'code'),el('span',p.name,'name'),el('span',p.colors.length===1?'1 culoare':p.colors.length+' culori','color-count'));if(p.sizes?.length)body.append(el('span',(p.sizes.includes('TU')?'':'Mărimi: ')+sizeText(p),'card-sizes'));body.append(bottom);
- if(isNewProduct(p))card.append(el('span','NEW','new-badge'));
+ const label=productBadge(p,body);
+ if(p.colors.length)body.querySelector('.color-count').prepend(colorPreview(p.colors));
+ card.setAttribute('aria-label',[card.getAttribute('aria-label'),label,...p.colors].filter(Boolean).join(', '));
  const image=photo(p,p.image,'card');if(priority){image.loading='eager';image.fetchPriority='high';}
  card.append(image,body);card.onclick=()=>detail(p);const tile=el('div',null,'product-tile');tile.append(card,favoriteButton(p),selectionControl(p));addPhotoControls(tile,card,p);return tile;
 }
@@ -339,6 +401,24 @@ whatsappDialog.addEventListener('click',event=>{if(event.target===whatsappDialog
 
 const backToTop=$('#backToTop');
 function updateBackToTop(){backToTop.hidden=window.scrollY<400;}
+const mobileDock=matchMedia('(max-width:760px)');
+let dockAnchor=window.scrollY;
+function updateDock(){
+ if(!mobileDock.matches||document.querySelector('dialog[open]'))return;
+ const y=Math.max(0,window.scrollY);
+ const bottom=y+innerHeight>=document.documentElement.scrollHeight-4;
+ const delta=y-dockAnchor;
+ if(y>80&&!bottom){
+  const hidden=document.body.classList.contains('dock-hidden');
+  if(hidden&&delta>0||!hidden&&delta<0)dockAnchor=y;
+  if(hidden?delta>-10:delta<36)return;
+ }
+ document.body.classList.toggle('dock-hidden',y>80&&!bottom&&delta>0);
+ dockAnchor=y;
+}
+window.addEventListener('scroll',updateDock,{passive:true});
+$('#dock').addEventListener('focusin',()=>document.body.classList.remove('dock-hidden'));
+mobileDock.addEventListener('change',()=>document.body.classList.remove('dock-hidden'));
 window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();
 backToTop.onclick=()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
 
@@ -398,6 +478,7 @@ function restoreSelection(){
 function selectedProducts(){return [...selectedCodes].map(code=>catalog.products.find(p=>p.code===code)).filter(Boolean);}
 function syncCartButton(button){
  const code=button.dataset.selectCode,added=selectedCodes.has(code);
+ button.classList.remove('confirmed');
  button.classList.toggle('added',added);
  button.textContent=added?'✓ Vezi coșul':'+ Adaugă în coș';
  button.setAttribute('aria-label',button.textContent+' · '+code);
@@ -411,6 +492,12 @@ function selectionControl(product){
   if(selectedCodes.has(product.code)){$('#reviewSelection').click();return;}
   selectedCodes.add(product.code);
   updateSelection();
+  document.body.classList.remove('dock-hidden');
+  button.textContent='✓ Adăugat în coș';
+  button.classList.add('confirmed');
+  animateFeedback(button,[{transform:'scale(.96)'},{transform:'scale(1.02)'},{transform:'scale(1)'}]);
+  animateFeedback($('#dockBag svg'),[{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}]);
+  setTimeout(()=>{if(button.isConnected)syncCartButton(button);},1100);
   $('#selectionStatus').textContent=product.code+' a fost adăugat în coș.';
  };
  return button;
