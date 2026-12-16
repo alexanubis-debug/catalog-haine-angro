@@ -391,7 +391,7 @@ function openWhatsApp(product,customMessage){
  if(product&&!Array.isArray(product)&&!message.includes(productLink(product)))message+='\n'+productLink(product);
  whatsappDialog.querySelectorAll('.contact-list a').forEach(link=>{link.href='https://wa.me/'+link.dataset.phone+'?text='+encodeURIComponent(message);});
  whatsappDialog.querySelector('.contact-intro').textContent=Array.isArray(product)?'Trimite selecția de '+product.length+' '+(product.length===1?'model':'modele')+' persoanei cu care vrei să vorbești.':'Alege persoana cu care vrei să vorbești.';
- whatsappDialog.showModal();document.body.style.overflow='hidden';
+ whatsappDialog.showModal();whatsappDialog.focus({preventScroll:true});document.body.style.overflow='hidden';
 }
 $('.header-contact').onclick=event=>{event.preventDefault();openWhatsApp();};
 $('#contactCart').onclick=()=>{

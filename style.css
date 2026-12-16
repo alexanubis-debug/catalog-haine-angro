@@ -10,7 +10,16 @@
 
 .header-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#087f3d;color:#fff;min-height:48px;padding:12px 19px;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px #087f3d30;transition:background .2s,box-shadow .2s}.header-contact svg{flex-shrink:0}.header-contact:hover{background:#066b33;box-shadow:0 5px 18px #087f3d45}.header-contact:focus-visible{outline-color:#087f3d}@media(max-width:360px){.header-contact{padding:11px 13px;font-size:14px;gap:7px}}
 
-#whatsappDialog{width:min(440px,94vw);padding:24px}#whatsappClose{display:block;margin:0 0 20px auto;padding:9px 14px;border:1px solid var(--line);border-radius:24px;background:white;font:inherit;font-size:13px;cursor:pointer}#whatsappTitle{font-size:23px;margin:0 0 10px}.contact-intro{font-size:14px;color:#777;line-height:1.5;margin:0 0 22px}.contact-list{display:grid;gap:12px}.contact-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;text-decoration:none;padding:16px;border:1px solid #d7e9dd;border-radius:14px;background:#f4fbf6;color:#087f3d}.contact-list strong{font-size:17px}.contact-list a>span:nth-child(2){grid-row:2;font-size:14px;color:#666}.contact-list a>span:last-child{grid-column:2;grid-row:1/3;font-size:24px}.contact-list a:hover{background:#e5f5e9}.contact-list a:focus-visible{outline-color:#087f3d}
+#whatsappDialog{width:min(420px,92vw);padding:20px clamp(18px,5vw,28px) 8px;border-radius:16px;color:var(--ink);font:400 16px Jost,sans-serif}
+#whatsappDialog #whatsappClose{float:right;display:grid;place-items:center;width:40px;height:40px;margin:0 -6px 0 6px;padding:0;border:0;border-radius:50%;background:var(--paper);color:inherit;cursor:pointer}
+#whatsappTitle{margin:0;padding:6px 0;font:400 clamp(19px,5.3vw,23px)/1.35 Jost,sans-serif}
+.contact-intro{clear:both;font:400 15px/1.45 Jost,sans-serif;color:var(--muted);margin:2px 0 18px}
+.contact-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-decoration:none;padding:14px 0;border-top:1px solid var(--line);color:inherit;font:400 17px/1.35 Jost,sans-serif}
+.contact-list strong{font-weight:400}
+.contact-list a>span{grid-row:2;font-size:14px;letter-spacing:.04em;color:var(--muted)}
+.contact-list svg{grid-column:2;grid-row:1/3}
+@media(hover:hover){.contact-list a:hover{background:var(--paper)}}
+.contact-list a:focus-visible,#whatsappClose:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 
 .pagination{text-align:center;margin:32px 0 12px}#pageStatus{font-size:12px;color:#888;margin:0 0 16px}#loadMore{border:0;border-radius:30px;background:#19191d;color:white;min-height:48px;padding:15px 26px;font:inherit;font-size:14px;cursor:pointer}#loadMore:hover{background:#38343f}#loadMore[hidden]{display:none}.thumbnails img{height:85px}dialog .photo{height:auto}
 
@@ -194,8 +203,6 @@ html[data-theme="dark"] .active-filters{background:var(--paper);color:var(--ink)
 html[data-theme="dark"] :is(#selectionList button,#clearFilters,#backToCollections){color:var(--accent)}
 
 
-html[data-theme="dark"] .contact-list a{background:#193728;border-color:#386648;color:#c1f2d2}
-html[data-theme="dark"] .contact-list a>span:nth-child(2){color:#c3d5c9}
 html[data-theme="dark"] footer{color:var(--muted);border-color:var(--line)}html[data-theme="dark"] footer strong{color:var(--muted)}
 html[data-theme="dark"] #photoViewer{background:var(--surface)}
 
@@ -458,7 +465,7 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  #selectionTitle{font-size:26px}
  .paris .product-tile button.selection-toggle{font-size:13px}
 }
-#contactCart:not([hidden]){display:block;width:100%;margin:16px 0;padding:14px 8px;background:#126642;color:#fff;border:0;border-radius:12px;font:600 15px Arial;cursor:pointer}
+#contactCart:not([hidden]){display:block;width:100%;margin:16px 0;padding:14px 8px;background:var(--ink);color:var(--surface);border:0;border-radius:4px;font:400 16px Jost,sans-serif;cursor:pointer}
 #selectionDialog input{scroll-margin-block:16px}
 #selectionDialog .cart-top .selection-close{flex:none}
 @media(max-height:500px){
