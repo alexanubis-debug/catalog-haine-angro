@@ -153,10 +153,10 @@ function enableSwipe(target,change){
   swiped=false;
  },true);
 }
+const mobileLabels=['Compleuri','Bluze','Pulovere','Pantaloni','Rochii','Fuste','Jachete'];
 function buildShowcase(){
- const labels=['Compleuri','Bluze','Pulovere','Pantaloni','Rochii','Fuste','Jachete'];
  for(const index of [0,2,4,1,3,6,5]){
-  const category=CATEGORIES[index],button=el('button',labels[index]);
+  const category=CATEGORIES[index],button=el('button',mobileLabels[index]);
   if(!catalog.products.some(p=>p.category===category))continue;
   button.type='button';
   button.dataset.category=category;
@@ -166,10 +166,17 @@ function buildShowcase(){
 }
 function renderCategories(){
  const categories=['',...CATEGORIES];
- const shortNames={'Bluze și tricouri':'Bluze și tricouri','Pulovere și cardigane':'Pulovere','Pantaloni și jeans':'Pantaloni','Veste și jachete':'Veste și jachete'};
+ const desktopLabels={'Pulovere și cardigane':'Pulovere','Pantaloni și jeans':'Pantaloni'};
  for(const target of ['#categories','#desktopCategories','#mobileCategories']){
-  $(target).replaceChildren(...(target==='#mobileCategories'?['',NEW_CATEGORY,...CATEGORIES]:categories).map(category=>{
-   const button=el('button',category===NEW_CATEGORY?'Noutăți':target==='#desktopCategories'?(shortNames[category]||category||'Toate'):(category||'Toate'),'category-button');button.type='button';button.dataset.category=category;button.setAttribute('aria-label',category===NEW_CATEGORY?'Noutăți':category||'Toate');button.setAttribute('aria-pressed',String(category===selectedCategory));
+  const mobile=target==='#mobileCategories';
+  $(target).replaceChildren(...(mobile?['',NEW_CATEGORY,...CATEGORIES]:categories).map(category=>{
+   const fullName=category===NEW_CATEGORY?'Noutăți':category||'Toate';
+   const shortName=mobile?mobileLabels[CATEGORIES.indexOf(category)]:desktopLabels[category];
+   const button=el('button',target==='#categories'?fullName:shortName||fullName,'category-button');
+   button.type='button';
+   button.dataset.category=category;
+   button.setAttribute('aria-label',fullName);
+   button.setAttribute('aria-pressed',String(category===selectedCategory));
    button.onclick=()=>openCollection(category);return button;
   }));
  }
@@ -183,9 +190,13 @@ function openCollection(category){
  document.querySelectorAll('#categories button,#desktopCategories button,#mobileCategories button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===category)));
  render();
  window.scrollTo({top:0,behavior:'instant'});
- const heading=category?$('#collectionTitle'):$('.catalog-heading h1');
- heading?.focus({preventScroll:true});
- const active=$('#mobileCategories button[aria-pressed="true"]');if(active&&$('#mobileCategories').getClientRects().length)$('#mobileCategories').scrollLeft=active.offsetLeft-$('#mobileCategories').offsetLeft-12;
+ $('#collectionTitle').focus({preventScroll:true});
+ const nav=$('#mobileCategories'),active=nav.querySelector('[aria-pressed=true]');
+ if(active&&nav.clientWidth){
+  // Keep the preceding tab fully visible beside the pinned All tab.
+  const previous=active.previousElementSibling;
+  nav.scrollLeft=previous&&previous!==nav.firstElementChild?previous.offsetLeft-nav.children[1].offsetLeft:0;
+ }
 }
 const favoriteCodes = new Set();
 function restoreFavorites(){
@@ -354,12 +365,10 @@ function render(append=false){
  const overview=!onlyFavorites&&!selectedCategory&&!query&&!filtersActive();
  $('#portraits').hidden=!overview;
  $('#mobileCategories').hidden=overview;
- $('.catalog-heading h1').textContent=overview?'Alina in Paris':'Catalog';
- $('.results-row').hidden=overview;
+ $('#count').hidden=overview;
  $('#products').classList.toggle('grid',!overview);
  $('#products').classList.toggle('collections-overview',overview);
- $('#collectionNavigation').hidden=overview;
- $('#collectionTitle').textContent=onlyFavorites?'Favorite':selectedCategory===NEW_CATEGORY?'Noutăți':selectedCategory||(query?'Rezultatele căutării':'Rezultatele filtrării');
+ $('#collectionTitle').textContent=overview?'Alina in Paris':onlyFavorites?'Favorite':selectedCategory===NEW_CATEGORY?'Noutăți':selectedCategory||(query?'Rezultatele căutării':'Rezultatele filtrării');
  $('#pagination').hidden=overview;
  $('#count').replaceChildren(el('strong',String(products.length)),document.createTextNode(products.length===1?' model':' modele'));
  $('#empty').hidden=products.length!==0;
@@ -377,7 +386,6 @@ function render(append=false){
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
 fetch('catalog.json?v=87').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
-$('#backToCollections').onclick=()=>openCollection('');
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');
