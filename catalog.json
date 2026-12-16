@@ -1793,50 +1793,6 @@
       "addedAt": "2026-11-04T20:50:39Z"
     },
     {
-      "code": "A-87302",
-      "name": "Bluză cu emblemă și mâneci scurte",
-      "colors": [
-        "Coffee",
-        "Crem",
-        "Roșu",
-        "Alb",
-        "Negru"
-      ],
-      "image": "assets/A-87302-studio-pair.png#left",
-      "images": [
-        "assets/A-87302-studio-pair.png#left",
-        "assets/A-87302-studio-pair.png#right"
-      ],
-      "category": "Bluze și tricouri",
-      "media": {
-        "assets/A-87302-studio-pair.png#left": {
-          "small": "assets/optimized/A-87302-studio-pair-small.webp",
-          "card": "assets/optimized/A-87302-studio-pair-card.webp",
-          "detail": "assets/optimized/A-87302-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/A-87302-studio-pair.png#right": {
-          "small": "assets/optimized/A-87302-studio-pair-small.webp",
-          "card": "assets/optimized/A-87302-studio-pair-card.webp",
-          "detail": "assets/optimized/A-87302-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/A-87302-studio-pair.png",
-      "aiImages": [
-        "assets/A-87302-studio-pair.png#left",
-        "assets/A-87302-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T20:50:39Z"
-    },
-    {
       "code": "AJ-FOTO-003",
       "name": "Bluză polo cu dungi contrastante",
       "colors": [
@@ -7691,38 +7647,6 @@
       "addedAt": "2026-11-25T19:46:18Z",
       "sourceHashes": [
         "f60fa0bf61dbe99d3c983296aec649c278273e6c984d1fc50da9d2c2b4b5f4d7"
-      ]
-    },
-    {
-      "code": "AJ-FOTO-081",
-      "internalCode": true,
-      "name": "Bluză cu Hello Kitty și fundă leopard",
-      "colors": [
-        "Gri antracit"
-      ],
-      "image": "assets/AJ-FOTO-081-natural-window-1.png",
-      "category": "Bluze și tricouri",
-      "images": [
-        "assets/AJ-FOTO-081-natural-window-1.png"
-      ],
-      "aiImages": [
-        "assets/AJ-FOTO-081-natural-window-1.png"
-      ],
-      "media": {
-        "assets/AJ-FOTO-081-natural-window-1.png": {
-          "small": "assets/optimized/AJ-FOTO-081-natural-window-1-small.webp",
-          "card": "assets/optimized/AJ-FOTO-081-natural-window-1-card.webp",
-          "detail": "assets/optimized/AJ-FOTO-081-natural-window-1-detail.webp",
-          "width": 1024,
-          "height": 1536,
-          "cardFit": "contain"
-        }
-      },
-      "isNew": true,
-      "addedAt": "2026-11-25T19:46:18Z",
-      "sourceHashes": [
-        "138a9a0dc1ab6d03b606c33b01f745c44d4474287a3ea066c7f181f4342cd565",
-        "13fd87b05b7298d7cfc1f69c70090b0ecec7d4d509abab422588a5a3fe490515"
       ]
     },
     {
