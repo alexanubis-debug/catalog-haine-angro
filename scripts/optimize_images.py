@@ -24,7 +24,7 @@ def export(source, paired=False):
 
 
 def product_sources(product):
-    return list(dict.fromkeys([product['image']] + product.get('images', []) + ([product['colorVariantsImage']] if product.get('colorVariantsImage') else [])))
+    return list(dict.fromkeys([product['image']] + product.get('images', []) + product.get('referenceImages', []) + ([product['colorVariantsImage']] if product.get('colorVariantsImage') else [])))
 
 
 def main():
@@ -40,6 +40,8 @@ def main():
         for source in product_sources(product):
             base, _, frame = source.partition('#')
             metadata = dict(media[base])
+            if previous_media.get(source, {}).get('cardFit'):
+                metadata['cardFit'] = previous_media[source]['cardFit']
             if base in paired_sources and frame in ('left', 'right'):
                 metadata['frame'] = frame
                 if previous_media.get(source, {}).get('frameLabel'):

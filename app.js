@@ -30,6 +30,16 @@ function photo(p,src=p.image,mode='detail'){
 function sizeText(p){return (p.sizes||[]).map(size=>size==='TU'?'Talie universală (TU)':size).join(' · ');}
 function info(p,parent){
  parent.append(el('p',(p.internalCode?'Cod intern: ':'Cod produs: ')+p.code,'code'),el('h2',p.name));
+ if(p.referenceImages?.length){
+  const references=el('div',null,'reference-photos');
+  if(p.aiImages?.includes(p.image))references.append(el('span','Prezentare pe model generată cu AI'));
+  const button=el('button',p.referenceImages.length===1?'Vezi fotografia originală':'Vezi fotografiile originale');
+  button.type='button';
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>openPhotoViewer(p,p.referenceImages[0],button);
+  references.append(button);
+  parent.append(references);
+ }
  const choices=el('div',null,'variant-options');
  const fields=[];
  for(const [label,items] of [['Mărime',p.sizes||[]],['Culoare',p.colors]]){
@@ -385,7 +395,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=89').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=90').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');
@@ -613,7 +623,7 @@ let viewerOpener=null;
 function openPhotoViewer(product,source,opener=document.activeElement){
  viewerOpener=opener;
  viewerProduct=product;
- viewerImages=[...new Set([product.image,...(product.images||[]),product.colorVariantsImage,source].filter(Boolean))];
+ viewerImages=product.referenceImages?.includes(source)?product.referenceImages:[...new Set([product.image,...(product.images||[]),product.colorVariantsImage,source].filter(Boolean))];
  photoViewer.setAttribute('aria-label',product.name+' · '+product.code);
  thumbs.replaceChildren();
  thumbs.hidden=viewerImages.length===1;
