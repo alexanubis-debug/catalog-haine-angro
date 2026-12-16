@@ -13,36 +13,25 @@
         "Camel",
         "Negru"
       ],
-      "image": "assets/DR207AB-studio-pair.png#left",
       "category": "Compleuri",
+      "addedAt": "2026-11-04T19:23:27Z",
+      "images": [
+        "assets/DR207AB-dec16-1.jpg"
+      ],
       "media": {
-        "assets/DR207AB-studio-pair.png#left": {
-          "small": "assets/optimized/DR207AB-studio-pair-small.webp",
-          "card": "assets/optimized/DR207AB-studio-pair-card.webp",
-          "detail": "assets/optimized/DR207AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/DR207AB-studio-pair.png#right": {
-          "small": "assets/optimized/DR207AB-studio-pair-small.webp",
-          "card": "assets/optimized/DR207AB-studio-pair-card.webp",
-          "detail": "assets/optimized/DR207AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
+        "assets/DR207AB-dec16-1.jpg": {
+          "small": "assets/optimized/DR207AB-dec16-1-small.webp",
+          "card": "assets/optimized/DR207AB-dec16-1-card.webp",
+          "detail": "assets/optimized/DR207AB-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
-      "studioPair": "assets/DR207AB-studio-pair.png",
-      "images": [
-        "assets/DR207AB-studio-pair.png#left",
-        "assets/DR207AB-studio-pair.png#right"
+      "sourceHashes": [
+        "7ce4863d869c1086a6fba64d7db29165c768a142961c4f979bbb0b39cb8c09f2"
       ],
-      "aiImages": [
-        "assets/DR207AB-studio-pair.png#left",
-        "assets/DR207AB-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T19:23:27Z"
+      "image": "assets/DR207AB-dec16-1.jpg"
     },
     {
       "code": "A-86952",
@@ -97,39 +86,28 @@
         "Verde",
         "Negru"
       ],
-      "image": "assets/A-87098-studio-pair.png#left",
       "category": "Compleuri",
-      "media": {
-        "assets/A-87098-studio-pair.png#left": {
-          "small": "assets/optimized/A-87098-studio-pair-small.webp",
-          "card": "assets/optimized/A-87098-studio-pair-card.webp",
-          "detail": "assets/optimized/A-87098-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/A-87098-studio-pair.png#right": {
-          "small": "assets/optimized/A-87098-studio-pair-small.webp",
-          "card": "assets/optimized/A-87098-studio-pair-card.webp",
-          "detail": "assets/optimized/A-87098-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
       "sizes": [
         "TU"
       ],
-      "studioPair": "assets/A-87098-studio-pair.png",
+      "addedAt": "2026-11-04T19:23:27Z",
       "images": [
-        "assets/A-87098-studio-pair.png#left",
-        "assets/A-87098-studio-pair.png#right"
+        "assets/A-87098-dec16-1.jpg"
       ],
-      "aiImages": [
-        "assets/A-87098-studio-pair.png#left",
-        "assets/A-87098-studio-pair.png#right"
+      "media": {
+        "assets/A-87098-dec16-1.jpg": {
+          "small": "assets/optimized/A-87098-dec16-1-small.webp",
+          "card": "assets/optimized/A-87098-dec16-1-card.webp",
+          "detail": "assets/optimized/A-87098-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "6346e7bc61500094d1aef931ed54eb5c63b0111ec92b3fadcb09c364a13dc113"
       ],
-      "addedAt": "2026-11-04T19:23:27Z"
+      "image": "assets/A-87098-dec16-1.jpg"
     },
     {
       "code": "A-8386",
@@ -311,39 +289,28 @@
         "Crem",
         "Negru"
       ],
-      "image": "assets/A-86913-studio-pair.png#left",
       "category": "Compleuri",
-      "media": {
-        "assets/A-86913-studio-pair.png#left": {
-          "small": "assets/optimized/A-86913-studio-pair-small.webp",
-          "card": "assets/optimized/A-86913-studio-pair-card.webp",
-          "detail": "assets/optimized/A-86913-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/A-86913-studio-pair.png#right": {
-          "small": "assets/optimized/A-86913-studio-pair-small.webp",
-          "card": "assets/optimized/A-86913-studio-pair-card.webp",
-          "detail": "assets/optimized/A-86913-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
       "sizes": [
         "TU"
       ],
-      "studioPair": "assets/A-86913-studio-pair.png",
+      "addedAt": "2026-11-04T19:23:27Z",
       "images": [
-        "assets/A-86913-studio-pair.png#left",
-        "assets/A-86913-studio-pair.png#right"
+        "assets/A-86913-dec16-1.jpg"
       ],
-      "aiImages": [
-        "assets/A-86913-studio-pair.png#left",
-        "assets/A-86913-studio-pair.png#right"
+      "media": {
+        "assets/A-86913-dec16-1.jpg": {
+          "small": "assets/optimized/A-86913-dec16-1-small.webp",
+          "card": "assets/optimized/A-86913-dec16-1-card.webp",
+          "detail": "assets/optimized/A-86913-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "85fde359c60b8c51f31ed20215ed8cb3c3c2c1800bf5cbe6cf7457b4f9a043c6"
       ],
-      "addedAt": "2026-11-04T19:23:27Z"
+      "image": "assets/A-86913-dec16-1.jpg"
     },
     {
       "code": "A-8572",
@@ -6246,23 +6213,24 @@
         "Albastru închis"
       ],
       "isNew": true,
-      "image": "assets/W2218-B-studio-20261123.png",
+      "image": "assets/W2218-B-dec16-1.jpg",
       "images": [
-        "assets/W2218-B-studio-20261123.png"
-      ],
-      "aiImages": [
-        "assets/W2218-B-studio-20261123.png"
+        "assets/W2218-B-dec16-1.jpg"
       ],
       "media": {
-        "assets/W2218-B-studio-20261123.png": {
-          "small": "assets/optimized/W2218-B-studio-20261123-small.webp",
-          "card": "assets/optimized/W2218-B-studio-20261123-card.webp",
-          "detail": "assets/optimized/W2218-B-studio-20261123-detail.webp",
+        "assets/W2218-B-dec16-1.jpg": {
+          "small": "assets/optimized/W2218-B-dec16-1-small.webp",
+          "card": "assets/optimized/W2218-B-dec16-1-card.webp",
+          "detail": "assets/optimized/W2218-B-dec16-1-detail.webp",
           "width": 1024,
-          "height": 1536
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
-      "addedAt": "2026-11-23T22:48:15Z"
+      "addedAt": "2026-11-23T22:48:15Z",
+      "sourceHashes": [
+        "c81d0dc122ae2a61e7e4116d51efd97e1f0193c60f97c9a8d0ae14a6143cdfeb"
+      ]
     },
     {
       "code": "AC19722",
@@ -8808,6 +8776,972 @@
           "cardFit": "contain"
         }
       }
+    },
+    {
+      "name": "Vestă croșetată cu iepuraș și șnururi",
+      "category": "Veste și jachete",
+      "colors": [
+        "Crem"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-112",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-112-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-112-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-112-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-112-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-112-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "8464da524f14e5c9b1806e5f2f45aefcd87f19a414caca00b09db6777abd3882"
+      ],
+      "image": "assets/AJ-FOTO-112-dec16-1.jpg"
+    },
+    {
+      "name": "Vestă tricotată cu motiv de miel",
+      "category": "Veste și jachete",
+      "colors": [
+        "Muștar"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-113",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-113-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-113-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-113-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-113-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-113-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "809902bb5338f1cab0d77b27317bed0de57ae7157b10b2dfd46e8928ada9492b"
+      ],
+      "image": "assets/AJ-FOTO-113-dec16-1.jpg"
+    },
+    {
+      "name": "Vestă pufoasă cu bordură din dantelă",
+      "category": "Veste și jachete",
+      "colors": [
+        "Bej"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-114",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-114-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-114-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-114-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-114-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-114-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "b43687d96f96a2e8d0ef8322524aed99611960430f83d7f5d0e3214b56851ef2"
+      ],
+      "image": "assets/AJ-FOTO-114-dec16-1.jpg"
+    },
+    {
+      "name": "Vestă cu buzunare florale și închideri decorative",
+      "category": "Veste și jachete",
+      "colors": [
+        "Muștar"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-115",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-115-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-115-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-115-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-115-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-115-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "9ad087097b657fa1771e1c9cdb3397fd940abb2b07e31ebbac5d45e47a2b5430"
+      ],
+      "image": "assets/AJ-FOTO-115-dec16-1.jpg"
+    },
+    {
+      "name": "Vestă cu inserții în carouri și funde",
+      "category": "Veste și jachete",
+      "colors": [
+        "Bordo"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-116",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-116-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-116-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-116-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-116-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-116-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "5148c7226b91fd0d08d99645fd6d917a8a7f676fe9b400441c5ecbf57ea45315"
+      ],
+      "image": "assets/AJ-FOTO-116-dec16-1.jpg"
+    },
+    {
+      "name": "Pulover cu ursuleț la piept",
+      "category": "Pulovere și cardigane",
+      "colors": [
+        "Crem"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-117",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-117-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-117-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-117-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-117-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-117-dec16-1-detail.webp",
+          "width": 1320,
+          "height": 1907,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "5439172f29863f93a27fae2c5762ca85038cfdfb6a40cd0bf51f98cb560ae786"
+      ],
+      "image": "assets/AJ-FOTO-117-dec16-1.jpg"
+    },
+    {
+      "name": "Cămașă cu fundă la guler și mâneci brodate",
+      "category": "Bluze și tricouri",
+      "colors": [
+        "Crem"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-118",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-118-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-118-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-118-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-118-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-118-dec16-1-detail.webp",
+          "width": 1320,
+          "height": 1896,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "358d22f1c8c97a3eb6ae6f22031fcb6876919ffe7ded2454862aa8e8793667cf"
+      ],
+      "image": "assets/AJ-FOTO-118-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie lungă cu guler decorat și nasturi mari",
+      "category": "Rochii",
+      "colors": [
+        "Negru"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-119",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-119-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-119-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-119-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-119-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-119-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "9c53498cad5a080c7e9de69f2c2b36c6d65b4f6acee7c0d95e6b1f375dfb9bf6"
+      ],
+      "image": "assets/AJ-FOTO-119-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie cu nasturi și borduri cu perle",
+      "category": "Rochii",
+      "colors": [
+        "Negru"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-120",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-120-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-120-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-120-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-120-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-120-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "a60779e4d95c14b8984178a582c47d1ffcedd60a7a00bacec35eef9f2e61f282"
+      ],
+      "image": "assets/AJ-FOTO-120-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie cu plastron texturat și fundă",
+      "category": "Rochii",
+      "colors": [
+        "Maro"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-121",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-121-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-121-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-121-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-121-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-121-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "b9d2f19ca65422c4f1d017408d9d94517d015806bee011a663798605de6d0bed"
+      ],
+      "image": "assets/AJ-FOTO-121-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie tip cămașă cu cordon și buzunare la piept",
+      "category": "Rochii",
+      "colors": [
+        "Negru"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-122",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-122-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-122-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-122-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-122-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-122-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "e1e711d3cc5dc42406404c16e892829c4e8ecfaf314a7be53e44d44a87350733"
+      ],
+      "image": "assets/AJ-FOTO-122-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie cu două rânduri de nasturi și curea cu cataramă",
+      "category": "Rochii",
+      "colors": [
+        "Mov prună",
+        "Maro închis",
+        "Negru"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "TY261079",
+      "sizes": [
+        "S/M",
+        "M/L",
+        "L/XL"
+      ],
+      "description": "20% bumbac, 80% viscoză.",
+      "images": [
+        "assets/TY261079-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/TY261079-dec16-1.jpg": {
+          "small": "assets/optimized/TY261079-dec16-1-small.webp",
+          "card": "assets/optimized/TY261079-dec16-1-card.webp",
+          "detail": "assets/optimized/TY261079-dec16-1-detail.webp",
+          "width": 1066,
+          "height": 1600,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "562840c576f7ee9ef7d586db3db2617257b9f2b0f46ba2f44993018cffa58691"
+      ],
+      "image": "assets/TY261079-dec16-1.jpg"
+    },
+    {
+      "name": "Rochie lungă cu nasturi decorativi și șnur în talie",
+      "category": "Rochii",
+      "colors": [
+        "Bleumarin",
+        "Albastru închis",
+        "Maro închis"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "TY261175",
+      "sizes": [
+        "S/M",
+        "L/XL"
+      ],
+      "description": "85% bumbac, 15% poliester.",
+      "images": [
+        "assets/TY261175-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/TY261175-dec16-1.jpg": {
+          "small": "assets/optimized/TY261175-dec16-1-small.webp",
+          "card": "assets/optimized/TY261175-dec16-1-card.webp",
+          "detail": "assets/optimized/TY261175-dec16-1-detail.webp",
+          "width": 1066,
+          "height": 1600,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "311eeafbb0166afaff5e8e037a2a2728568a585064e2d88cbe190f5caaf3e424"
+      ],
+      "image": "assets/TY261175-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni bufanți cu buline și petice multicolore",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Bleumarin"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-123",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-123-dec16-1.jpg",
+        "assets/AJ-FOTO-123-dec16-2.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-123-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-123-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-123-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-123-dec16-1-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-123-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-123-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-123-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-123-dec16-2-detail.webp",
+          "width": 1536,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "bf60991e8199304f4d19f631dd6dd7dd4e9fad4587bdd09935278e0b88058821",
+        "b8a4f534b8f5bf5f25fb716196ab7f094e7a642fc9951649f0c17bb9c83c2692"
+      ],
+      "image": "assets/AJ-FOTO-123-dec16-1.jpg"
+    },
+    {
+      "name": "Cămașă din denim cu guler mare brodat",
+      "category": "Bluze și tricouri",
+      "colors": [
+        "Albastru închis"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-124",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-124-dec16-1.jpg",
+        "assets/AJ-FOTO-124-dec16-2.jpg",
+        "assets/AJ-FOTO-124-dec16-3.jpg",
+        "assets/AJ-FOTO-124-dec16-4.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-124-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-124-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-124-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-124-dec16-1-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-124-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-124-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-124-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-124-dec16-2-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-124-dec16-3.jpg": {
+          "small": "assets/optimized/AJ-FOTO-124-dec16-3-small.webp",
+          "card": "assets/optimized/AJ-FOTO-124-dec16-3-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-124-dec16-3-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-124-dec16-4.jpg": {
+          "small": "assets/optimized/AJ-FOTO-124-dec16-4-small.webp",
+          "card": "assets/optimized/AJ-FOTO-124-dec16-4-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-124-dec16-4-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "56be422e5d8bff399e9c6db70220390a46e8190b6dacb93dded6d23a61f1befd",
+        "208ecf3ab122815c493c2d9018361146fb8902369a032af300d9022f7c217353",
+        "10b1b44434c35b43e4585550001d822b5c67ac06a3617f4d4d881de5ad0b7457",
+        "bf0c38108c1ac4d1f53434d70758d18bb39b368a4a90650ebc33f77b2ec3dd0c"
+      ],
+      "image": "assets/AJ-FOTO-124-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni bufanți cu panouri verticale și șnur",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Maro / Gri"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-125",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-125-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-125-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-125-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-125-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-125-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "7d010d79429ac915d4a31d305444c30b1d6eeeb403c3e71f8693335c7036594e"
+      ],
+      "image": "assets/AJ-FOTO-125-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni verzi cu aplicații florale la genunchi",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Verde"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-126",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-126-dec16-1.jpg",
+        "assets/AJ-FOTO-126-dec16-2.jpg",
+        "assets/AJ-FOTO-126-dec16-3.jpg",
+        "assets/AJ-FOTO-126-dec16-4.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-126-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-126-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-126-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-126-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-126-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-126-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-126-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-126-dec16-2-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-126-dec16-3.jpg": {
+          "small": "assets/optimized/AJ-FOTO-126-dec16-3-small.webp",
+          "card": "assets/optimized/AJ-FOTO-126-dec16-3-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-126-dec16-3-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-126-dec16-4.jpg": {
+          "small": "assets/optimized/AJ-FOTO-126-dec16-4-small.webp",
+          "card": "assets/optimized/AJ-FOTO-126-dec16-4-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-126-dec16-4-detail.webp",
+          "width": 1024,
+          "height": 576,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "43419438d82eb8ec786c98d638fab4f613615d12ad7605916984a57197282328",
+        "9e5930182d1208d17e23d5c5431485577adb89c481ed86791ba9400728244d6a",
+        "40126a77b310e72ca6e41f3e390cce2846565d1adc4445771665d4acdc8ccb90",
+        "0dca85d6595c2bf0c9973a12c78dea4d9716373f056381d98fc42e224b5e4e19"
+      ],
+      "image": "assets/AJ-FOTO-126-dec16-1.jpg"
+    },
+    {
+      "name": "Cardigan cu buzunare și broderie pe piept",
+      "category": "Pulovere și cardigane",
+      "colors": [
+        "Roșu"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-127",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-127-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-127-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-127-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-127-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-127-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "df11d4eda4a0fad63098edc380d0971500bff5b0bc6a76b7642d4601460f5da6"
+      ],
+      "image": "assets/AJ-FOTO-127-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu panou floral multicolor",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Khaki"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-128",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-128-dec16-1.jpg",
+        "assets/AJ-FOTO-128-dec16-2.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-128-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-128-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-128-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-128-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-128-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-128-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-128-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-128-dec16-2-detail.webp",
+          "width": 1024,
+          "height": 576,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "fee182ce209aacd4bdb4205b2e6c0fd80e4075079a6d39f7ad32b4f27278af18",
+        "38bc12f4b2c196b2e99ed9c851c70ebddca1e38bf4de0304a012d33843a8a71b"
+      ],
+      "image": "assets/AJ-FOTO-128-dec16-1.jpg"
+    },
+    {
+      "name": "Jachetă matlasată cu guler și buzunare brodate",
+      "category": "Veste și jachete",
+      "colors": [
+        "Maro",
+        "Crem"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-129",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-129-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-129-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-129-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-129-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-129-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 576,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "cd9acc83da46924b7539baec7250c82ae8f0ba66a7e7b0fa5e43c7abb68d11bb"
+      ],
+      "image": "assets/AJ-FOTO-129-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu inserție florală asimetrică",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Gri închis"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-130",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-130-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-130-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-130-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-130-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-130-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "8dbfe2751e053ace100eaeea63958afba184afc39dee6578f3b9b2addf1d64ff"
+      ],
+      "image": "assets/AJ-FOTO-130-dec16-1.jpg"
+    },
+    {
+      "name": "Jeans cu buzunare brodate cu flori portocalii",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Gri închis"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-131",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-131-dec16-1.jpg",
+        "assets/AJ-FOTO-131-dec16-2.jpg",
+        "assets/AJ-FOTO-131-dec16-3.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-131-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-131-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-131-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-131-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-131-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-131-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-131-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-131-dec16-2-detail.webp",
+          "width": 1024,
+          "height": 576,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-131-dec16-3.jpg": {
+          "small": "assets/optimized/AJ-FOTO-131-dec16-3-small.webp",
+          "card": "assets/optimized/AJ-FOTO-131-dec16-3-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-131-dec16-3-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "66bdfd496bfc7330cc895380494acdbaee4c768145448af174da005008e733b5",
+        "eba7c510292825226f8466903ed85adf69dad2544ad2139a451a63c833c1a72c",
+        "03012106206b053a8844bc45cccbd37722b72b329fbc1dfc25d207aca4fedf88"
+      ],
+      "image": "assets/AJ-FOTO-131-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu șnur și tiv imprimat",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Bordo"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-132",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-132-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-132-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-132-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-132-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-132-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "45d590492164a864e7cd175548c8a57369824cd792cec1043d8993dc77b9017c"
+      ],
+      "image": "assets/AJ-FOTO-132-dec16-1.jpg"
+    },
+    {
+      "name": "Jachete cu borduri contrastante",
+      "category": "Veste și jachete",
+      "colors": [
+        "Roz",
+        "Roșu",
+        "Bleumarin"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-133",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-133-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-133-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-133-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-133-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-133-dec16-1-detail.webp",
+          "width": 1024,
+          "height": 576,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "061022d958d368b01a846511a8450b7857b93cfd7d12bfb30f8367fefd3fb889"
+      ],
+      "image": "assets/AJ-FOTO-133-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni în două tonuri cu noduri decorative",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Roșu cărămiziu"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-134",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-134-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-134-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-134-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-134-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-134-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "1693366bbc12d01e1d6e788467154c909f06cfc439a2246267ed88eb053a9823"
+      ],
+      "image": "assets/AJ-FOTO-134-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu cusături orizontale și tiv contrastant",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Gri"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-135",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-135-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-135-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-135-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-135-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-135-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "4cf59cc553c06940e052b37e221e86f272bdd6725527485967c7a867f9d9a9ac"
+      ],
+      "image": "assets/AJ-FOTO-135-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu petice florale și șnur contrastant",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Maro"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-136",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-136-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-136-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-136-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-136-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-136-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "8670b88ecadd3b4c1e766f67f2cd9ab85c5cf80290b9fb15577fe8daca4e2820"
+      ],
+      "image": "assets/AJ-FOTO-136-dec16-1.jpg"
+    },
+    {
+      "name": "Bluză cu mâneci ample și șnururi decorative",
+      "category": "Bluze și tricouri",
+      "colors": [
+        "Bordo"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-137",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-137-dec16-1.jpg",
+        "assets/AJ-FOTO-137-dec16-2.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-137-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-137-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-137-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-137-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        },
+        "assets/AJ-FOTO-137-dec16-2.jpg": {
+          "small": "assets/optimized/AJ-FOTO-137-dec16-2-small.webp",
+          "card": "assets/optimized/AJ-FOTO-137-dec16-2-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-137-dec16-2-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "764da75fc7dca8354bb5183c74d484387de12710d008f6c4ca5fc2454bfa5a75",
+        "f5145f2a98e8e34691d0b618f093ee121a39c611659d32106915ece0afeb1191"
+      ],
+      "image": "assets/AJ-FOTO-137-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu panouri laterale și tiv floral",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Muștar"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-138",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-138-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-138-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-138-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-138-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-138-dec16-1-detail.webp",
+          "width": 576,
+          "height": 1024,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "de3417702c20b70d6a2bf4215c778df472f4671539b4462fadea10423eb76e10"
+      ],
+      "image": "assets/AJ-FOTO-138-dec16-1.jpg"
+    },
+    {
+      "name": "Pantaloni cu buline mici și manșete pufoase",
+      "category": "Pantaloni și jeans",
+      "colors": [
+        "Maro"
+      ],
+      "addedAt": "2026-12-16T19:22:05Z",
+      "isNew": true,
+      "code": "AJ-FOTO-139",
+      "internalCode": true,
+      "images": [
+        "assets/AJ-FOTO-139-dec16-1.jpg"
+      ],
+      "media": {
+        "assets/AJ-FOTO-139-dec16-1.jpg": {
+          "small": "assets/optimized/AJ-FOTO-139-dec16-1-small.webp",
+          "card": "assets/optimized/AJ-FOTO-139-dec16-1-card.webp",
+          "detail": "assets/optimized/AJ-FOTO-139-dec16-1-detail.webp",
+          "width": 1099,
+          "height": 1431,
+          "cardFit": "contain"
+        }
+      },
+      "sourceHashes": [
+        "5900db07bf92c1da8e2d2321d48fc5349e0bf96f949dbc072883b18e9a63f056"
+      ],
+      "image": "assets/AJ-FOTO-139-dec16-1.jpg"
     }
   ],
   "whatsappContacts": [
