@@ -188,10 +188,15 @@ function openCollection(category){
  const active=$('#mobileCategories button[aria-pressed="true"]');if(active&&$('#mobileCategories').getClientRects().length)$('#mobileCategories').scrollLeft=active.offsetLeft-$('#mobileCategories').offsetLeft-12;
 }
 const favoriteCodes = new Set();
-try {
- const saved = JSON.parse(localStorage.getItem('aj-favorites') || '[]');
- if(Array.isArray(saved)) saved.forEach(code=>favoriteCodes.add(code));
-} catch {}
+function restoreFavorites(){
+ try {
+  const saved = JSON.parse(localStorage.getItem('aj-favorites') || '[]');
+  if(Array.isArray(saved)) for(const code of saved){
+   if(catalog.products.some(p=>p.code===code))favoriteCodes.add(code);
+  }
+ } catch {}
+ updateFavorites();
+}
 let onlyFavorites = false;
 function updateFavorites(){
  for(const id of ['#headerFavorites','#dockFavorites']){
@@ -371,7 +376,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=67').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=87').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#backToCollections').onclick=()=>openCollection('');
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});

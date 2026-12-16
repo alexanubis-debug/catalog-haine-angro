@@ -33,6 +33,7 @@
     const row=el('tr','');
     if(index===0){
      const cell=el('td','','order-image-cell'),button=el('button','','order-photo-button'),img=el('img',''),icon=el('span','⌕','photo-symbol');cell.rowSpan=rows.length;button.type='button';button.setAttribute('aria-label','Mărește fotografia: '+r[0]);button.setAttribute('aria-haspopup','dialog');icon.setAttribute('aria-hidden','true');
+     img.onerror=()=>{cell.textContent='—';cell.title='Fotografie indisponibilă';};
      img.src=r[5].split('#')[0];img.alt=r[1];img.loading='lazy';img.referrerPolicy='no-referrer';if(r[6]){img.className='framed';img.style.objectPosition=r[6]+' center';}
      button.append(img,icon);button.onclick=()=>{opener=button;largeFrame=r[6];large.className=largeFrame?'framed':'';large.style.objectPosition=largeFrame?largeFrame+' center':'center';large.style.width='';large.style.height='';large.alt=r[1];document.querySelector('#orderPhotoTitle').textContent=r[0];large.src=r[5].split('#')[0];modal.showModal();document.body.style.overflow='hidden';if(large.complete)fit();};cell.append(button);row.append(cell);
     }
