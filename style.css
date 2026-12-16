@@ -285,7 +285,6 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 .product .code{letter-spacing:1px;font-weight:600;color:var(--accent)}
 .product .name{letter-spacing:-.25px}
 .product .arrow{background:var(--accent);color:var(--surface)}
-:root:not([data-theme="dark"]) .product-tile .selection-toggle{background:var(--paper)}
 :root:not([data-theme="dark"]) #mobileCategories button[aria-pressed=false]{background:var(--paper)}
 @media(max-width:700px){
  .site-header .header-catalog-title h1{display:none}
@@ -387,10 +386,27 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .paris .product-tile .name{font-size:14px}
  .paris .product-tile .code{font-size:11px;letter-spacing:.3px}
  .paris .product-tile .card-info{padding:10px 0 7px}
- #dock{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);z-index:40;padding:8px 0 calc(9px + env(safe-area-inset-bottom))}
- #dock button{display:grid;justify-items:center;align-content:center;gap:5px;font:11px Arial;min-height:46px}
- #dock button[aria-pressed=true] svg{fill:currentColor}
- #dock button[data-count]:not([data-count=""]):after{right:calc(50% - 23px);top:0}
+ #dock{
+  position:fixed;z-index:40;inset-inline:0;margin-inline:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:repeat(5,1fr);width:min(420px,calc(100% - 40px));
+  padding:4px;border-radius:40px;border:1px solid #ffffff36;
+  background:rgba(17,15,14,.86);color:white;box-shadow:0 4px 16px #0003,inset 0 1px 2px #ffffff12;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)
+ }
+ #dock button{
+  display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:30px;font-size:0
+ }
+ #dock button svg{width:24px;height:24px;stroke-width:1.9}
+ #dock button:focus-visible{outline:2px solid white;outline-offset:-2px}
+ .paris:has(#searchPanel:not([hidden])) #dockSearch,
+ .paris:has(#searchPanel[hidden]) #dockFavorites[aria-pressed=true],
+ .paris:has(#searchPanel[hidden]) #dock:not(:has([aria-pressed=true])) #dockHome,
+ #dock button:active{background:#ffffff30}
+ #dock button[aria-pressed=true] svg,
+ .paris:has(#searchPanel[hidden]) #dock:not(:has([aria-pressed=true])) #dockHome svg{fill:currentColor}
+ #dock button[data-count]:not([data-count=""]):after{
+  right:calc(50% - 24px);top:0;background:#ffded0;color:#361d13;font-weight:bold
+ }
  .paris .selection-bar{display:none}
 }
 .paris #menuDialog #catalogThemeToggle{display:flex;margin:0 0 16px}
