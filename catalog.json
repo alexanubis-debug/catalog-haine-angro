@@ -9275,7 +9275,8 @@
       ],
       "description": "85% bumbac, 15% poliester.",
       "images": [
-        "assets/TY261175-studio-v90.jpg"
+        "assets/TY261175-studio-v90.jpg",
+        "assets/aj-v91-08ec6f7ab1c7.jpg"
       ],
       "media": {
         "assets/TY261175-dec16-1.jpg": {
@@ -9293,10 +9294,19 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-08ec6f7ab1c7.jpg": {
+          "small": "assets/optimized/aj-v91-08ec6f7ab1c7-small.webp",
+          "card": "assets/optimized/aj-v91-08ec6f7ab1c7-card.webp",
+          "detail": "assets/optimized/aj-v91-08ec6f7ab1c7-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
-        "311eeafbb0166afaff5e8e037a2a2728568a585064e2d88cbe190f5caaf3e424"
+        "311eeafbb0166afaff5e8e037a2a2728568a585064e2d88cbe190f5caaf3e424",
+        "08ec6f7ab1c708072ee4bc2f2cacfc928d0e25578f2de7ae27aee30f2995745d"
       ],
       "image": "assets/TY261175-studio-v90.jpg",
       "referenceImages": [
@@ -9318,7 +9328,9 @@
       "internalCode": true,
       "images": [
         "assets/AJ-FOTO-123-dec16-1.jpg",
-        "assets/AJ-FOTO-123-dec16-2.jpg"
+        "assets/AJ-FOTO-123-dec16-2.jpg",
+        "assets/aj-v91-9c67f26d6a6e.jpg",
+        "assets/aj-v91-e18099d69496.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-123-dec16-1.jpg": {
@@ -9336,11 +9348,29 @@
           "width": 1536,
           "height": 1024,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-9c67f26d6a6e.jpg": {
+          "small": "assets/optimized/aj-v91-9c67f26d6a6e-small.webp",
+          "card": "assets/optimized/aj-v91-9c67f26d6a6e-card.webp",
+          "detail": "assets/optimized/aj-v91-9c67f26d6a6e-detail.webp",
+          "width": 1099,
+          "height": 1431,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-e18099d69496.jpg": {
+          "small": "assets/optimized/aj-v91-e18099d69496-small.webp",
+          "card": "assets/optimized/aj-v91-e18099d69496-card.webp",
+          "detail": "assets/optimized/aj-v91-e18099d69496-detail.webp",
+          "width": 1101,
+          "height": 1429,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
         "bf60991e8199304f4d19f631dd6dd7dd4e9fad4587bdd09935278e0b88058821",
-        "b8a4f534b8f5bf5f25fb716196ab7f094e7a642fc9951649f0c17bb9c83c2692"
+        "b8a4f534b8f5bf5f25fb716196ab7f094e7a642fc9951649f0c17bb9c83c2692",
+        "9c67f26d6a6ed512d80f1eb6c387d1eebbb5a35c5d226ceac4b723dcfb0d73e3",
+        "e18099d6949673c887491ccda065059ad124673da9e7f0c01a9c36b10b9179ca"
       ],
       "image": "assets/AJ-FOTO-123-dec16-1.jpg"
     },
@@ -9357,7 +9387,8 @@
       "images": [
         "assets/AJ-FOTO-124-dec16-1.jpg",
         "assets/AJ-FOTO-124-dec16-2.jpg",
-        "assets/AJ-FOTO-124-dec16-3.jpg"
+        "assets/AJ-FOTO-124-dec16-3.jpg",
+        "assets/aj-v91-16d71ce090bd.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-124-dec16-1.jpg": {
@@ -9391,13 +9422,22 @@
           "width": 576,
           "height": 1024,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-16d71ce090bd.jpg": {
+          "small": "assets/optimized/aj-v91-16d71ce090bd-small.webp",
+          "card": "assets/optimized/aj-v91-16d71ce090bd-card.webp",
+          "detail": "assets/optimized/aj-v91-16d71ce090bd-detail.webp",
+          "width": 1099,
+          "height": 1431,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
         "56be422e5d8bff399e9c6db70220390a46e8190b6dacb93dded6d23a61f1befd",
         "208ecf3ab122815c493c2d9018361146fb8902369a032af300d9022f7c217353",
         "10b1b44434c35b43e4585550001d822b5c67ac06a3617f4d4d881de5ad0b7457",
-        "bf0c38108c1ac4d1f53434d70758d18bb39b368a4a90650ebc33f77b2ec3dd0c"
+        "bf0c38108c1ac4d1f53434d70758d18bb39b368a4a90650ebc33f77b2ec3dd0c",
+        "16d71ce090bdba000490f6b669c70fd2ec7ea681ff82c1888bee57298a3e0d93"
       ],
       "image": "assets/AJ-FOTO-124-dec16-1.jpg",
       "referenceImages": [
@@ -9568,7 +9608,11 @@
       "code": "AJ-FOTO-128",
       "internalCode": true,
       "images": [
-        "assets/AJ-FOTO-128-studio-v90.jpg"
+        "assets/AJ-FOTO-128-studio-v90.jpg",
+        "assets/aj-v91-5784cd3e548c.jpg",
+        "assets/aj-v91-5b5cbc458998.jpg",
+        "assets/aj-v91-d5529cd33ff9.jpg",
+        "assets/aj-v91-c95eee268ff3.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-128-dec16-1.jpg": {
@@ -9594,11 +9638,47 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-5784cd3e548c.jpg": {
+          "small": "assets/optimized/aj-v91-5784cd3e548c-small.webp",
+          "card": "assets/optimized/aj-v91-5784cd3e548c-card.webp",
+          "detail": "assets/optimized/aj-v91-5784cd3e548c-detail.webp",
+          "width": 851,
+          "height": 1849,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-5b5cbc458998.jpg": {
+          "small": "assets/optimized/aj-v91-5b5cbc458998-small.webp",
+          "card": "assets/optimized/aj-v91-5b5cbc458998-card.webp",
+          "detail": "assets/optimized/aj-v91-5b5cbc458998-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-d5529cd33ff9.jpg": {
+          "small": "assets/optimized/aj-v91-d5529cd33ff9-small.webp",
+          "card": "assets/optimized/aj-v91-d5529cd33ff9-card.webp",
+          "detail": "assets/optimized/aj-v91-d5529cd33ff9-detail.webp",
+          "width": 1089,
+          "height": 1444,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-c95eee268ff3.jpg": {
+          "small": "assets/optimized/aj-v91-c95eee268ff3-small.webp",
+          "card": "assets/optimized/aj-v91-c95eee268ff3-card.webp",
+          "detail": "assets/optimized/aj-v91-c95eee268ff3-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
         "fee182ce209aacd4bdb4205b2e6c0fd80e4075079a6d39f7ad32b4f27278af18",
-        "38bc12f4b2c196b2e99ed9c851c70ebddca1e38bf4de0304a012d33843a8a71b"
+        "38bc12f4b2c196b2e99ed9c851c70ebddca1e38bf4de0304a012d33843a8a71b",
+        "5784cd3e548cdc6f0c308c378e359e2b6b0a8200a82ef1f43973053bc2ef2a6d",
+        "5b5cbc458998d89ad9ef2973c62c1712cb9c418ac75dd7716e319c5e9fc35c5a",
+        "d5529cd33ff969cf2fe149c9c18ac256e05b9bf1c71899f1cfffade37262acf0",
+        "c95eee268ff36b91c12c45fff8a73558a32a8e254f9ad550dc51a2f5230fae7e"
       ],
       "image": "assets/AJ-FOTO-128-studio-v90.jpg",
       "referenceImages": [
@@ -9621,7 +9701,9 @@
       "code": "AJ-FOTO-129",
       "internalCode": true,
       "images": [
-        "assets/AJ-FOTO-129-studio-v90.jpg"
+        "assets/AJ-FOTO-129-studio-v90.jpg",
+        "assets/aj-v91-399def8ed7d9.jpg",
+        "assets/aj-v91-315ad9e36d49.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-129-dec16-1.jpg": {
@@ -9639,10 +9721,28 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-399def8ed7d9.jpg": {
+          "small": "assets/optimized/aj-v91-399def8ed7d9-small.webp",
+          "card": "assets/optimized/aj-v91-399def8ed7d9-card.webp",
+          "detail": "assets/optimized/aj-v91-399def8ed7d9-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-315ad9e36d49.jpg": {
+          "small": "assets/optimized/aj-v91-315ad9e36d49-small.webp",
+          "card": "assets/optimized/aj-v91-315ad9e36d49-card.webp",
+          "detail": "assets/optimized/aj-v91-315ad9e36d49-detail.webp",
+          "width": 1088,
+          "height": 1445,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
-        "cd9acc83da46924b7539baec7250c82ae8f0ba66a7e7b0fa5e43c7abb68d11bb"
+        "cd9acc83da46924b7539baec7250c82ae8f0ba66a7e7b0fa5e43c7abb68d11bb",
+        "399def8ed7d90133397b04da2dd55dbfaf7dda3ec6ff3024fba635bf41baf2d6",
+        "315ad9e36d491e89b6456307b2bc7764ea992e67986e97ff3e77d941c6388abd"
       ],
       "image": "assets/AJ-FOTO-129-studio-v90.jpg",
       "referenceImages": [
@@ -9705,7 +9805,9 @@
       "code": "AJ-FOTO-131",
       "internalCode": true,
       "images": [
-        "assets/AJ-FOTO-131-studio-v90.jpg"
+        "assets/AJ-FOTO-131-studio-v90.jpg",
+        "assets/aj-v91-9159650ac7c0.jpg",
+        "assets/aj-v91-dfab1f519997.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-131-dec16-1.jpg": {
@@ -9739,12 +9841,30 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-9159650ac7c0.jpg": {
+          "small": "assets/optimized/aj-v91-9159650ac7c0-small.webp",
+          "card": "assets/optimized/aj-v91-9159650ac7c0-card.webp",
+          "detail": "assets/optimized/aj-v91-9159650ac7c0-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-dfab1f519997.jpg": {
+          "small": "assets/optimized/aj-v91-dfab1f519997-small.webp",
+          "card": "assets/optimized/aj-v91-dfab1f519997-card.webp",
+          "detail": "assets/optimized/aj-v91-dfab1f519997-detail.webp",
+          "width": 1199,
+          "height": 1312,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
         "66bdfd496bfc7330cc895380494acdbaee4c768145448af174da005008e733b5",
         "eba7c510292825226f8466903ed85adf69dad2544ad2139a451a63c833c1a72c",
-        "03012106206b053a8844bc45cccbd37722b72b329fbc1dfc25d207aca4fedf88"
+        "03012106206b053a8844bc45cccbd37722b72b329fbc1dfc25d207aca4fedf88",
+        "9159650ac7c007fb7268bfe8a93243ba280fd9db7da5fee7dadcbc41f035308e",
+        "dfab1f519997ffe8a16f5871cd3e25fc7f19f5f467147cce5c8db8686cc05792"
       ],
       "image": "assets/AJ-FOTO-131-studio-v90.jpg",
       "referenceImages": [
@@ -9811,7 +9931,11 @@
       "code": "AJ-FOTO-133",
       "internalCode": true,
       "images": [
-        "assets/AJ-FOTO-133-studio-v90.jpg"
+        "assets/AJ-FOTO-133-studio-v90.jpg",
+        "assets/aj-v91-03acc5a01bb1.jpg",
+        "assets/aj-v91-d96cb943bdf4.jpg",
+        "assets/aj-v91-bd99838e8e1a.jpg",
+        "assets/aj-v91-e104490835db.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-133-dec16-1.jpg": {
@@ -9829,10 +9953,46 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-03acc5a01bb1.jpg": {
+          "small": "assets/optimized/aj-v91-03acc5a01bb1-small.webp",
+          "card": "assets/optimized/aj-v91-03acc5a01bb1-card.webp",
+          "detail": "assets/optimized/aj-v91-03acc5a01bb1-detail.webp",
+          "width": 1024,
+          "height": 1535,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-d96cb943bdf4.jpg": {
+          "small": "assets/optimized/aj-v91-d96cb943bdf4-small.webp",
+          "card": "assets/optimized/aj-v91-d96cb943bdf4-card.webp",
+          "detail": "assets/optimized/aj-v91-d96cb943bdf4-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-bd99838e8e1a.jpg": {
+          "small": "assets/optimized/aj-v91-bd99838e8e1a-small.webp",
+          "card": "assets/optimized/aj-v91-bd99838e8e1a-card.webp",
+          "detail": "assets/optimized/aj-v91-bd99838e8e1a-detail.webp",
+          "width": 1088,
+          "height": 1446,
+          "cardFit": "contain"
+        },
+        "assets/aj-v91-e104490835db.jpg": {
+          "small": "assets/optimized/aj-v91-e104490835db-small.webp",
+          "card": "assets/optimized/aj-v91-e104490835db-card.webp",
+          "detail": "assets/optimized/aj-v91-e104490835db-detail.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
-        "061022d958d368b01a846511a8450b7857b93cfd7d12bfb30f8367fefd3fb889"
+        "061022d958d368b01a846511a8450b7857b93cfd7d12bfb30f8367fefd3fb889",
+        "03acc5a01bb1cedd4141025d6240f3ea0f697700dde1819a79eb7508a1138525",
+        "d96cb943bdf4dda7d079e71dd4e85998a741c5d402c644b816959542ffd44adc",
+        "bd99838e8e1abb8817651899528570cc724556adf9c8d68647c2c83c7d0666c2",
+        "e104490835db33bbc891121df6e7319b63a2d782a39265880d11169f60185f24"
       ],
       "image": "assets/AJ-FOTO-133-studio-v90.jpg",
       "referenceImages": [
@@ -10073,7 +10233,8 @@
       "code": "AJ-FOTO-139",
       "internalCode": true,
       "images": [
-        "assets/AJ-FOTO-139-dec16-1.jpg"
+        "assets/AJ-FOTO-139-dec16-1.jpg",
+        "assets/aj-v91-c0fb2fb15b6f.jpg"
       ],
       "media": {
         "assets/AJ-FOTO-139-dec16-1.jpg": {
@@ -10083,10 +10244,19 @@
           "width": 1099,
           "height": 1431,
           "cardFit": "contain"
+        },
+        "assets/aj-v91-c0fb2fb15b6f.jpg": {
+          "small": "assets/optimized/aj-v91-c0fb2fb15b6f-small.webp",
+          "card": "assets/optimized/aj-v91-c0fb2fb15b6f-card.webp",
+          "detail": "assets/optimized/aj-v91-c0fb2fb15b6f-detail.webp",
+          "width": 1099,
+          "height": 1431,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
-        "5900db07bf92c1da8e2d2321d48fc5349e0bf96f949dbc072883b18e9a63f056"
+        "5900db07bf92c1da8e2d2321d48fc5349e0bf96f949dbc072883b18e9a63f056",
+        "c0fb2fb15b6f15424fde817eca1de7abae8f5e6f6623fba100e99d72e05bfaf0"
       ],
       "image": "assets/AJ-FOTO-139-dec16-1.jpg"
     }
