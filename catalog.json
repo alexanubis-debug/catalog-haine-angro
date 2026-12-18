@@ -16,6 +16,8 @@
       "category": "Compleuri",
       "addedAt": "2026-11-04T19:23:27Z",
       "images": [
+        "assets/DR207AB-Verde-bob.webp",
+        "assets/DR207AB-Negru-bob.webp",
         "assets/DR207AB-dec16-1.jpg"
       ],
       "media": {
@@ -26,12 +28,32 @@
           "width": 1024,
           "height": 1536,
           "cardFit": "contain"
+        },
+        "assets/DR207AB-Verde-bob.webp": {
+          "small": "assets/optimized/DR207AB-Verde-bob-360.webp",
+          "card": "assets/optimized/DR207AB-Verde-bob-640.webp",
+          "detail": "assets/DR207AB-Verde-bob.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/DR207AB-Negru-bob.webp": {
+          "small": "assets/optimized/DR207AB-Negru-bob-360.webp",
+          "card": "assets/optimized/DR207AB-Negru-bob-640.webp",
+          "detail": "assets/DR207AB-Negru-bob.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
       "sourceHashes": [
         "7ce4863d869c1086a6fba64d7db29165c768a142961c4f979bbb0b39cb8c09f2"
       ],
-      "image": "assets/DR207AB-dec16-1.jpg"
+      "image": "assets/DR207AB-Verde-bob.webp",
+      "aiImages": [
+        "assets/DR207AB-Verde-bob.webp",
+        "assets/DR207AB-Negru-bob.webp"
+      ]
     },
     {
       "code": "A-86952",
@@ -43,7 +65,7 @@
         "Verde",
         "Negru"
       ],
-      "image": "assets/A-86952-studio-pair.png#left",
+      "image": "assets/A-86952-Coffee-bob.webp",
       "category": "Compleuri",
       "media": {
         "assets/A-86952-studio-pair.png#left": {
@@ -61,6 +83,22 @@
           "width": 768,
           "height": 1024,
           "frame": "right"
+        },
+        "assets/A-86952-Coffee-bob.webp": {
+          "small": "assets/optimized/A-86952-Coffee-bob-360.webp",
+          "card": "assets/optimized/A-86952-Coffee-bob-640.webp",
+          "detail": "assets/A-86952-Coffee-bob.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
+        },
+        "assets/A-86952-Verde-bob.webp": {
+          "small": "assets/optimized/A-86952-Verde-bob-360.webp",
+          "card": "assets/optimized/A-86952-Verde-bob-640.webp",
+          "detail": "assets/A-86952-Verde-bob.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardFit": "contain"
         }
       },
       "sizes": [
@@ -68,10 +106,14 @@
       ],
       "studioPair": "assets/A-86952-studio-pair.png",
       "images": [
+        "assets/A-86952-Coffee-bob.webp",
+        "assets/A-86952-Verde-bob.webp",
         "assets/A-86952-studio-pair.png#left",
         "assets/A-86952-studio-pair.png#right"
       ],
       "aiImages": [
+        "assets/A-86952-Coffee-bob.webp",
+        "assets/A-86952-Verde-bob.webp",
         "assets/A-86952-studio-pair.png#left",
         "assets/A-86952-studio-pair.png#right"
       ],
