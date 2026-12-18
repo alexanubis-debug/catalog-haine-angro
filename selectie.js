@@ -118,7 +118,7 @@ function render({products, missing, duplicates, rows}) {
 }
 
 async function start() {
-  const response = await fetch('catalog.json?v=94', {cache:'no-cache'});
+  const response = await fetch('catalog.json?v=95', {cache:'no-cache'});
   if (!response.ok) throw Error();
   const matcher = createMatcher((await response.json()).products);
   if (!input) {
