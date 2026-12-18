@@ -236,50 +236,6 @@
       "addedAt": "2026-11-04T19:23:27Z"
     },
     {
-      "code": "P1559",
-      "name": "Compleu cu detalii contrastante",
-      "colors": [
-        "Bordo",
-        "Gri",
-        "Coffee",
-        "Camel",
-        "Negru"
-      ],
-      "image": "assets/P1559-studio-pair.png#left",
-      "category": "Compleuri",
-      "media": {
-        "assets/P1559-studio-pair.png#left": {
-          "small": "assets/optimized/P1559-studio-pair-small.webp",
-          "card": "assets/optimized/P1559-studio-pair-card.webp",
-          "detail": "assets/optimized/P1559-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/P1559-studio-pair.png#right": {
-          "small": "assets/optimized/P1559-studio-pair-small.webp",
-          "card": "assets/optimized/P1559-studio-pair-card.webp",
-          "detail": "assets/optimized/P1559-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/P1559-studio-pair.png",
-      "images": [
-        "assets/P1559-studio-pair.png#left",
-        "assets/P1559-studio-pair.png#right"
-      ],
-      "aiImages": [
-        "assets/P1559-studio-pair.png#left",
-        "assets/P1559-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T19:23:27Z"
-    },
-    {
       "code": "A-87267",
       "name": "Compleu cu glugă și fermoar",
       "colors": [
@@ -397,49 +353,6 @@
       "addedAt": "2026-11-04T19:23:27Z"
     },
     {
-      "code": "A-86979",
-      "name": "Compleu cu nasturi laterali",
-      "colors": [
-        "Coffee",
-        "Crem",
-        "Verde",
-        "Negru"
-      ],
-      "image": "assets/A-86979-studio-pair.png#left",
-      "category": "Compleuri",
-      "media": {
-        "assets/A-86979-studio-pair.png#left": {
-          "small": "assets/optimized/A-86979-studio-pair-small.webp",
-          "card": "assets/optimized/A-86979-studio-pair-card.webp",
-          "detail": "assets/optimized/A-86979-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/A-86979-studio-pair.png#right": {
-          "small": "assets/optimized/A-86979-studio-pair-small.webp",
-          "card": "assets/optimized/A-86979-studio-pair-card.webp",
-          "detail": "assets/optimized/A-86979-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/A-86979-studio-pair.png",
-      "images": [
-        "assets/A-86979-studio-pair.png#left",
-        "assets/A-86979-studio-pair.png#right"
-      ],
-      "aiImages": [
-        "assets/A-86979-studio-pair.png#left",
-        "assets/A-86979-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T19:23:27Z"
-    },
-    {
       "code": "A86547",
       "name": "Compleu cu decolteu în V și buzunare",
       "colors": [
@@ -473,49 +386,6 @@
       "colorVariantsImage": "assets/A86547-clean-colors.png",
       "sizes": [
         "TU"
-      ],
-      "addedAt": "2026-11-04T19:23:27Z"
-    },
-    {
-      "code": "A-8207",
-      "name": "Compleu cu finisaje contrastante",
-      "colors": [
-        "Coffee",
-        "Crem",
-        "Verde",
-        "Negru"
-      ],
-      "image": "assets/A-8207-studio-pair.png#left",
-      "category": "Compleuri",
-      "media": {
-        "assets/A-8207-studio-pair.png#left": {
-          "small": "assets/optimized/A-8207-studio-pair-small.webp",
-          "card": "assets/optimized/A-8207-studio-pair-card.webp",
-          "detail": "assets/optimized/A-8207-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/A-8207-studio-pair.png#right": {
-          "small": "assets/optimized/A-8207-studio-pair-small.webp",
-          "card": "assets/optimized/A-8207-studio-pair-card.webp",
-          "detail": "assets/optimized/A-8207-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/A-8207-studio-pair.png",
-      "images": [
-        "assets/A-8207-studio-pair.png#left",
-        "assets/A-8207-studio-pair.png#right"
-      ],
-      "aiImages": [
-        "assets/A-8207-studio-pair.png#left",
-        "assets/A-8207-studio-pair.png#right"
       ],
       "addedAt": "2026-11-04T19:23:27Z"
     },
@@ -3002,47 +2872,6 @@
       "addedAt": "2026-11-04T20:50:39Z"
     },
     {
-      "code": "JK9436AB",
-      "name": "Compleu cu mâneci scurte și motiv floral",
-      "colors": [
-        "Alb",
-        "Bej",
-        "Gri",
-        "Coffee",
-        "Negru"
-      ],
-      "image": "assets/JK9436AB-studio-pair.png#left",
-      "images": [
-        "assets/JK9436AB-studio-pair.png#left",
-        "assets/JK9436AB-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/JK9436AB-studio-pair.png#left": {
-          "small": "assets/optimized/JK9436AB-studio-pair-small.webp",
-          "card": "assets/optimized/JK9436AB-studio-pair-card.webp",
-          "detail": "assets/optimized/JK9436AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/JK9436AB-studio-pair.png#right": {
-          "small": "assets/optimized/JK9436AB-studio-pair-small.webp",
-          "card": "assets/optimized/JK9436AB-studio-pair-card.webp",
-          "detail": "assets/optimized/JK9436AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "studioPair": "assets/JK9436AB-studio-pair.png",
-      "aiImages": [
-        "assets/JK9436AB-studio-pair.png#left",
-        "assets/JK9436AB-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T20:50:39Z"
-    },
-    {
       "code": "055",
       "name": "Bluză cu inserții cu imprimeu animal",
       "colors": [
@@ -3127,50 +2956,6 @@
       "aiImages": [
         "assets/HJD7230-studio-pair.png#left",
         "assets/HJD7230-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-04T20:50:39Z"
-    },
-    {
-      "code": "HJD7225",
-      "name": "Compleu cu nasturi decorativi",
-      "colors": [
-        "Negru",
-        "Coffee",
-        "Gri",
-        "Khaki"
-      ],
-      "image": "assets/HJD7225-studio-pair.png#left",
-      "images": [
-        "assets/HJD7225-studio-pair.png#left",
-        "assets/HJD7225-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/HJD7225-studio-pair.png#left": {
-          "small": "assets/optimized/HJD7225-studio-pair-small.webp",
-          "card": "assets/optimized/HJD7225-studio-pair-card.webp",
-          "detail": "assets/optimized/HJD7225-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/HJD7225-studio-pair.png#right": {
-          "small": "assets/optimized/HJD7225-studio-pair-small.webp",
-          "card": "assets/optimized/HJD7225-studio-pair-card.webp",
-          "detail": "assets/optimized/HJD7225-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "S/M",
-        "L/XL"
-      ],
-      "studioPair": "assets/HJD7225-studio-pair.png",
-      "aiImages": [
-        "assets/HJD7225-studio-pair.png#left",
-        "assets/HJD7225-studio-pair.png#right"
       ],
       "addedAt": "2026-11-04T20:50:39Z"
     },
@@ -4731,50 +4516,6 @@
       "addedAt": "2026-11-05T18:46:35Z"
     },
     {
-      "code": "B1020AB",
-      "name": "Compleu cu guler înalt",
-      "colors": [
-        "Bej",
-        "Khaki",
-        "Gri",
-        "Negru"
-      ],
-      "image": "assets/B1020AB-studio-pair.png#left",
-      "images": [
-        "assets/B1020AB-studio-pair.png#left",
-        "assets/B1020AB-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/B1020AB-studio-pair.png#left": {
-          "small": "assets/optimized/B1020AB-studio-pair-small.webp",
-          "card": "assets/optimized/B1020AB-studio-pair-card.webp",
-          "detail": "assets/optimized/B1020AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/B1020AB-studio-pair.png#right": {
-          "small": "assets/optimized/B1020AB-studio-pair-small.webp",
-          "card": "assets/optimized/B1020AB-studio-pair-card.webp",
-          "detail": "assets/optimized/B1020AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "S/M",
-        "M/L"
-      ],
-      "studioPair": "assets/B1020AB-studio-pair.png",
-      "aiImages": [
-        "assets/B1020AB-studio-pair.png#left",
-        "assets/B1020AB-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-05T18:46:35Z"
-    },
-    {
       "code": "MY1091",
       "name": "Bluză cu nasturi decorativi pe umăr",
       "colors": [
@@ -4890,95 +4631,6 @@
       "addedAt": "2026-11-05T18:46:35Z"
     },
     {
-      "code": "FM113",
-      "name": "Compleu cu mâneci scurte și pantaloni largi",
-      "colors": [
-        "Khaki",
-        "Gri",
-        "Albastru",
-        "Coffee",
-        "Negru"
-      ],
-      "image": "assets/FM113-studio-pair.png#left",
-      "images": [
-        "assets/FM113-studio-pair.png#left",
-        "assets/FM113-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/FM113-studio-pair.png#left": {
-          "small": "assets/optimized/FM113-studio-pair-small.webp",
-          "card": "assets/optimized/FM113-studio-pair-card.webp",
-          "detail": "assets/optimized/FM113-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/FM113-studio-pair.png#right": {
-          "small": "assets/optimized/FM113-studio-pair-small.webp",
-          "card": "assets/optimized/FM113-studio-pair-card.webp",
-          "detail": "assets/optimized/FM113-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "studioPair": "assets/FM113-studio-pair.png",
-      "aiImages": [
-        "assets/FM113-studio-pair.png#left",
-        "assets/FM113-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-05T18:46:35Z"
-    },
-    {
-      "code": "AJ-FOTO-054",
-      "name": "Compleu cu rochie plisată și bluză",
-      "colors": [
-        "Khaki",
-        "Bordo",
-        "Albastru închis",
-        "Bej",
-        "Negru"
-      ],
-      "image": "assets/AJ-FOTO-054-studio-pair.png#left",
-      "images": [
-        "assets/AJ-FOTO-054-studio-pair.png#left",
-        "assets/AJ-FOTO-054-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "internalCode": true,
-      "media": {
-        "assets/AJ-FOTO-054-studio-pair.png#left": {
-          "small": "assets/optimized/AJ-FOTO-054-studio-pair-small.webp",
-          "card": "assets/optimized/AJ-FOTO-054-studio-pair-card.webp",
-          "detail": "assets/optimized/AJ-FOTO-054-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left",
-          "frameLabel": "Set complet: bluză și rochie"
-        },
-        "assets/AJ-FOTO-054-studio-pair.png#right": {
-          "small": "assets/optimized/AJ-FOTO-054-studio-pair-small.webp",
-          "card": "assets/optimized/AJ-FOTO-054-studio-pair-card.webp",
-          "detail": "assets/optimized/AJ-FOTO-054-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right",
-          "frameLabel": "Rochia purtată fără bluză"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/AJ-FOTO-054-studio-pair.png",
-      "aiImages": [
-        "assets/AJ-FOTO-054-studio-pair.png#left",
-        "assets/AJ-FOTO-054-studio-pair.png#right"
-      ],
-      "description": "Set din două piese: rochie fără mâneci, cu partea de jos plisată, și bluză separată cu decolteu în V.",
-      "addedAt": "2026-11-05T18:46:35Z"
-    },
-    {
       "code": "DH251",
       "name": "Cardigan cu ursuleț decorativ",
       "colors": [
@@ -5015,49 +4667,6 @@
       "aiImages": [
         "assets/DH251-studio-pair.png#left",
         "assets/DH251-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-05T18:46:35Z"
-    },
-    {
-      "code": "B1021AB",
-      "name": "Compleu cu aplicație decorativă",
-      "colors": [
-        "Bej",
-        "Khaki",
-        "Gri",
-        "Negru"
-      ],
-      "image": "assets/B1021AB-studio-pair.png#left",
-      "images": [
-        "assets/B1021AB-studio-pair.png#left",
-        "assets/B1021AB-studio-pair.png#right"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/B1021AB-studio-pair.png#left": {
-          "small": "assets/optimized/B1021AB-studio-pair-small.webp",
-          "card": "assets/optimized/B1021AB-studio-pair-card.webp",
-          "detail": "assets/optimized/B1021AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "left"
-        },
-        "assets/B1021AB-studio-pair.png#right": {
-          "small": "assets/optimized/B1021AB-studio-pair-small.webp",
-          "card": "assets/optimized/B1021AB-studio-pair-card.webp",
-          "detail": "assets/optimized/B1021AB-studio-pair-detail.webp",
-          "width": 768,
-          "height": 1024,
-          "frame": "right"
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "studioPair": "assets/B1021AB-studio-pair.png",
-      "aiImages": [
-        "assets/B1021AB-studio-pair.png#left",
-        "assets/B1021AB-studio-pair.png#right"
       ],
       "addedAt": "2026-11-05T18:46:35Z"
     },
@@ -5143,47 +4752,6 @@
       "aiImages": [
         "assets/CR520-studio-pair.png#left",
         "assets/CR520-studio-pair.png#right"
-      ],
-      "addedAt": "2026-11-05T18:46:35Z"
-    },
-    {
-      "code": "2319",
-      "name": "Compleu cu pulover și fustă scurtă",
-      "colors": [
-        "Bej",
-        "Khaki",
-        "Gri",
-        "Bordo",
-        "Albastru închis"
-      ],
-      "image": "assets/2319-studio-front.png",
-      "images": [
-        "assets/2319-studio-front.png",
-        "assets/2319-studio-angle.png"
-      ],
-      "category": "Compleuri",
-      "media": {
-        "assets/2319-studio-front.png": {
-          "small": "assets/optimized/2319-studio-front-small.webp",
-          "card": "assets/optimized/2319-studio-front-card.webp",
-          "detail": "assets/optimized/2319-studio-front-detail.webp",
-          "width": 1086,
-          "height": 1448
-        },
-        "assets/2319-studio-angle.png": {
-          "small": "assets/optimized/2319-studio-angle-small.webp",
-          "card": "assets/optimized/2319-studio-angle-card.webp",
-          "detail": "assets/optimized/2319-studio-angle-detail.webp",
-          "width": 1086,
-          "height": 1448
-        }
-      },
-      "sizes": [
-        "TU"
-      ],
-      "aiImages": [
-        "assets/2319-studio-front.png",
-        "assets/2319-studio-angle.png"
       ],
       "addedAt": "2026-11-05T18:46:35Z"
     },
@@ -6406,8 +5974,7 @@
         "Gri",
         "Crem",
         "Maro tobacco",
-        "Khaki",
-        "Bordo"
+        "Khaki"
       ],
       "isNew": true,
       "image": "assets/W2553AB-studio-20261123.png",
@@ -6429,7 +5996,8 @@
           "height": 1536
         }
       },
-      "addedAt": "2026-11-23T22:48:15Z"
+      "addedAt": "2026-11-23T22:48:15Z",
+      "limitedStock": true
     },
     {
       "code": "J529",
@@ -6596,38 +6164,6 @@
       "addedAt": "2026-11-23T22:48:15Z"
     },
     {
-      "code": "J293",
-      "name": "Compleu cu torsade și cardigan cu guler",
-      "category": "Compleuri",
-      "colors": [
-        "Bej",
-        "Coffee",
-        "Crem",
-        "Negru"
-      ],
-      "isNew": true,
-      "image": "assets/J293-studio-20261123.png",
-      "images": [
-        "assets/J293-studio-20261123.png"
-      ],
-      "aiImages": [
-        "assets/J293-studio-20261123.png"
-      ],
-      "sizes": [
-        "TU"
-      ],
-      "media": {
-        "assets/J293-studio-20261123.png": {
-          "small": "assets/optimized/J293-studio-20261123-small.webp",
-          "card": "assets/optimized/J293-studio-20261123-card.webp",
-          "detail": "assets/optimized/J293-studio-20261123-detail.webp",
-          "width": 1024,
-          "height": 1536
-        }
-      },
-      "addedAt": "2026-11-23T22:48:15Z"
-    },
-    {
       "code": "J566",
       "name": "Compleu cu cardigan și pantaloni largi",
       "category": "Compleuri",
@@ -6758,36 +6294,6 @@
       "addedAt": "2026-11-23T22:48:15Z"
     },
     {
-      "code": "W2279AB-B",
-      "name": "Compleu cu guler polo și pantaloni",
-      "category": "Compleuri",
-      "colors": [
-        "Crem",
-        "Bordo",
-        "Gri taupe",
-        "Gri albăstrui",
-        "Albastru închis"
-      ],
-      "isNew": true,
-      "image": "assets/W2279AB-B-studio-20261123.png",
-      "images": [
-        "assets/W2279AB-B-studio-20261123.png"
-      ],
-      "aiImages": [
-        "assets/W2279AB-B-studio-20261123.png"
-      ],
-      "media": {
-        "assets/W2279AB-B-studio-20261123.png": {
-          "small": "assets/optimized/W2279AB-B-studio-20261123-small.webp",
-          "card": "assets/optimized/W2279AB-B-studio-20261123-card.webp",
-          "detail": "assets/optimized/W2279AB-B-studio-20261123-detail.webp",
-          "width": 1024,
-          "height": 1536
-        }
-      },
-      "addedAt": "2026-11-23T22:48:15Z"
-    },
-    {
       "code": "C-154",
       "name": "Pulover cu romburi și decolteu în V",
       "category": "Pulovere și cardigane",
@@ -6816,38 +6322,6 @@
           "small": "assets/optimized/C-154-studio-20261123-small.webp",
           "card": "assets/optimized/C-154-studio-20261123-card.webp",
           "detail": "assets/optimized/C-154-studio-20261123-detail.webp",
-          "width": 1024,
-          "height": 1536
-        }
-      },
-      "addedAt": "2026-11-23T22:48:15Z"
-    },
-    {
-      "code": "W2623AB",
-      "name": "Compleu cu hanorac cu fermoar și pantaloni",
-      "category": "Compleuri",
-      "colors": [
-        "Negru",
-        "Coffee",
-        "Maro tobacco",
-        "Khaki"
-      ],
-      "isNew": true,
-      "image": "assets/W2623AB-studio-20261123.png",
-      "images": [
-        "assets/W2623AB-studio-20261123.png"
-      ],
-      "aiImages": [
-        "assets/W2623AB-studio-20261123.png"
-      ],
-      "sizes": [
-        "TU"
-      ],
-      "media": {
-        "assets/W2623AB-studio-20261123.png": {
-          "small": "assets/optimized/W2623AB-studio-20261123-small.webp",
-          "card": "assets/optimized/W2623AB-studio-20261123-card.webp",
-          "detail": "assets/optimized/W2623AB-studio-20261123-detail.webp",
           "width": 1024,
           "height": 1536
         }

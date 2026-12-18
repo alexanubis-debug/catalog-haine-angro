@@ -485,6 +485,9 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  align-self:flex-start;width:fit-content;margin:0 0 8px;padding:5px 9px;
  background:var(--ink);color:var(--surface);font:600 10px/1.2 Arial;letter-spacing:.5px
 }
+.paris .new-badge.limited-stock{background:#f4eadf;color:#704522}
+[data-theme=dark] .paris .new-badge.limited-stock{background:#3d3024;color:#ffdfbd}
+.paris .detail-info .available-shades{font:400 14px/1.45 Jost,sans-serif;color:var(--ink);margin:7px 0}
 .paris .new-badge.restocked{background:#e2eee7;color:#23503e}
 [data-theme=dark] .new-badge.restocked{background:#193728;color:#ceefdc}
 .paris .product-tile:has(.photo-next) .photo{cursor:grab;user-select:none;-webkit-user-drag:none}

@@ -3,6 +3,10 @@ import {createMatcher} from './coduri.mjs?v=74';
 const $ = id => document.getElementById(id);
 const input = $('message');
 
+function productTitle(product) {
+  return product.name + (product.limitedStock ? ' · Stoc limitat · ' + product.colors.join(', ') : '');
+}
+
 function card(product) {
   const tile = document.createElement('article');
   tile.className = 'product-tile';
@@ -15,7 +19,7 @@ function card(product) {
     <span class="card-info"><span class="code"></span><span class="name"></span>
     <span class="card-bottom">Vezi produsul <span class="arrow" aria-hidden="true">→</span></span></span>`;
   link.querySelector('.code').textContent = product.code;
-  link.querySelector('.name').textContent = product.name;
+  link.querySelector('.name').textContent = productTitle(product);
   const image = link.querySelector('img');
   const media = product.media?.[product.image];
   const original = product.image.split('#')[0];
@@ -44,7 +48,7 @@ function packingCard(product, rows) {
   const info = document.createElement('div');
   info.className = 'variants';
   const heading = document.createElement('h3');
-  heading.textContent = product.code + ' · ' + product.name;
+  heading.textContent = product.code + ' · ' + productTitle(product);
   info.append(heading);
   for (const row of rows) {
     const line = $('variant').content.firstElementChild.cloneNode(true);
@@ -114,7 +118,7 @@ function render({products, missing, duplicates, rows}) {
 }
 
 async function start() {
-  const response = await fetch('catalog.json', {cache:'no-cache'});
+  const response = await fetch('catalog.json?v=94', {cache:'no-cache'});
   if (!response.ok) throw Error();
   const matcher = createMatcher((await response.json()).products);
   if (!input) {
@@ -126,7 +130,7 @@ async function start() {
   input.disabled = false;
   input.oninput = () => render(matcher.parse(input.value));
   $('sample').onclick = () => {
-    input.value = 'A86952 negru TU 3 buc.\nDR207AB gri 2 buc.\nA-86952 negru TU 4 buc.\nP1559 bordo TU 5 buc.';
+    input.value = 'A86952 negru TU 3 buc.\nDR207AB gri 2 buc.\nA-86952 negru TU 4 buc.\nA-86913 crem TU 5 buc.';
     input.oninput();
   };
   $('clear').onclick = () => {

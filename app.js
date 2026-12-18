@@ -30,6 +30,7 @@ function photo(p,src=p.image,mode='detail'){
 function sizeText(p){return (p.sizes||[]).map(size=>size==='TU'?'Talie universală (TU)':size).join(' · ');}
 function info(p,parent){
  parent.append(el('p',(p.internalCode?'Cod intern: ':'Cod produs: ')+p.code,'code'),el('h2',p.name));
+ if(p.limitedStock)parent.append(el('p','Culori disponibile · '+p.colors.join(', '),'available-shades'));
  if(p.referenceImages?.length){
   const references=el('div',null,'reference-photos');
   if(p.aiImages?.includes(p.image))references.append(el('span','Prezentare pe model generată cu AI'));
@@ -311,6 +312,11 @@ function colorPreview(colors){
  return row;
 }
 function productBadge(product,parent){
+ if(product.limitedStock){
+  const label='Stoc limitat';
+  parent.prepend(el('span',label,'new-badge limited-stock'));
+  return label;
+ }
  const restock=Date.parse(product.restockedAt),now=Date.now();
  const returned=product.inStock!==false&&restock<=now&&now-restock<NEW_WINDOW_MS;
  if(!returned&&!isNewProduct(product,now))return;
@@ -395,7 +401,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=93').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=94').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');
