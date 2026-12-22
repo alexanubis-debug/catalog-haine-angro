@@ -14,7 +14,15 @@
 section{position:relative;max-width:480px;margin:auto;color:#fff7e2;isolation:isolate;overflow:hidden;padding:4.7cqw 0 5cqw}
 svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 h1{font:400 8.85cqw/1.1 HolidayCG,Georgia,serif;margin:1.55cqw 0 1.8cqw;letter-spacing:-.24cqw}
-p{font-size:max(12px,3.18cqw);line-height:1.56;margin:0;color:#fffbef}
+p{font:400 clamp(13px,3.55cqw,16px)/1.44 Manrope,sans-serif;margin:0 auto;width:76%;text-wrap:balance;color:#fffbef}
+p+p{margin-top:5px}
+.signature{font:400 clamp(17px,5cqw,22px)/1.2 HolidayCG,Georgia,serif;color:#ffda92;margin-top:8px}
+@media(max-width:760px){
+  section{padding:14px 0 23px}
+
+  svg > .pendant{transform-origin:var(--pin) 0;scale:1 var(--ratio)}
+  #branches{transform-origin:0 100%;scale:1 var(--ratio)}
+}
 .year{font:3.1cqw Georgia;letter-spacing:1cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;color:#f5d399}
 .year:before,.year:after{content:'';background:linear-gradient(90deg,transparent,#e5bc7b);width:10cqw;height:1px}.year:after{transform:rotate(180deg)}
 #close{position:absolute;right:0;top:0;width:44px;height:44px;font:200 5cqw/1 Arial;color:#ecdcbf;padding:0 0 8px 8px;cursor:pointer;background:none;border:0}
@@ -45,8 +53,10 @@ p{font-size:max(12px,3.18cqw);line-height:1.56;margin:0;color:#fffbef}
 @media (min-width:761px) {
   .wrap{max-width:none}
   section{max-width:none;min-height:174px;box-sizing:border-box;padding:12px 0;display:grid;align-content:center}
-  h1{font-size:48px;letter-spacing:-1px;margin:6px auto 8px;padding:0 12px}
-  p{font-size:17px;line-height:1.42}
+  h1{font-size:44px;letter-spacing:-1px;margin:3px auto 5px;padding:0 12px}
+  p{width:min(740px,100% - 310px);font-size:16px;line-height:1.4}
+  p+p{margin-top:2px}
+  .signature{font-size:23px;margin-top:6px}
   .year{font-size:15px;letter-spacing:5px;gap:12px}
   .year:before,.year:after{width:64px}
   #close{font-size:24px;padding:0;right:6px;top:3px}
@@ -66,7 +76,9 @@ p{font-size:max(12px,3.18cqw);line-height:1.56;margin:0;color:#fffbef}
 
 <g id="snow" fill="#fffdf3"></g><g id="lights" fill="#ffe1a4"></g><g id="panorama" fill="#ffe1a4"></g></svg>
 <button id="close" aria-label="Închide urarea">×</button>
-<div class="year">2027</div><h1>Sărbători fericite!</h1><p>Vă mulțumim că ne sunteți alături.<br>Un an nou cu bucurii și împliniri!</p>
+<div class="year">2027</div><h1>Sărbători fericite!</h1><p>Vă mulțumim pentru încredere și pentru că ne-ați fost alături în acest an.</p>
+<p>Vă dorim sărbători pline de bucurie și un&nbsp;2027 cu sănătate, prosperitate și împliniri!</p>
+<div class="signature">Cu drag, echipa AJ PARIS <span aria-hidden="true">♡</span></div>
 </section></div>`;
   const el = id => root.getElementById(id);
   const close = () => {
@@ -96,13 +108,13 @@ sprigs+='<path d="M'+i+' -1.5 q7 '+s*h*.32+' '+w+' '+s*h+' q-7 '+(-s*h*.43)+' -'
 sprigs+='</g>'}
 el('branches').innerHTML=sprigs;
 let lights='';
-for(let i=0;i<76;i++){let x=rand()*74,y=rand()*150;if(y>33&&y<117)x*=.68;if(i%2)x=390-x;lights+='<circle cx="'+x+'" cy="'+y+'" r="'+(.3+rand()*.95)+'" opacity="'+(.25+rand()*.65)+'"/>'}
-for(let [x,y,r] of [[48,73,4],[12,92,3],[88,20,3],[313,22,4],[374,95,5],[340,119,3],[85,131,3],[294,135,2],[195,134,4]])lights+='<g transform="translate('+x+' '+y+') scale('+r/6+')"><path class="spark" style="animation-delay:-'+rand()*5+'s" d="M0-9Q.6-.6 6 0Q.6.6 0 9Q-.6.6-6 0Q-.6-.6 0-9"/></g>'
+for(let i=0;i<76;i++){let x=rand()*74,y=rand()*150;if(y>33&&y<117)x*=.5;if(i%2)x=390-x;lights+='<circle cx="'+x+'" cy="'+y+'" r="'+(.3+rand()*.95)+'" opacity="'+(.25+rand()*.65)+'"/>'}
+for(let [x,y,r] of [[27,73,4],[12,92,3],[88,20,3],[313,22,4],[374,95,5],[340,119,3],[32,129,3],[355,128,2]])lights+='<g transform="translate('+x+' '+y+') scale('+r/6+')"><path class="spark" style="animation-delay:-'+rand()*5+'s" d="M0-9Q.6-.6 6 0Q.6.6 0 9Q-.6.6-6 0Q-.6-.6 0-9"/></g>'
 el('lights').innerHTML=lights;
   // Keep the snowfall along the edges, clear of the greeting.
   for (let i=0; i<26; i++) {
     const flake = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    const edge = 4 + rand()*54;
+    const edge = 4 + rand()*34;
     const time = 5 + rand()*7;
     flake.setAttribute('class','flake');
     flake.setAttribute('cx', i%2 ? 390-edge : edge);
@@ -128,14 +140,19 @@ el('lights').innerHTML=lights;
     for (const g of mobileArt) g.style.visibility = wide ? 'hidden' : '';
     rightSprigs.setAttribute('transform','translate('+(width-390)+' 0)');
     desktop.replaceChildren();
-    if (!wide) return;
+    if (!wide) {
+      svg.style.setProperty('--ratio', svg.clientWidth * 150 / (390 * svg.clientHeight));
+      return;
+    }
 
     seed = 2027;
-    const side = width/2 - 154;
+    const textWidth = root.querySelector('p').getBoundingClientRect().width;
+    const clearance = (textWidth/2 + 10) * 150 / svg.clientHeight;
+    const side = width/2 - clearance;
     let art = '';
     for (const mirror of [false,true]) {
       const slots = side > 320 ? [[.22,43,.62],[.43,79,1.04],[.79,31,.49]]
-                               : [[.35,39,.63],[.76,75,.94]];
+                               : [[.32,39,.55],[.73,67,.77]];
       for (const [pos,y,scale] of slots) {
         const x = mirror ? width-side*pos : side*pos;
         const height = mirror ? y+9 : y;
@@ -156,12 +173,12 @@ el('lights').innerHTML=lights;
     }
     for (let i=0;i<width/6;i++) {
       const x=rand()*width, y=rand()*150;
-      if (Math.abs(x-width/2)>145)
+      if (Math.abs(x-width/2)>clearance)
         art += `<circle cx="${x}" cy="${y}" r="${.25+rand()*.9}" opacity="${.25+rand()*.6}"/>`;
     }
     for (let i=0;i<Math.min(140,width/15);i++) {
       const x=rand()*width, time=5+rand()*7;
-      art += `<g opacity="${Math.abs(x-width/2) < 145 ? .18 : 1}">
+      art += `<g opacity="${Math.abs(x-width/2) < clearance ? .18 : 1}">
         <circle class="flake" cx="${x}" fill="#fffdf3" r="${.55+(12-time)*.15}"
           style="--time:${time}s;--delay:-${rand()*time}s;--drift:${rand()*20-10}px"/>
       </g>`;
