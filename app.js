@@ -98,6 +98,56 @@ function info(p,parent){
  parent.append(choices,purchase);
  if(p.description)parent.append(el('p',p.description,'product-description'));
 }
+function shareProduct(p){
+ const button=el('button',navigator.share?'Distribuie produsul':'Copiază linkul produsului','product-share');
+ button.type='button';
+ button.setAttribute('aria-live','polite');
+ const url=productLink(p);
+ button.onclick=async()=>{
+  if(navigator.share){
+   try{await navigator.share({title:p.name+' · '+p.code,url});return;}
+   catch(error){if(error.name==='AbortError')return;}
+  }
+  try{
+   await navigator.clipboard.writeText(url);
+   button.textContent='Link copiat';
+  }catch{window.prompt('Copiază linkul produsului',url);}
+ };
+ return button;
+}
+
+function similarProducts(p){
+ const words=name=>new Set(searchText(name).split(/[^a-z0-9]+/).filter(word=>word.length>2));
+ const terms=words(p.name),type=terms.values().next().value;
+ const matches=catalog.products.filter(q=>q.category===p.category&&q.code!==p.code&&q.image!==p.image)
+  .map(q=>{
+   const other=words(q.name);
+   let score=0;
+   for(const term of terms)if(other.has(term))score+=term===type?3:2;
+   if(p.colors?.some(color=>q.colors?.includes(color)))score++;
+   return {q,score};
+  }).sort((a,b)=>b.score-a.score).slice(0,4);
+ const section=el('section',null,'similar-products');
+ if(!matches.length)return section;
+ section.append(el('h3','Modele similare'));
+ for(const {q} of matches){
+  const link=el('a'),img=photo(q,q.image,'thumb');
+  link.href=productLink(q);
+  img.alt='';
+  const frame=el('div',null,'similar-frame');
+  frame.append(img);
+  link.append(frame,el('span',q.name),el('small',q.code));
+  link.onclick=event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   detail(q);
+   $('#detail').focus({preventScroll:true});
+  };
+  section.append(link);
+ }
+ return section;
+}
+
 function detail(p,{fromRoute=false,initialPhoto=0}={}){
  hideSuggestions();
  const c=$('#detailContent'),description=el('div',null,'detail-info'),gallery=el('div',null,'gallery'),images=[...new Set([p.image,...(p.images||[])])];let currentIndex=0;
@@ -121,6 +171,8 @@ function detail(p,{fromRoute=false,initialPhoto=0}={}){
  if(p.colorVariantsImage){const variants=galleryPhoto(p,p.colorVariantsImage);variants.classList.add('color-variants');variants.alt='Variante de culoare pentru '+p.name+' · '+p.code;gallery.append(variants);}
  c.replaceChildren(gallery,description);productBadge(p,description);info(p,description);gallery.append(favoriteButton(p));description.append(el('p','Vânzare exclusiv angro.','wholesale'));
  if(catalog.whatsapp){const link=el('a','Cere preț pe WhatsApp','contact');link.href='https://wa.me/'+catalog.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(priceInquiryMessage(p));link.target='_blank';link.rel='noopener';link.setAttribute('aria-haspopup','dialog');link.onclick=event=>{event.preventDefault();openWhatsApp(p);};description.append(link);}
+ description.append(shareProduct(p));
+ c.append(similarProducts(p));
  description.querySelector('h2').id='productTitle';$('#detail').dataset.code=p.code;if(!$('#detail').open){$('#detail').showModal();$('#detail').focus({preventScroll:true});}$('#detail').scrollTop=0;document.body.style.overflow='hidden';
  document.title=p.name+' · '+p.code+' · AJ Paris Fashion';
  if(!fromRoute&&new URL(location.href).searchParams.get('produs')!==p.code){const url=new URL(location.href);url.searchParams.set('produs',p.code);history.pushState(null,'',url);}
@@ -455,6 +507,9 @@ window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop
 backToTop.onclick=()=>{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
 
 const menuDialog=$('#menuDialog');
+const shopMap=$('footer .shop-map');
+$('#categories').before(shopMap.cloneNode(true));
+$('#whatsappDialog').append(shopMap.cloneNode(true));
 $('#menuToggle').onclick=()=>{menuDialog.showModal();menuDialog.focus({preventScroll:true});document.body.style.overflow='hidden';};
 $('#menuClose').onclick=()=>menuDialog.close();
 menuDialog.addEventListener('close',()=>{document.body.style.overflow=(whatsappDialog.open||dialog.open)?'hidden':'';});

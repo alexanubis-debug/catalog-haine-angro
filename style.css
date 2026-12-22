@@ -709,3 +709,24 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 .holiday-hours .closed{color:#953b37}
 html[data-theme=dark] .holiday-hours{color:#f7edd6;background:#102e27;border-color:#374941}
 html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
+
+.shop-map{display:flex;align-items:flex-start;gap:10px;font:400 13px/1.5 Manrope,sans-serif;text-decoration:none;color:var(--ink);text-align:left}
+.shop-map svg{flex:none;margin-top:1px}
+.shop-map>span{display:grid;gap:2px}
+.shop-map strong{font:500 16px/1.35 Jost,sans-serif}
+.shop-map span span:last-child{text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+#menuDialog .shop-map,#whatsappDialog .shop-map{padding:16px 0;border-bottom:1px solid var(--line)}
+#whatsappDialog .shop-map{border-top:1px solid var(--line);border-bottom:0;margin-top:14px;padding-bottom:0}
+#detail .product-share{display:block;margin:auto;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;font:14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.similar-products:not(:empty){grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;border-top:1px solid var(--line);padding:22px 0}
+.similar-products h3{grid-column:1/-1;margin:0;text-transform:uppercase;font:400 18px/1.3 Jost,sans-serif;letter-spacing:1.6px}
+.similar-products a{text-decoration:none;display:flex;flex-direction:column;gap:5px;font:14px/1.4 Manrope,sans-serif}
+.similar-products a:hover span{text-decoration:underline;text-underline-offset:3px}
+.similar-products small{color:var(--muted);font-size:12px}
+.similar-frame{aspect-ratio:4/5;position:relative;background:var(--paper);margin-bottom:4px}
+#detail .similar-frame .photo{width:100%;height:100%;object-fit:contain;border-radius:0}
+#detail .similar-frame .studio-frame{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%}
+@media(max-width:700px){
+ .similar-products:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px 30px}
+ footer .shop-map{margin-top:10px}
+}
