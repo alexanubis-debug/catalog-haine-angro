@@ -42,6 +42,16 @@ p{font-size:max(12px,3.18cqw);line-height:1.56;margin:0;color:#fffbef}
     @keyframes gild{0%{background-position:100% 0}42%,100%{background-position:0 0}}
   }
 }
+@media (min-width:761px) {
+  .wrap{max-width:none}
+  section{max-width:none;min-height:174px;box-sizing:border-box;padding:12px 0;display:grid;align-content:center}
+  h1{font-size:48px;letter-spacing:-1px;margin:6px auto 8px;padding:0 12px}
+  p{font-size:17px;line-height:1.42}
+  .year{font-size:15px;letter-spacing:5px;gap:12px}
+  .year:before,.year:after{width:64px}
+  #close{font-size:24px;padding:0;right:6px;top:3px}
+}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
 @media (forced-colors:active){h1{color:CanvasText}}
 </style><div class="wrap"><section id="banner"><svg viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -54,12 +64,13 @@ p{font-size:max(12px,3.18cqw);line-height:1.56;margin:0;color:#fffbef}
 <g class="pendant" style="--pin:51px;--period:1.7s;animation-delay:-2.6s"><use href="#ball" transform="translate(51 20) scale(.47)"/></g>
 <g class="pendant" style="--pin:352px;--period:2.8s;animation-delay:-4s"><use href="#ball" transform="translate(352 65) scale(.72)"/></g>
 
-<g id="snow" fill="#fffdf3"></g><g id="lights" fill="#ffe1a4"></g></svg>
+<g id="snow" fill="#fffdf3"></g><g id="lights" fill="#ffe1a4"></g><g id="panorama" fill="#ffe1a4"></g></svg>
 <button id="close" aria-label="Închide urarea">×</button>
 <div class="year">2027</div><h1>Sărbători fericite!</h1><p>Vă mulțumim că ne sunteți alături.<br>Un an nou cu bucurii și împliniri!</p>
 </section></div>`;
   const el = id => root.getElementById(id);
   const close = () => {
+    observer.disconnect();
     host.remove();
     clearTimeout(timer);
     window.removeEventListener('pageshow', checkExpiry);
@@ -102,7 +113,65 @@ el('lights').innerHTML=lights;
     el('snow').append(flake);
   }
 
+  // Desktop uses a full-width SVG with square units so the ornaments stay round.
+  const svg = root.querySelector('svg');
+  const desktop = el('panorama');
+  const rightSprigs = document.createElementNS(svg.namespaceURI,'g');
+  rightSprigs.append(...[...el('branches').children].slice(4));
+  el('branches').append(rightSprigs);
+  const mobileArt = [...svg.children].filter(g => g.matches('.pendant,#lights,#snow'));
+  function layout() {
+    const wide = matchMedia('(min-width:761px)').matches;
+    const width = wide ? svg.clientWidth * 150 / svg.clientHeight : 390;
+    if (!Number.isFinite(width)) return;
+    svg.setAttribute('viewBox', '0 0 '+width+' 150');
+    for (const g of mobileArt) g.style.visibility = wide ? 'hidden' : '';
+    rightSprigs.setAttribute('transform','translate('+(width-390)+' 0)');
+    desktop.replaceChildren();
+    if (!wide) return;
+
+    seed = 2027;
+    const side = width/2 - 154;
+    let art = '';
+    for (const mirror of [false,true]) {
+      const slots = side > 320 ? [[.22,43,.62],[.43,79,1.04],[.79,31,.49]]
+                               : [[.35,39,.63],[.76,75,.94]];
+      for (const [pos,y,scale] of slots) {
+        const x = mirror ? width-side*pos : side*pos;
+        const height = mirror ? y+9 : y;
+        art += `<g class="pendant" style="--pin:${x}px;--period:${1.6+scale}s;animation-delay:-${rand()*5}s">
+          <use href="#ball" transform="translate(${x} ${height}) scale(${scale})"/>
+        </g>`;
+      }
+      const count = Math.ceil(side/72);
+      for (let i=0;i<count;i++) {
+        const x = (i+.27+rand()*.45)*side/count;
+        const y = 22+((i%3)*43)+rand()*23;
+        if (mirror && x < 55 && y < 50) continue;
+        if (slots.some(([pos,h]) => Math.abs(x-side*pos)<30 && y<h+35)) continue;
+        art += `<g transform="translate(${mirror?width-x:x} ${y}) scale(${.38+rand()*.5})">
+          <path class="spark" style="animation-delay:-${rand()*5}s" d="M0-9Q.6-.6 6 0Q.6.6 0 9Q-.6.6-6 0Q-.6-.6 0-9"/>
+        </g>`;
+      }
+    }
+    for (let i=0;i<width/6;i++) {
+      const x=rand()*width, y=rand()*150;
+      if (Math.abs(x-width/2)>145)
+        art += `<circle cx="${x}" cy="${y}" r="${.25+rand()*.9}" opacity="${.25+rand()*.6}"/>`;
+    }
+    for (let i=0;i<Math.min(140,width/15);i++) {
+      const x=rand()*width, time=5+rand()*7;
+      art += `<g opacity="${Math.abs(x-width/2) < 145 ? .18 : 1}">
+        <circle class="flake" cx="${x}" fill="#fffdf3" r="${.55+(12-time)*.15}"
+          style="--time:${time}s;--delay:-${rand()*time}s;--drift:${rand()*20-10}px"/>
+      </g>`;
+    }
+    desktop.innerHTML=art;
+  }
   document.querySelector('.site-header').after(host);
+  const observer = new ResizeObserver(layout);
+  observer.observe(host);
+  layout();
   window.addEventListener('pageshow', checkExpiry);
   checkExpiry();
 })();
