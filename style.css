@@ -294,7 +294,8 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 .paris #menuToggle,.paris #searchToggle,.paris #headerThemeToggle{grid-column:1;justify-self:start;margin-left:max(3vw,calc(50vw - 600px))}
 .paris #searchToggle{translate:46px 0}
 .paris #headerThemeToggle{translate:92px 0}
-.paris #headerFavorites,.paris #headerBag{grid-column:3;justify-self:end;margin-right:max(3vw,calc(50vw - 600px))}
+.paris .header-actions .instagram-link,.paris #headerFavorites,.paris #headerBag{grid-column:3;justify-self:end;margin-right:max(3vw,calc(50vw - 600px))}
+.paris .header-actions .instagram-link{grid-row:1;display:grid;place-items:center;width:44px;height:44px;translate:-92px 0}
 .paris #headerFavorites{translate:-46px 0}
 .paris button[data-count]:not([data-count=""]):after{content:attr(data-count);position:absolute;top:2px;right:0;font:11px/17px Arial;min-width:17px;background:var(--ink);color:var(--surface);border-radius:16px}
 .paris #desktopCategories{grid-column:1/-1;grid-row:2;gap:12px;border-top:1px solid var(--line);padding:3px}
@@ -333,7 +334,7 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 @media(max-width:760px){
  .paris,.paris.has-selection{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
  .paris .site-header .wordmark-logo{width:clamp(104px,31vw,133px)}
- .paris .site-header .header-actions button:not(#headerThemeToggle){display:none}
+ .paris .site-header .header-actions .instagram-link,.paris .site-header .header-actions button:not(#headerThemeToggle){display:none}
  .paris .site-header .header-actions #headerThemeToggle{
   grid-column:3;justify-self:end;margin:0 12px 0 0;translate:none;
   border-radius:50%;background:var(--paper);color:var(--ink)
@@ -357,20 +358,20 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  .paris .product-tile .card-info{padding:10px 0 7px}
  #dock{
   position:fixed;z-index:40;inset-inline:0;margin-inline:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));
-  display:grid;grid-template-columns:repeat(5,1fr);width:min(420px,calc(100% - 40px));
+  display:grid;grid-template-columns:repeat(6,1fr);width:min(420px,calc(100% - 40px));
   padding:4px;border-radius:40px;border:1px solid #ffffff36;
   background:rgba(12,9,7,.49);color:white;box-shadow:0 4px 16px #0003,inset 0 1px 2px #ffffff12;
   -webkit-backdrop-filter:blur(3px) saturate(135%);backdrop-filter:blur(3px) saturate(135%)
  }
- #dock button{
+ #dock :is(button,.instagram-link){
   display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:30px;font-size:0
  }
- #dock button svg{width:24px;height:24px;stroke-width:1.9;filter:drop-shadow(0 1px 2px #0009)}
- #dock button:focus-visible{outline:2px solid white;outline-offset:-2px}
+ #dock :is(button,.instagram-link) svg{width:24px;height:24px;stroke-width:1.9;filter:drop-shadow(0 1px 2px #0009)}
+ #dock :is(button,.instagram-link):focus-visible{outline:2px solid white;outline-offset:-2px}
  .paris:has(#searchPanel:not([hidden])) #dockSearch,
  .paris:has(#searchPanel[hidden]) #dockFavorites[aria-pressed=true],
  .paris:has(#searchPanel[hidden]) #dock:not(:has([aria-pressed=true])) #dockHome,
- #dock button:active{background:#ffffff30}
+ #dock :is(button,.instagram-link):active{background:#ffffff30}
  #dock button[aria-pressed=true] svg,
  .paris:has(#searchPanel[hidden]) #dock:not(:has([aria-pressed=true])) #dockHome svg{fill:currentColor}
  #dock button[data-count]:not([data-count=""]):after{
@@ -611,8 +612,8 @@ body.paris{font-family:Manrope,Arial,sans-serif}
  .paris .catalog-heading h1#collectionTitle{font-size:clamp(18px,5.75vw,23px);letter-spacing:.13em}
  .paris .grid,.paris .grid:not(.category-preview){gap:26px 8px}
  .paris #dock{width:82%;padding:2px 4px}
- .paris #dock button{min-height:42px}
- .paris #dock button svg{width:21px;height:21px;stroke-width:1.55}
+ .paris #dock :is(button,.instagram-link){min-height:42px}
+ .paris #dock :is(button,.instagram-link) svg{width:21px;height:21px;stroke-width:1.55}
  body.paris .header-contact.whatsapp-floating{width:42px;height:42px;min-height:42px}
  .paris #detail{width:100%;max-width:100%;margin:auto 0 0;max-height:100dvh;padding:0}
  .paris #detailContent{display:block}
