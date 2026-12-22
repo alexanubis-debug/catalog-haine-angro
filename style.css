@@ -685,3 +685,4 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 
 #detail .reference-photos{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);font:400 13px/1.35 Jost,sans-serif}
 #detail .reference-photos button{background:transparent;color:var(--ink);border:0;padding:0;min-height:40px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@font-face{font-family:HolidayCG;src:url('assets/fonts/cormorant.ttf') format('truetype');font-display:swap}
