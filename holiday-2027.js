@@ -63,11 +63,6 @@ p+p{margin-top:5px}
 }
 @media (prefers-reduced-motion:reduce){.flake{display:none}}
 @media (forced-colors:active){h1{color:CanvasText}}
-#music{display:block;cursor:pointer;margin:4px auto 0;padding:0 12px;min-height:36px;font:500 13px Manrope,sans-serif;background:transparent;color:#ffe7bd;border:0}
-#music span{display:inline-block;padding:4px 12px;border:1px solid #f5d39980;border-radius:20px;background:#082f28}
-#music:hover span{border-color:currentColor}
-#music[hidden]{display:none}
-@media(max-width:760px){section{padding-bottom:10px}}
 </style><div class="wrap"><section id="banner"><svg viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <radialGradient id="gold" cx=".28" cy=".22" r=".82"><stop stop-color="#fff5ce"/><stop offset=".26" stop-color="#e6c084"/><stop offset=".6" stop-color="#ac7540"/><stop offset=".88" stop-color="#694124"/><stop offset="1" stop-color="#efc981"/></radialGradient>
@@ -81,37 +76,12 @@ p+p{margin-top:5px}
 
 <g id="snow" fill="#fffdf3"></g><g id="lights" fill="#ffe1a4"></g><g id="panorama" fill="#ffe1a4"></g></svg>
 <button id="close" aria-label="Închide urarea">×</button>
-<div class="year">2027</div><h1>Sărbători fericite!</h1><p>Vă mulțumim pentru încredere și pentru că ne-ați fost alături în acest an.</p>
-<p>Vă dorim sărbători pline de bucurie și un&nbsp;2027 cu sănătate, prosperitate și împliniri!</p>
+<div class="year">2027</div><h1>Sărbători fericite!</h1><p>Vă mulțumim pentru încrederea acordată și pentru că faceți parte din povestea noastră.</p>
+<p>Vă dorim sărbători pline de magie, sănătate și un&nbsp;2027 cu bucurii, prosperitate și succes!</p>
 <div class="signature">Cu drag, echipa AJ PARIS <span aria-hidden="true">♡</span></div>
-<button type="button" id="music"><span>♫ Ascultă 10 secunde</span></button>
-<audio id="song" preload="none" src="assets/aj-iarna.mp3"></audio>
 </section></div>`;
   const el = id => root.getElementById(id);
-  const song = el('song');
-  const music = el('music');
-  const playedKey = 'aj-holiday-2027-played';
-  const label = music.querySelector('span');
-  function stopSong() {
-    song.pause();
-    song.currentTime = 0;
-    label.textContent = '♫ Ascultă 10 secunde';
-  }
-  function playSong() {
-    label.textContent = '■ Oprește muzica';
-    song.play().catch(error => {
-      if (error.name !== 'AbortError') stopSong();
-    });
-  }
-  song.onplaying = () => {
-    try { sessionStorage.setItem(playedKey, '1'); } catch {}
-  };
-  song.onended = stopSong;
-  song.onerror = () => { music.hidden = true; };
-  music.onclick = () => song.paused ? playSong() : stopSong();
   const close = () => {
-    stopSong();
-    window.removeEventListener('pagehide', stopSong);
     observer.disconnect();
     host.remove();
     clearTimeout(timer);
@@ -217,10 +187,6 @@ el('lights').innerHTML=lights;
   }
   document.querySelector('.site-header').after(host);
   const observer = new ResizeObserver(layout);
-  window.addEventListener('pagehide', stopSong);
-  try {
-    if (!document.hidden && !sessionStorage.getItem(playedKey)) playSong();
-  } catch {}
   observer.observe(host);
   layout();
   window.addEventListener('pageshow', checkExpiry);
