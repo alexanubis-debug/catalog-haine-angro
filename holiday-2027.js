@@ -3,7 +3,18 @@
   const end = Date.parse('2027-01-09T00:00:00+02:00');
   const key = 'aj-holiday-2027-dismissed';
   if (Date.now() >= end) return;
-  try { if (sessionStorage.getItem(key)) return; } catch {}
+  // Dismissing the greeting does not remove the seasonal logo.
+  document.documentElement.classList.add('aj-winter');
+  let timer;
+  function checkExpiry() {
+    clearTimeout(timer);
+    const remaining = end - Date.now();
+    if (remaining <= 0) {
+      document.documentElement.classList.remove('aj-winter');
+      window.removeEventListener('pageshow', checkExpiry);
+      close();
+    } else timer = setTimeout(checkExpiry, Math.min(remaining, 2147483647));
+  }
 
   const host = document.createElement('aside');
   host.setAttribute('aria-label', 'Urare de sărbători');
@@ -84,16 +95,7 @@ p+p{margin-top:5px}
   const close = () => {
     observer.disconnect();
     host.remove();
-    clearTimeout(timer);
-    window.removeEventListener('pageshow', checkExpiry);
   };
-  let timer;
-  function checkExpiry() {
-    clearTimeout(timer);
-    const remaining = end - Date.now();
-    if (remaining <= 0) close();
-    else timer = setTimeout(checkExpiry, Math.min(remaining, 2147483647));
-  }
   el('close').onclick = () => {
     try { sessionStorage.setItem(key, '1'); } catch {}
     close();
@@ -185,10 +187,11 @@ el('lights').innerHTML=lights;
     }
     desktop.innerHTML=art;
   }
-  document.querySelector('.site-header').after(host);
   const observer = new ResizeObserver(layout);
-  observer.observe(host);
-  layout();
   window.addEventListener('pageshow', checkExpiry);
   checkExpiry();
+  try { if (sessionStorage.getItem(key)) return; } catch {}
+  document.querySelector('.site-header').after(host);
+  observer.observe(host);
+  layout();
 })();

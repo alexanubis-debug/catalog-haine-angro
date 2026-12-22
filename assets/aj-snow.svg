@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -33 745 81">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#f6fcff"/>
+      <stop offset=".8" stop-color="#d4e9f4"/>
+      <stop offset="1" stop-color="#aac8dc"/>
+    </linearGradient>
+    <path id="peak" d="M56 31 Q54 26 61 15 Q62 5 69 3 C71 -10 87 -9 89 4 Q97 7 97 17 C106 30 95 36 90 26 Q85 14 80 20 C74 26 73 11 67 22 Q60 37 56 31Z"/>
+    <path id="cap" d="M154 12 Q152 2 163 1 C168 -9 180 -13 189 -6 Q202 -8 205 1 C218 6 209 18 201 15 Q194 12 191 20 C183 32 183 10 172 15 Q155 22 154 12Z"/>
+  </defs>
+  <g stroke="#86a8bd" stroke-width="2.8" stroke-linejoin="round" fill="url(#ice)">
+    <use href="#peak"/>
+    <use href="#cap"/>
+    <path d="M253 11 Q250 1 264 0 Q271 -12 286 -8 Q298 -18 312 -7 Q323 -8 331 2 C342 3 348 22 338 23 Q331 24 326 17 Q321 12 315 17 Q310 20 307 14 Q299 11 293 17 C284 27 285 13 277 16 Q254 23 253 11Z"/>
+    <use href="#peak" x="320"/>
+    <path d="M470 12 Q468 0 480 1 Q486 -8 496 -5 C509 -15 516 -9 522 -8 Q536 -10 543 1 Q558 3 555 17 Q551 23 542 17 Q532 11 528 16 C518 23 514 12 508 16 C501 17 502 30 495 24 Q492 12 483 16 Q471 19 470 12Z"/>
+    <use href="#cap" x="430"/>
+    <path d="M659 20 Q659 9 672 5 Q678 -6 690 -5 Q701 -16 713 -7 Q723 -9 730 2 Q742 3 738 21 C732 33 729 15 722 16 Q714 20 710 13 Q698 8 686 15 Q682 18 675 17 Q658 34 659 20Z"/>
+  </g>
+</svg>

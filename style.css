@@ -686,3 +686,11 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 #detail .reference-photos{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);font:400 13px/1.35 Jost,sans-serif}
 #detail .reference-photos button{background:transparent;color:var(--ink);border:0;padding:0;min-height:40px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @font-face{font-family:HolidayCG;src:url('assets/fonts/cormorant.ttf') format('truetype');font-display:swap}
+/* A separate layer keeps the snow white when the wordmark is inverted. */
+.aj-winter .brand:has(> .wordmark-logo){position:relative}
+.aj-winter .brand:has(> .wordmark-logo)::after{
+  content:"";position:absolute;inset:0 0 auto;aspect-ratio:745/81;
+  transform:translateY(-40.74%);pointer-events:none;
+  background:url("assets/aj-snow.svg") center/contain no-repeat;
+  filter:drop-shadow(0 .55px .45px #34597666)
+}
