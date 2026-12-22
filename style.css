@@ -694,3 +694,18 @@ body.paris{font-family:Manrope,Arial,sans-serif}
   background:url("assets/aj-snow.svg") center/contain no-repeat;
   filter:drop-shadow(0 .55px .45px #34597666)
 }
+
+.holiday-hours{background:#f8f5ed;color:#123e34;font:400 14px/1.45 Jost,sans-serif;border-bottom:1px solid #e6decb}
+#menuDialog .holiday-hours{margin:12px 0;flex:none}
+.holiday-hours summary{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;letter-spacing:.3px}
+.holiday-hours summary::-webkit-details-marker{display:none}
+.holiday-hours summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+.holiday-hours[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.holiday-hours>div{max-width:380px;margin:auto;padding:0 12px 12px}
+.holiday-hours p{text-align:center;margin:0 0 12px;font-size:13px}
+.holiday-hours dl{margin:0;display:grid;grid-template-columns:1fr auto}
+.holiday-hours dt,.holiday-hours dd{margin:0;padding:7px 0;border-top:1px solid #ad976b50}
+.holiday-hours dd{text-align:right;font:500 14px/1.45 Arial,sans-serif}
+.holiday-hours .closed{color:#953b37}
+html[data-theme=dark] .holiday-hours{color:#f7edd6;background:#102e27;border-color:#374941}
+html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}

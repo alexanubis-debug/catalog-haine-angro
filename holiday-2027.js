@@ -5,10 +5,43 @@
   if (Date.now() >= end) return;
   // Dismissing the greeting does not remove the seasonal logo.
   document.documentElement.classList.add('aj-winter');
+  // The posted shop hours cover January 4 inclusive, in Bucharest.
+  const hoursEnd = Date.parse('2027-01-05T00:00:00+02:00');
+  const hours = document.createElement('details');
+  hours.className = 'holiday-hours';
+  hours.innerHTML = `
+    <summary>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+      </svg>
+      Program de sărbători
+    </summary>
+    <div>
+      <p>Magazin AJ Paris · Dragonul Roșu</p>
+      <dl>
+        <dt>24 decembrie</dt><dd>07:00–12:00</dd>
+        <dt>25–27 decembrie</dt><dd class="closed">Închis</dd>
+        <dt>28–30 decembrie</dt><dd>07:00–14:00</dd>
+        <dt>31 dec. – 3 ian.</dt><dd class="closed">Închis</dd>
+        <dt>4 ianuarie</dt><dd>07:00–14:00</dd>
+      </dl>
+    </div>`;
+  const menuHours = hours.cloneNode(true);
+  if (Date.now() < hoursEnd) {
+    document.querySelector('.site-header').after(hours);
+    document.addEventListener('DOMContentLoaded', () => {
+      if (hours.isConnected) document.querySelector('#menuDialog #categories').before(menuHours);
+    }, {once:true});
+  }
   let timer;
   function checkExpiry() {
     clearTimeout(timer);
-    const remaining = end - Date.now();
+    const now = Date.now();
+    if (now >= hoursEnd) {
+      hours.remove();
+      menuHours.remove();
+    }
+    const remaining = (now < hoursEnd ? hoursEnd : end) - now;
     if (remaining <= 0) {
       document.documentElement.classList.remove('aj-winter');
       window.removeEventListener('pageshow', checkExpiry);
