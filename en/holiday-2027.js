@@ -58,7 +58,7 @@
 section{position:relative;max-width:480px;margin:auto;color:#fff7e2;isolation:isolate;overflow:hidden;padding:4.7cqw 0 5cqw}
 svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 h1{font:400 8.85cqw/1.1 HolidayCG,Georgia,serif;margin:1.55cqw 0 1.8cqw;letter-spacing:-.24cqw}
-p{font:400 clamp(13px,3.55cqw,16px)/1.44 Manrope,sans-serif;margin:0 auto;width:76%;text-wrap:balance;color:#fffbef}
+p{font:400 clamp(13px,3.55cqw,16px)/1.44 Inter,sans-serif;margin:0 auto;width:76%;text-wrap:balance;color:#fffbef}
 p+p{margin-top:5px}
 .signature{font:400 clamp(17px,5cqw,22px)/1.2 HolidayCG,Georgia,serif;color:#ffda92;margin-top:8px}
 @media(max-width:760px){

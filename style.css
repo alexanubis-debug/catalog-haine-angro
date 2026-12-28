@@ -10,11 +10,11 @@
 
 .header-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#087f3d;color:#fff;min-height:48px;padding:12px 19px;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px #087f3d30;transition:background .2s,box-shadow .2s}.header-contact svg{flex-shrink:0}.header-contact:hover{background:#066b33;box-shadow:0 5px 18px #087f3d45}.header-contact:focus-visible{outline-color:#087f3d}@media(max-width:360px){.header-contact{padding:11px 13px;font-size:14px;gap:7px}}
 
-#whatsappDialog{width:min(420px,92vw);padding:20px clamp(18px,5vw,28px) 8px;border-radius:16px;color:var(--ink);font:400 16px Jost,sans-serif}
+#whatsappDialog{width:min(420px,92vw);padding:20px clamp(18px,5vw,28px) 8px;border-radius:16px;color:var(--ink);font:400 16px Inter,sans-serif}
 #whatsappDialog #whatsappClose{float:right;display:grid;place-items:center;width:40px;height:40px;margin:0 -6px 0 6px;padding:0;border:0;border-radius:50%;background:var(--paper);color:inherit;cursor:pointer}
-#whatsappTitle{margin:0;padding:6px 0;font:400 clamp(19px,5.3vw,23px)/1.35 Jost,sans-serif}
-.contact-intro{clear:both;font:400 15px/1.45 Jost,sans-serif;color:var(--muted);margin:2px 0 18px}
-.contact-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-decoration:none;padding:14px 0;border-top:1px solid var(--line);color:inherit;font:400 17px/1.35 Jost,sans-serif}
+#whatsappTitle{margin:0;padding:6px 0;font:400 clamp(19px,5.3vw,23px)/1.35 Inter,sans-serif}
+.contact-intro{clear:both;font:400 15px/1.45 Inter,sans-serif;color:var(--muted);margin:2px 0 18px}
+.contact-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-decoration:none;padding:14px 0;border-top:1px solid var(--line);color:inherit;font:400 17px/1.35 Inter,sans-serif}
 .contact-list strong{font-weight:400}
 .contact-list a>span{grid-row:2;font-size:14px;letter-spacing:.04em;color:var(--muted)}
 .contact-list svg{grid-column:2;grid-row:1/3}
@@ -96,7 +96,7 @@ body.has-selection .back-to-top{bottom:calc(166px + env(safe-area-inset-bottom,0
 #selectionClear{display:block;margin:10px auto 0}
 @media(max-width:1099px){
  #mobileCategories{align-items:center;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-left:62px;margin:0 7px 14px;border-bottom:1px solid var(--line)}
- #mobileCategories .category-button{flex:none;min-height:44px;border:0;border-radius:0;padding:0;background:transparent;color:var(--muted);font:400 14px Jost,sans-serif;white-space:nowrap;cursor:pointer}
+ #mobileCategories .category-button{flex:none;min-height:44px;border:0;border-radius:0;padding:0;background:transparent;color:var(--muted);font:400 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
  #mobileCategories .category-button:first-child{position:sticky;left:0;z-index:1;background:var(--surface);padding-right:10px;margin-right:-10px;box-shadow:8px 0 6px -4px var(--surface)}
  #mobileCategories .category-button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
  #mobileCategories button:focus-visible{outline-offset:-2px}
@@ -469,7 +469,7 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  #selectionTitle{font-size:26px}
  .paris .product-tile button.selection-toggle{font-size:13px}
 }
-#contactCart:not([hidden]){display:block;width:100%;margin:16px 0;padding:14px 8px;background:var(--ink);color:var(--surface);border:0;border-radius:4px;font:400 16px Jost,sans-serif;cursor:pointer}
+#contactCart:not([hidden]){display:block;width:100%;margin:16px 0;padding:14px 8px;background:var(--ink);color:var(--surface);border:0;border-radius:4px;font:400 16px Inter,sans-serif;cursor:pointer}
 #selectionDialog input{scroll-margin-block:16px}
 #selectionDialog .cart-top .selection-close{flex:none}
 @media(max-height:500px){
@@ -489,7 +489,7 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 }
 .paris .new-badge.limited-stock{background:#f4eadf;color:#704522}
 [data-theme=dark] .paris .new-badge.limited-stock{background:#3d3024;color:#ffdfbd}
-.paris .detail-info .available-shades{font:400 14px/1.45 Jost,sans-serif;color:var(--ink);margin:7px 0}
+.paris .detail-info .available-shades{font:400 14px/1.45 Inter,sans-serif;color:var(--ink);margin:7px 0}
 .paris .new-badge.restocked{background:#e2eee7;color:#23503e}
 [data-theme=dark] .new-badge.restocked{background:#193728;color:#ceefdc}
 .paris .product-tile:has(.photo-next) .photo{cursor:grab;user-select:none;-webkit-user-drag:none}
@@ -511,28 +511,27 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
  background:#155c41;color:white;border-color:#155c41
 }
 
-/* AJ Paris · Jost and Manrope */
-@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff2) format("woff2"),url(assets/fonts/Jost.woff) format("woff");font-display:swap}
-@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff2) format("woff2"),url(assets/fonts/Manrope.woff) format("woff");font-display:swap}
+/* AJ Paris · Inter and Inter */
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root:not([data-theme=dark]) body.paris{--surface:white;--ink:#141414;--paper:#f6f6f6;--line:#e6e6e6;--muted:#626262;--accent:#242424;--purple:#222}
-body.paris{font-family:Manrope,Arial,sans-serif}
+body.paris{font-family:Inter,Arial,sans-serif}
 .paris :is(button,input,select,dialog){font-family:inherit}
 .paris .site-header .header-actions #headerThemeToggle{background:transparent}
 .paris .site-header .header-actions #headerThemeToggle svg{width:19px}
 .catalog-heading,.model-meta,.variant-label,.purchase,.stepper,.variant-group{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .catalog-heading{margin:16px 0 7px}
 .catalog-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
-.catalog-heading #count{white-space:nowrap;font:400 14px Jost,sans-serif;color:var(--muted)}
+.catalog-heading #count{white-space:nowrap;font:400 14px Inter,sans-serif;color:var(--muted)}
 .catalog-heading #count strong{font-weight:400;color:inherit}
 .catalog-heading #filtersToggle{flex:none}
 @media(max-width:760px){
  .paris .catalog-heading:has(#count:not([hidden])) #collectionTitle{font-size:clamp(16px,4.6vw,21px);letter-spacing:.065em;text-wrap:balance}
 }
 .catalog-heading h1,#selectionDialog #selectionTitle,.paris #collectionTitle,.paris .collection-section-header h2{
- font:400 clamp(20px,3vw,27px)/1.3 Jost,sans-serif;text-transform:uppercase;letter-spacing:.11em;margin:0
+ font:400 clamp(20px,3vw,27px)/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;margin:0
 }
 #filtersToggle,#portraits button,.variant-options button,.stepper button,.gallery .heart{
- font:14px Jost,sans-serif;background:transparent;color:inherit;border:none;border-radius:0;padding:0;cursor:pointer
+ font:14px Inter,sans-serif;background:transparent;color:inherit;border:none;border-radius:0;padding:0;cursor:pointer
 }
 #filtersToggle{display:flex;align-items:center;gap:7px;min-height:44px}
 #filterCount:empty{display:none}
@@ -551,8 +550,8 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 .paris #products .product-tile>.product{display:flex;flex-direction:column;background:transparent}
 .paris #products .product .photo{width:100%;height:auto;aspect-ratio:4/5!important;object-fit:cover;object-position:center top;border-radius:0}
 .paris #products .card-info{padding:10px 2px 0;gap:6px;display:flex;flex-direction:column}
-.paris #products .product .name{font:400 14px/1.35 Manrope,sans-serif;letter-spacing:-.3px;margin:0;overflow-wrap:anywhere}
-.paris #products .product .code{font:11px Manrope,sans-serif;letter-spacing:.3px;color:var(--muted);margin:0}
+.paris #products .product .name{font:400 14px/1.35 Inter,sans-serif;letter-spacing:-.3px;margin:0;overflow-wrap:anywhere}
+.paris #products .product .code{font:11px Inter,sans-serif;letter-spacing:.3px;color:var(--muted);margin:0}
 .model-meta{flex-wrap:wrap}
 .paris .swatch{width:11px;height:11px;border-radius:0;transform:none}
 .tile-actions{position:absolute;top:calc(125cqw - 85px);right:4px;display:grid;gap:1px}
@@ -564,15 +563,15 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 .paris .heart[aria-pressed=true] svg{color:#171717;fill:currentColor}
 .paris .tile-actions button.selection-toggle.added{background:#171717;color:white;background-clip:padding-box;border-color:transparent}
 .paris .tile-actions button.selection-toggle.confirmed{background:#185b41;background-clip:padding-box}
-.paris .photo-next{height:30px;font:12px Jost,sans-serif;top:7px;left:7px;border-radius:0;padding:0 8px}
-.paris .view-collection{font:14px Jost,sans-serif;border:none;text-decoration:underline;text-underline-offset:4px}
-.paris .new-badge{border-radius:0;font:11px Jost,sans-serif;text-transform:uppercase;margin:0}
+.paris .photo-next{height:30px;font:12px Inter,sans-serif;top:7px;left:7px;border-radius:0;padding:0 8px}
+.paris .view-collection{font:14px Inter,sans-serif;border:none;text-decoration:underline;text-underline-offset:4px}
+.paris .new-badge{border-radius:0;font:11px Inter,sans-serif;text-transform:uppercase;margin:0}
 .paris .gallery{position:relative}
 .paris .gallery .heart{position:absolute;right:9px;top:8px;z-index:2}
 .paris #detail,.paris #selectionDialog,.paris #menuDialog{border-radius:0;color:var(--ink);background:var(--surface)}
-.paris #selectionClose{font:14px Jost,sans-serif;border-radius:0}
+.paris #selectionClose{font:14px Inter,sans-serif;border-radius:0}
 .paris #detail .detail-info{padding:18px}
-.paris #productTitle{font:400 20px/1.3 Manrope,sans-serif;letter-spacing:-.5px;margin:5px 0 16px}
+.paris #productTitle{font:400 20px/1.3 Inter,sans-serif;letter-spacing:-.5px;margin:5px 0 16px}
 .variant-options{border-top:1px solid var(--line);font-size:13px}
 .variant-row{margin-top:12px}
 .variant-label{justify-content:flex-start;gap:16px}
@@ -589,19 +588,19 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 .stepper input::-webkit-inner-spin-button{appearance:none}
 .paris #detail .detail-add,#selectionDialog #orderPdfCreate,#selectionBar #reviewSelection{
  display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:12px 15px;min-height:48px;
- font:13px Jost,sans-serif;letter-spacing:.6px;text-transform:uppercase;background:var(--ink);color:var(--surface);border:0;border-radius:0
+ font:13px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;background:var(--ink);color:var(--surface);border:0;border-radius:0
 }
 .paris #detail .detail-add{flex:1}
 .paris #detail .detail-add svg{width:19px;height:19px;flex-shrink:0}
 .detail-info:has(.detail-add.added) :is(.stepper,.variant-options){display:none}
-.paris #detail .detail-info .contact{display:block;background:transparent;color:inherit;font:14px Manrope,sans-serif;text-decoration:underline;text-align:center;padding:10px 0}
-#selectionDialog .order-pdf h3{font:17px Jost,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.paris #detail .detail-info .contact{display:block;background:transparent;color:inherit;font:14px Inter,sans-serif;text-decoration:underline;text-align:center;padding:10px 0}
+#selectionDialog .order-pdf h3{font:17px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase}
 #selectionDialog :is(input,button,.chosen-quantity,.selection-photo,.photo),#selectionList button.color-option{border-radius:0}
 #selectionList .chosen-quantity{background:none;border:1px solid var(--line);font-size:13px}
 #selectionList .chosen-quantity button{border:0;border-radius:0}
 #selectionDialog #selectionList li{grid-template-columns:86px minmax(0,1fr) auto;gap:10px}
 #selectionDialog .selection-photo,#selectionDialog .selection-photo img{width:86px;height:104px;object-fit:cover;object-position:top;border-radius:0}
-#selectionDialog #selectionList strong{font:12px Manrope,sans-serif;letter-spacing:.6px;color:var(--muted)}
+#selectionDialog #selectionList strong{font:12px Inter,sans-serif;letter-spacing:.6px;color:var(--muted)}
 #selectionDialog #orderPdfCreate{justify-content:center}
 #selectionDialog .order-customer-fields input{border-radius:0}
 @media(min-width:1100px){.paris #portraits{display:none}}
@@ -621,7 +620,7 @@ body.paris{font-family:Manrope,Arial,sans-serif}
  #selectionDialog .cart-top{gap:8px}
  #selectionDialog #selectionTitle{font-size:20px}
 }
-.cart-colors summary{font:14px Jost,sans-serif;cursor:pointer;padding:9px 0}
+.cart-colors summary{font:14px Inter,sans-serif;cursor:pointer;padding:9px 0}
 #selectionList button.color-option{display:inline-flex;align-items:center;gap:6px;border-radius:0}
 #selectionList .color-option[aria-pressed=true]{color:var(--surface);background:var(--ink)}
 #selectionDialog .selection-intro{font-size:13px;margin:6px 0}
@@ -658,9 +657,9 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 }
 
 /* Mobile menu and full-screen product gallery */
-#menuDialog #categories .category-button{font:400 17px/1.35 Jost,sans-serif;letter-spacing:.35px;min-height:56px;padding:14px 0}
+#menuDialog #categories .category-button{font:400 17px/1.35 Inter,sans-serif;letter-spacing:.35px;min-height:56px;padding:14px 0}
 #menuDialog #categories .category-button[aria-pressed=true]:after{content:'';float:right;width:5px;height:5px;border-radius:50%;background:currentColor;margin:9px 3px 0}
-#menuDialog #menuContact{font:400 13px Jost,sans-serif;letter-spacing:1.1px;text-transform:uppercase;border-radius:0}
+#menuDialog #menuContact{font:400 13px Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;border-radius:0}
 #menuDialog .menu-header .wordmark-logo{width:128px}
 @media(max-width:700px){.detail-info>h2{font-size:24px}}
 #detail .gallery>.zoomable-photo:not(.studio-frame){object-fit:contain;aspect-ratio:auto;height:auto;max-height:76dvh;width:100%}
@@ -683,7 +682,7 @@ body.paris{font-family:Manrope,Arial,sans-serif}
  #photoViewer.clean-view :is(#photoViewerClose,#viewerThumbs){opacity:0}
 }
 
-#detail .reference-photos{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);font:400 13px/1.35 Jost,sans-serif}
+#detail .reference-photos{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);font:400 13px/1.35 Inter,sans-serif}
 #detail .reference-photos button{background:transparent;color:var(--ink);border:0;padding:0;min-height:40px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @font-face{font-family:HolidayCG;src:url('assets/fonts/cormorant.woff2') format('woff2'),url('assets/fonts/cormorant.ttf') format('truetype');font-display:swap}
 /* A separate layer keeps the snow white when the wordmark is inverted. */
@@ -695,7 +694,7 @@ body.paris{font-family:Manrope,Arial,sans-serif}
   filter:drop-shadow(0 .55px .45px #34597666)
 }
 
-.holiday-hours{background:#f8f5ed;color:#123e34;font:400 14px/1.45 Jost,sans-serif;border-bottom:1px solid #e6decb}
+.holiday-hours{background:#f8f5ed;color:#123e34;font:400 14px/1.45 Inter,sans-serif;border-bottom:1px solid #e6decb}
 #menuDialog .holiday-hours{margin:12px 0;flex:none}
 .holiday-hours summary{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;letter-spacing:.3px}
 .holiday-hours summary::-webkit-details-marker{display:none}
@@ -710,17 +709,17 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 html[data-theme=dark] .holiday-hours{color:#f7edd6;background:#102e27;border-color:#374941}
 html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 
-.shop-map{display:flex;align-items:flex-start;gap:10px;font:400 13px/1.5 Manrope,sans-serif;text-decoration:none;color:var(--ink);text-align:left}
+.shop-map{display:flex;align-items:flex-start;gap:10px;font:400 13px/1.5 Inter,sans-serif;text-decoration:none;color:var(--ink);text-align:left}
 .shop-map svg{flex:none;margin-top:1px}
 .shop-map>span{display:grid;gap:2px}
-.shop-map strong{font:500 16px/1.35 Jost,sans-serif}
+.shop-map strong{font:500 16px/1.35 Inter,sans-serif}
 .shop-map span span:last-child{text-decoration:underline;text-underline-offset:3px;margin-top:3px}
 #menuDialog .shop-map,#whatsappDialog .shop-map{padding:16px 0;border-bottom:1px solid var(--line)}
 #whatsappDialog .shop-map{border-top:1px solid var(--line);border-bottom:0;margin-top:14px;padding-bottom:0}
-#detail .product-share{display:block;margin:auto;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;font:14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#detail .product-share{display:block;margin:auto;min-height:44px;background:transparent;color:inherit;border:0;cursor:pointer;font:14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .similar-products:not(:empty){grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;border-top:1px solid var(--line);padding:22px 0}
-.similar-products h3{text-align:center;grid-column:1/-1;margin:0;text-transform:uppercase;font:400 18px/1.3 Jost,sans-serif;letter-spacing:1.6px}
-.similar-products a{text-decoration:none;display:flex;flex-direction:column;gap:5px;font:14px/1.4 Manrope,sans-serif}
+.similar-products h3{text-align:center;grid-column:1/-1;margin:0;text-transform:uppercase;font:400 18px/1.3 Inter,sans-serif;letter-spacing:1.6px}
+.similar-products a{text-decoration:none;display:flex;flex-direction:column;gap:5px;font:14px/1.4 Inter,sans-serif}
 .similar-products a:hover span{text-decoration:underline;text-underline-offset:3px}
 .similar-products small{color:var(--muted);font-size:12px}
 .similar-frame{aspect-ratio:4/5;position:relative;background:var(--paper);margin-bottom:4px}
@@ -742,7 +741,7 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 #sharedExit{flex-shrink:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sharedNote{background:var(--paper)}#sharedText{font-size:13px}
 /* Comutatorul de limbă, vizibil în antet pe telefon și pe desktop. */
-.language-switch{display:flex;align-items:center;font:500 13px/1 Jost,sans-serif;letter-spacing:.6px}
+.language-switch{display:flex;align-items:center;font:500 13px/1 Inter,sans-serif;letter-spacing:.6px}
 .language-switch>*{display:grid;place-items:center;min-width:34px;height:44px;color:var(--muted);text-decoration:none}
 .language-switch>*+*{position:relative}.language-switch>*+*:before{content:"";position:absolute;left:0;height:13px;border-left:1px solid var(--line)}
 .language-switch [aria-current]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}.language-switch a:hover{color:var(--ink)}
@@ -757,9 +756,9 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 .season-banner{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#f6f0e6;color:#2b2620;border-bottom:1px solid #e6dccb}
 .season-banner>div{max-width:620px;margin:auto;padding:22px 52px 24px}
 .season-banner h2{font:400 clamp(33px,9vw,46px)/1.08 HolidayCG,Georgia,serif;letter-spacing:-.5px;margin:4px 0 8px}
-.season-banner p{font:400 14px/1.5 Manrope,sans-serif;margin:0 auto;text-wrap:balance}
+.season-banner p{font:400 14px/1.5 Inter,sans-serif;margin:0 auto;text-wrap:balance}
 .season-banner .season-eyebrow{font:400 13px/1.3 Georgia,serif;letter-spacing:5px;text-indent:5px;color:#8a6636}
-.season-action{min-height:44px;margin-top:14px;padding:0 26px;border:1px solid currentColor;background:transparent;color:inherit;font:500 13px/1 Jost,sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
+.season-action{min-height:44px;margin-top:14px;padding:0 26px;border:1px solid currentColor;background:transparent;color:inherit;font:500 13px/1 Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
 .season-action:hover{background:#2b2620;color:#f6f0e6}
 .season-close{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
 .season-tower{position:absolute;z-index:-1;left:-22px;bottom:-14px;height:88%;stroke-width:1.1;color:#a98354;opacity:.4}
@@ -783,3 +782,13 @@ html[data-theme=dark] .season-action:hover{background:#f3ead9;color:#1b1815}
  .paris #detailContent{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){.gallery-progress span{transition:none}}
+
+/* Tipografie: un singur font fără serife, titluri semigroase cu litere apropiate. */
+.paris .catalog-heading h1#collectionTitle,.paris .catalog-heading:has(#count:not([hidden])) #collectionTitle{font-weight:600;letter-spacing:-.01em}
+.paris .collection-section-header h2,#selectionDialog #selectionTitle{font-weight:600;letter-spacing:-.01em}
+.similar-products h3,#selectionDialog .order-pdf h3{font-weight:600;letter-spacing:0}
+.paris #productTitle{font-weight:600;letter-spacing:-.01em}
+.paris #products .product .name{letter-spacing:-.1px}
+#menuDialog #categories .category-button{letter-spacing:0}
+.season-action,#menuDialog #menuContact{letter-spacing:.4px}
+.paris :is(#desktopCategories,#mobileCategories) [aria-pressed=true]{font-weight:600}
