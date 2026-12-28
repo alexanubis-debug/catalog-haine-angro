@@ -1,5 +1,5 @@
-@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff) format("woff");font-display:swap}
-@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff) format("woff");font-display:swap}
+@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff2) format("woff2"),url(assets/fonts/Jost.woff) format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff2) format("woff2"),url(assets/fonts/Manrope.woff) format("woff");font-display:swap}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Manrope,Arial,sans-serif;color:#19191d;background:#fff}
 header{text-align:center;padding:14px;border-bottom:1px solid #e7e6eb}
 main,section{max-width:1000px;margin:auto;padding:28px 20px}

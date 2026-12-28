@@ -28,7 +28,7 @@ function page(p){
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json(crumbs)}</script>
 <link rel="stylesheet" href="../../product-page.css"></head>
-<body><header><a href="../../"><img src="../../assets/ajparis-wordmark.svg?v=73" alt="AJ Paris Fashion" width="168" height="60"></a></header>
+<body><header><a href="../../"><img src="../../assets/ajparis-wordmark.webp" alt="AJ Paris Fashion" width="168" height="62"></a></header>
 <main><img class="main" src="../../${esc(m.card)}" alt="${esc(p.name+' · '+p.code)}">
 <div><p class="muted">${p.internalCode?'Cod intern':'Cod produs'}: ${esc(p.code)}</p><h1>${esc(p.name)}</h1>
 ${p.description?`<p>${esc(p.description)}</p>`:''}

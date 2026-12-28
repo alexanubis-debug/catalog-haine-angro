@@ -57,3 +57,10 @@ test('linkurile /p/COD/ se citesc la fel ca ?produs=COD', () => {
     }
   }
 });
+
+test('index.html preîncarcă aceeași versiune de catalog pe care o cere app.js', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const version = text => text.match(/catalog\.json\?v=\d+/)?.[0];
+  assert.ok(version(read('app.js')));
+  assert.equal(version(read('index.html')), version(read('app.js')));
+});

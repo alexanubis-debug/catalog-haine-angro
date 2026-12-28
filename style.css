@@ -512,8 +512,8 @@ html[data-theme="dark"] .order-customer-fields input,html[data-theme="dark"] .or
 }
 
 /* AJ Paris · Jost and Manrope */
-@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff) format("woff");font-display:swap}
-@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff) format("woff");font-display:swap}
+@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff2) format("woff2"),url(assets/fonts/Jost.woff) format("woff");font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff2) format("woff2"),url(assets/fonts/Manrope.woff) format("woff");font-display:swap}
 :root:not([data-theme=dark]) body.paris{--surface:white;--ink:#141414;--paper:#f6f6f6;--line:#e6e6e6;--muted:#626262;--accent:#242424;--purple:#222}
 body.paris{font-family:Manrope,Arial,sans-serif}
 .paris :is(button,input,select,dialog){font-family:inherit}
@@ -685,7 +685,7 @@ body.paris{font-family:Manrope,Arial,sans-serif}
 
 #detail .reference-photos{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--muted);font:400 13px/1.35 Jost,sans-serif}
 #detail .reference-photos button{background:transparent;color:var(--ink);border:0;padding:0;min-height:40px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@font-face{font-family:HolidayCG;src:url('assets/fonts/cormorant.ttf') format('truetype');font-display:swap}
+@font-face{font-family:HolidayCG;src:url('assets/fonts/cormorant.woff2') format('woff2'),url('assets/fonts/cormorant.ttf') format('truetype');font-display:swap}
 /* A separate layer keeps the snow white when the wordmark is inverted. */
 .aj-winter .brand:has(> .wordmark-logo){position:relative}
 .aj-winter .brand:has(> .wordmark-logo)::after{
@@ -730,3 +730,7 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
  .similar-products:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px 30px}
  footer .shop-map{margin-top:10px}
 }
+
+/* Rezervă locul înainte să se încarce catalogul, ca pagina să nu sară. */
+.paris main{min-height:100vh}
+@media(min-width:1100px){.paris #desktopCategories{min-height:49px;box-sizing:border-box}}
