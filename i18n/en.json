@@ -230,7 +230,11 @@
   "Un an nou, cu stil": "A new year, in style",
   "Modele alese pentru magazinul tău. Vânzare exclusiv angro, cu comandă simplă pe WhatsApp.": "Styles chosen for your shop. Wholesale only, with easy ordering on WhatsApp.",
   "Vezi modelele": "View the styles",
-  "Închide mesajul": "Close message"
+  "Închide mesajul": "Close message",
+  "Afișare": "View",
+  "Poze mari": "Large photos",
+  "Poze normale": "Medium photos",
+  "Poze mici": "Small photos"
  },
  "categories": {
   "Compleuri": "Sets",

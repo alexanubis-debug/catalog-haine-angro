@@ -15,6 +15,24 @@ function discoveryOrder(products){
  return [...shuffled.filter(product=>isNewProduct(product)),...shuffled.filter(product=>!isNewProduct(product))];
 }
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+// Afișarea listei: poze mari, normale sau mici. Alegerea se ține minte pe dispozitiv.
+const VIEW_KEY='aj-list-view';
+let listView='normal';try{const saved=localStorage.getItem(VIEW_KEY);if(['large','small'].includes(saved))listView=saved;}catch{}
+document.documentElement.dataset.view=listView;
+const previewSize=()=>listView==='small'?6:PREVIEW_SIZE,pageSize=()=>listView==='small'?PAGE_SIZE*2:PAGE_SIZE;
+const VIEW_SIZES={large:'(max-width:760px) 100vw, 50vw',normal:'(max-width:700px) calc((100vw - 34px)/2), (max-width:1240px) calc((100vw - 96px)/3), 380px',small:'(max-width:760px) 28vw, 16vw'};
+function setCardSources(img,media){
+ img.sizes=VIEW_SIZES[listView];
+ img.srcset=media.small+' 360w, '+media.card+' 640w'+(listView==='large'&&media.detail?', '+media.detail+' 1080w':'');
+}
+function setListView(view){
+ listView=view;document.documentElement.dataset.view=view;
+ try{localStorage.setItem(VIEW_KEY,view);}catch{}
+ markListView();render();
+}
+function markListView(){for(const button of document.querySelectorAll('.view-switch button'))button.setAttribute('aria-pressed',String(button.dataset.view===listView));}
+for(const button of document.querySelectorAll('.view-switch button'))button.onclick=()=>{if(button.dataset.view!==listView)setListView(button.dataset.view);};
+markListView();
 // Pozele din listă se încarcă dinainte, cu aproximativ două ecrane înainte de a fi văzute.
 const nearPhotos='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.loading='eager';nearPhotos.unobserve(entry.target);}},{rootMargin:'1400px 0px'}):null;
 function photo(p,src=p.image,mode='detail'){
@@ -24,7 +42,7 @@ function photo(p,src=p.image,mode='detail'){
   img.width=media.width;img.height=media.height;
   if(media.frame){img.classList.add('studio-frame');img.style.objectFit='cover';img.style.objectPosition=media.frame==='right'?'right center':'left center';img.style.aspectRatio=media.width+' / '+media.height;img.alt+=' · '+(media.frameLabel||(media.frame==='right'?'Cadru suplimentar':'Vedere generală'));}
   if(mode==='thumb'){img.src=media.small;}
-  else if(mode==='card'){img.src=media.card;img.srcset=media.small+' 360w, '+media.card+' 640w';img.sizes='(max-width:700px) calc((100vw - 34px)/2), (max-width:1240px) calc((100vw - 96px)/3), 380px';nearPhotos?.observe(img);if(media.cardFit==='contain'){img.style.objectFit='contain';img.style.objectPosition='center';}}
+  else if(mode==='card'){img.dataset.source=src;setCardSources(img,media);img.src=media.card;nearPhotos?.observe(img);if(media.cardFit==='contain'){img.style.objectFit='contain';img.style.objectPosition='center';}}
   else{
    // Varianta optimizată, nu originalul de câțiva MB; până vine, se vede poza deja încărcată din listă.
    img.style.background='url("'+encodeURI(mode==='slide'?media.small:media.card)+'") '+(media.frame||'center')+' / '+(media.frame?'cover':'contain')+' no-repeat';
@@ -459,7 +477,7 @@ function renderOverview(products){
   const block=el('section',null,'collection-section'),heading=el('h2',title),header=el('div',null,'collection-section-header'),grid=el('div',null,'grid category-preview');
   heading.id='collection-'+(category===NEW_CATEGORY?'new':CATEGORIES.indexOf(category));heading.tabIndex=-1;block.setAttribute('aria-labelledby',heading.id);block.dataset.category=category;
   header.append(heading,el('span',total+' '+(total===1?'model':'modele'),'collection-total'));
-  grid.append(...items.slice(0,PREVIEW_SIZE).map(product=>productCard(product,cardIndex++<2)));
+  grid.append(...items.slice(0,previewSize()).map(product=>productCard(product,cardIndex++<2)));
   const more=el('button','Vezi toate ('+total+') →','view-collection');more.type='button';more.setAttribute('aria-label',category===NEW_CATEGORY?'Vezi toate noutățile':'Vezi toate: '+title);more.onclick=()=>openCollection(category);
   block.append(header,grid,more);$('#products').append(block);
  }
@@ -507,7 +525,7 @@ function render(append=false){
  $('#count').replaceChildren(el('strong',String(products.length)),document.createTextNode(products.length===1?' model':' modele'));
  $('#empty').hidden=products.length!==0;
  $('#empty').textContent=onlyFavorites&&!favoriteCodes.size?'Apasă pe inimă pentru a păstra modelele preferate pe acest dispozitiv.':'Niciun produs găsit. Verifică filtrele sau caută alt cod.';
- if(!append){visibleCount=PAGE_SIZE;$('#products').replaceChildren();}
+ if(!append){visibleCount=pageSize();$('#products').replaceChildren();}
  if(overview){
   renderOverview(products);
   const first=$('.collection-section')?.dataset.category;
@@ -516,12 +534,12 @@ function render(append=false){
  const start=append?$('#products').children.length:0,batch=products.slice(start,visibleCount);
  $('#products').append(...batch.map((p,index)=>productCard(p,start===0&&index<2)));
  const shown=Math.min(visibleCount,products.length),remaining=products.length-shown;
- $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
+ $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(pageSize(),remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
 fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute();openSharedSelection()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#search').addEventListener('input',()=>{if(sharedCodes&&$('#search').value.trim())leaveSharedSelection();render();});$('#sort').addEventListener('change',()=>render());
-$('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
+$('#loadMore').addEventListener('click',()=>{visibleCount+=pageSize();render(true);});
 const dialog=$('#detail');
 $('#close').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});

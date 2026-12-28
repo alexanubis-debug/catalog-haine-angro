@@ -792,3 +792,21 @@ html[data-theme=dark] .season-action:hover{background:#f3ead9;color:#1b1815}
 #menuDialog #categories .category-button{letter-spacing:0}
 .season-action,#menuDialog #menuContact{letter-spacing:.4px}
 .paris :is(#desktopCategories,#mobileCategories) [aria-pressed=true]{font-weight:600}
+
+/* Afișarea listei: poze mari, normale sau mici. */
+.view-switch{display:flex;flex:none;margin-left:auto}
+.view-switch button{display:grid;place-items:center;width:36px;height:44px;padding:0;border:0;background:none;color:var(--ink);opacity:.38;cursor:pointer}
+.view-switch button[aria-pressed=true]{opacity:1;box-shadow:inset 0 -1px var(--ink)}
+.view-switch button:hover{opacity:1}
+.view-switch+#filtersToggle{margin-left:10px}
+[data-view=large] .paris .grid,[data-view=large] .paris .grid:not(.category-preview){grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-view=small] .paris .grid,[data-view=small] .paris .grid:not(.category-preview){grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 8px}
+[data-view=small] #products :is(.tile-actions,.photo-next,.name,.color-count,.new-badge){display:none}
+[data-view=small] .paris #products .product .code{font-size:11px;letter-spacing:0;overflow-wrap:anywhere}
+[data-view=small] .paris .product-tile .card-info{padding:6px 0 4px}
+@media(max-width:760px){
+ .view-switch button{width:32px}.view-switch+#filtersToggle{margin-left:4px}
+ [data-view=large] .paris .grid,[data-view=large] .paris .grid:not(.category-preview){grid-template-columns:minmax(0,1fr);gap:30px}
+ [data-view=small] .paris .grid,[data-view=small] .paris .grid:not(.category-preview){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+}
+@media(max-width:760px){[data-view=small] .paris #products .model-meta>:not(.code){display:none}}
