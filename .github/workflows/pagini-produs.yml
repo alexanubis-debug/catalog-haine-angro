@@ -28,5 +28,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Actualizează automat paginile de produs"
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
-          # Commiturile făcute de Actions nu pornesc singure publicarea GitHub Pages.
+          # Cere explicit republicarea, ca să nu depindem de commitul făcut de Actions.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
