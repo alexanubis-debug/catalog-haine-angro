@@ -98,21 +98,21 @@ function info(p,parent){
  parent.append(choices,purchase);
  if(p.description)parent.append(el('p',p.description,'product-description'));
 }
+async function shareLink(title,url,copied){
+ if(navigator.share){
+  try{await navigator.share({title,url});return;}
+  catch(error){if(error.name==='AbortError')return;}
+ }
+ try{
+  await navigator.clipboard.writeText(url);
+  copied();
+ }catch{window.prompt('Copiază linkul',url);}
+}
 function shareProduct(p){
  const button=el('button',navigator.share?'Distribuie produsul':'Copiază linkul produsului','product-share');
  button.type='button';
  button.setAttribute('aria-live','polite');
- const url=productLink(p);
- button.onclick=async()=>{
-  if(navigator.share){
-   try{await navigator.share({title:p.name+' · '+p.code,url});return;}
-   catch(error){if(error.name==='AbortError')return;}
-  }
-  try{
-   await navigator.clipboard.writeText(url);
-   button.textContent='Link copiat';
-  }catch{window.prompt('Copiază linkul produsului',url);}
- };
+ button.onclick=()=>shareLink(p.name+' · '+p.code,productLink(p),()=>{button.textContent='Link copiat';});
  return button;
 }
 
@@ -255,7 +255,7 @@ function renderCategories(){
 }
 function openCollection(category){
  onlyFavorites=false;updateFavorites();
- selectedCategory=category;
+ selectedCategory=category;leaveSharedSelection();
  $('#search').value='';
  hideSuggestions();
  if($('#menuDialog').open)$('#menuDialog').close();
@@ -281,6 +281,24 @@ function restoreFavorites(){
  updateFavorites();
 }
 let onlyFavorites = false;
+// Modelele dintr-un link ?selectie=COD,COD primit de client; null când se vede tot catalogul.
+let sharedCodes=null;
+function openSharedSelection(){
+ const wanted=new URL(location.href).searchParams.get('selectie');
+ if(!wanted)return;
+ const codes=[...new Set(wanted.split(','))].filter(Boolean),known=codes.filter(code=>catalog.products.some(p=>p.code===code));
+ const missing=codes.length-known.length;
+ if(!known.length){leaveSharedSelection();$('#productRouteStatus').textContent='Modelele din acest link nu mai sunt în catalog. Vezi mai jos modelele disponibile.';$('#productRouteStatus').hidden=false;return;}
+ sharedCodes=known;
+ $('#sharedText').textContent='Modele alese pentru tine. Adaugă în coș ce îți place și trimite comanda pe WhatsApp.'+(missing?(missing===1?' Un model din link nu mai este':' '+missing+' modele din link nu mai sunt')+' în catalog.':'');
+ render();
+}
+function leaveSharedSelection(){
+ sharedCodes=null;$('#sharedNote').hidden=true;
+ const url=new URL(location.href);
+ if(url.searchParams.has('selectie')){url.searchParams.delete('selectie');history.replaceState(null,'',url);}
+}
+function selectionLink(products){const url=new URL(location.href);url.hash='';url.search='?selectie='+products.map(p=>p.code).join(',');return url.href;}
 function updateFavorites(){
  for(const id of ['#headerFavorites','#dockFavorites']){
   $(id).setAttribute('aria-pressed',String(onlyFavorites));
@@ -290,6 +308,7 @@ function updateFavorites(){
  $('#favorites').setAttribute('aria-pressed',String(onlyFavorites));
 }
 $('#favorites').onclick=()=>{
+ leaveSharedSelection();
  onlyFavorites=!onlyFavorites;
  updateFavorites();
  render();
@@ -418,7 +437,7 @@ function renderOverview(products){
 }
 function searchText(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('ro').trim();}
 const compactCode = value => searchText(value).replace(/[\s‐‑‒–—−-]/g,'');
-function searchProducts(){const query=searchText($('#search').value);return catalog.products.filter(p=>(!onlyFavorites||favoriteCodes.has(p.code))&&(!selectedCategory||(selectedCategory===NEW_CATEGORY?isNewProduct(p):p.category===selectedCategory))&&(searchText(p.code+' '+p.name+' '+p.colors.join(' ')).includes(query)||(/\d/.test(query)&&compactCode(p.code).includes(compactCode(query))))&&matchesFilters(p));}
+function searchProducts(){const query=searchText($('#search').value);return catalog.products.filter(p=>(!sharedCodes||sharedCodes.includes(p.code))&&(!onlyFavorites||favoriteCodes.has(p.code))&&(!selectedCategory||(selectedCategory===NEW_CATEGORY?isNewProduct(p):p.category===selectedCategory))&&(searchText(p.code+' '+p.name+' '+p.colors.join(' ')).includes(query)||(/\d/.test(query)&&compactCode(p.code).includes(compactCode(query))))&&matchesFilters(p));}
 function hideSuggestions(){$('#searchSuggestions').hidden=true;}
 function updateSuggestions(){
  const panel=$('#searchSuggestions'),query=searchText($('#search').value);panel.replaceChildren();
@@ -438,14 +457,16 @@ function render(append=false){
  const products=searchProducts();
  updateSuggestions();
  if($('#sort').value==='code')products.sort((a,b)=>a.code.localeCompare(b.code,'ro',{numeric:true}));
+ else if(sharedCodes)products.sort((a,b)=>sharedCodes.indexOf(a.code)-sharedCodes.indexOf(b.code));
+ $('#sharedNote').hidden=!sharedCodes;
  syncFilterSummary();
- const overview=!onlyFavorites&&!selectedCategory&&!query&&!filtersActive();
+ const overview=!sharedCodes&&!onlyFavorites&&!selectedCategory&&!query&&!filtersActive();
  $('#portraits').hidden=!overview;
  $('#mobileCategories').hidden=overview;
  $('#count').hidden=overview;
  $('#products').classList.toggle('grid',!overview);
  $('#products').classList.toggle('collections-overview',overview);
- $('#collectionTitle').textContent=overview?'Alina in Paris':onlyFavorites?'Favorite':selectedCategory===NEW_CATEGORY?'Noutăți':selectedCategory||(query?'Rezultatele căutării':'Rezultatele filtrării');
+ $('#collectionTitle').textContent=overview?'Alina in Paris':sharedCodes?'Selecția ta':onlyFavorites?'Favorite':selectedCategory===NEW_CATEGORY?'Noutăți':selectedCategory||(query?'Rezultatele căutării':'Rezultatele filtrării');
  $('#pagination').hidden=overview;
  $('#count').replaceChildren(el('strong',String(products.length)),document.createTextNode(products.length===1?' model':' modele'));
  $('#empty').hidden=products.length!==0;
@@ -462,8 +483,8 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
-$('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
+fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute();openSharedSelection()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+$('#search').addEventListener('input',()=>{if(sharedCodes&&$('#search').value.trim())leaveSharedSelection();render();});$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');
 $('#close').onclick=()=>dialog.close();
@@ -629,6 +650,12 @@ $('#selectionClose').onclick=()=>{
  if($('#detail').open)$('#detail').close();
 };
 $('#selectionDialog').addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';if(!selectedCodes.size)visibleSearchButton().focus({preventScroll:true});});
+const shareLabel=navigator.share?'Trimite modelele ca link':'Copiază linkul cu modelele';
+$('#selectionShare').textContent=shareLabel;
+$('#selectionShare').onclick=()=>shareLink('Selecție AJ Paris Fashion',selectionLink(selectedProducts()),()=>{
+ $('#selectionShare').textContent='✓ Link copiat';
+ setTimeout(()=>{$('#selectionShare').textContent=shareLabel;},2500);
+});
 $('#selectionClear').onclick=()=>{if(!confirm('Elimini toate produsele din coș?'))return;selectedCodes.clear();requestDetails.clear();updateSelection();$('#selectionStatus').textContent='Selecția a fost golită.';};
 $('#selectionSend').onclick=()=>{const products=selectedProducts();if(products.length&&validateRequest())openWhatsApp(products);};
 
@@ -986,7 +1013,7 @@ function resetView(){
  openCollection('');
 }
 
-$('#dockHome').onclick=resetView;
+$('#dockHome').onclick=$('#sharedExit').onclick=resetView;
 $('#dockMenu').onclick=()=>$('#menuToggle').click();
 $('#headerFavorites').onclick=$('#dockFavorites').onclick=()=>{
  const wasOpen=onlyFavorites;
