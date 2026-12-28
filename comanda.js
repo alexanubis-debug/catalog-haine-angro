@@ -18,6 +18,9 @@
   const details=document.querySelector('#customerDetails');details.append(el('strong',data.name),el('p','Telefon: '+(data.phone||'De confirmat')),el('p','Număr comandă: '+data.id),el('p','Data: '+date));
   const digits=data.phone.replace(/[^0-9]/g,'');
   if(digits.length>=7){const actions=el('div','','customer-actions'),tel=el('a','Sună clientul');tel.href='tel:'+data.phone.replace(/[^+0-9]/g,'');actions.append(tel);details.append(actions);}
+  // Pozele optimizate din catalog; dacă modelul nu mai există, rămâne fotografia originală.
+  const media={};try{for(const p of (await (await fetch('catalog.json')).json()).products)Object.assign(media,p.media);}catch{}
+  const photoFile=(r,size)=>media[r[5]]?.[size]||r[5].split('#')[0];
   const groups=new Map();for(const r of data.rows){const key=JSON.stringify([r[0],r[1]]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const modal=document.querySelector('#orderPhotoDialog'),large=document.querySelector('#orderLargePhoto');let opener=null,largeFrame='';
   function fit(){if(!modal.open||!large.naturalWidth)return;const ratio=large.naturalWidth/(largeFrame?2:1)/large.naturalHeight,w=Math.min(760,innerWidth-56,(innerHeight-130)*ratio);large.style.width=Math.max(1,w)+'px';large.style.height=Math.max(1,w/ratio)+'px';}
@@ -34,8 +37,8 @@
     if(index===0){
      const cell=el('td','','order-image-cell'),button=el('button','','order-photo-button'),img=el('img',''),icon=el('span','⌕','photo-symbol');cell.rowSpan=rows.length;button.type='button';button.setAttribute('aria-label','Mărește fotografia: '+r[0]);button.setAttribute('aria-haspopup','dialog');icon.setAttribute('aria-hidden','true');
      img.onerror=()=>{cell.textContent='—';cell.title='Fotografie indisponibilă';};
-     img.src=r[5].split('#')[0];img.alt=r[1];img.loading='lazy';img.referrerPolicy='no-referrer';if(r[6]){img.className='framed';img.style.objectPosition=r[6]+' center';}
-     button.append(img,icon);button.onclick=()=>{opener=button;largeFrame=r[6];large.className=largeFrame?'framed':'';large.style.objectPosition=largeFrame?largeFrame+' center':'center';large.style.width='';large.style.height='';large.alt=r[1];document.querySelector('#orderPhotoTitle').textContent=r[0];large.src=r[5].split('#')[0];modal.showModal();document.body.style.overflow='hidden';if(large.complete)fit();};cell.append(button);row.append(cell);
+     img.src=photoFile(r,'card');img.alt=r[1];img.loading='lazy';img.referrerPolicy='no-referrer';if(r[6]){img.className='framed';img.style.objectPosition=r[6]+' center';}
+     button.append(img,icon);button.onclick=()=>{opener=button;largeFrame=r[6];large.className=largeFrame?'framed':'';large.style.objectPosition=largeFrame?largeFrame+' center':'center';large.style.width='';large.style.height='';large.alt=r[1];document.querySelector('#orderPhotoTitle').textContent=r[0];large.src=photoFile(r,'detail');modal.showModal();document.body.style.overflow='hidden';if(large.complete)fit();};cell.append(button);row.append(cell);
     }
     for(const value of [line[2],line[3],String(line[4])])row.append(el('td',value));body.append(row);
    });card.append(table);document.querySelector('#orderRows').append(card);

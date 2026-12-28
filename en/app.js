@@ -15,6 +15,8 @@ function discoveryOrder(products){
  return [...shuffled.filter(product=>isNewProduct(product)),...shuffled.filter(product=>!isNewProduct(product))];
 }
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+// Pozele din listă se încarcă dinainte, cu aproximativ două ecrane înainte de a fi văzute.
+const nearPhotos='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.loading='eager';nearPhotos.unobserve(entry.target);}},{rootMargin:'1400px 0px'}):null;
 function photo(p,src=p.image,mode='detail'){
  const img=el('img',null,'photo'),media=p.media?.[src];
  img.alt=p.name+' · '+p.code+((p.aiImages||[]).includes(src)?' · AI visualisation':'');img.decoding='async';img.loading=mode==='detail'?'eager':'lazy';
@@ -22,8 +24,13 @@ function photo(p,src=p.image,mode='detail'){
   img.width=media.width;img.height=media.height;
   if(media.frame){img.classList.add('studio-frame');img.style.objectFit='cover';img.style.objectPosition=media.frame==='right'?'right center':'left center';img.style.aspectRatio=media.width+' / '+media.height;img.alt+=' · '+(media.frameLabel||(media.frame==='right'?'Additional view':'Full view'));}
   if(mode==='thumb'){img.src=media.small;}
-  else if(mode==='card'){img.src=media.card;img.srcset=media.small+' 360w, '+media.card+' 640w';img.sizes='(max-width:700px) calc((100vw - 34px)/2), (max-width:1240px) calc((100vw - 96px)/3), 380px';if(media.cardFit==='contain'){img.style.objectFit='contain';img.style.objectPosition='center';}}
-  else{img.src=src.split('#')[0];img.fetchPriority='high';}
+  else if(mode==='card'){img.src=media.card;img.srcset=media.small+' 360w, '+media.card+' 640w';img.sizes='(max-width:700px) calc((100vw - 34px)/2), (max-width:1240px) calc((100vw - 96px)/3), 380px';nearPhotos?.observe(img);if(media.cardFit==='contain'){img.style.objectFit='contain';img.style.objectPosition='center';}}
+  else{
+   // Varianta optimizată, nu originalul de câțiva MB; până vine, se vede poza deja încărcată din listă.
+   img.style.background='url("'+encodeURI(media.card)+'") '+(media.frame||'center')+' / '+(media.frame?'cover':'contain')+' no-repeat';
+   img.addEventListener('load',()=>{img.style.background='';},{once:true});
+   img.fetchPriority='high';img.src=media.detail||src.split('#')[0];
+  }
  }else{img.src=src;}
  img.onerror=()=>{img.onerror=null;if(media&&img.getAttribute('src')!==src){img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=src;return;}const box=el('div',null,'photo missing');box.append(el('strong',p.code),el('small','Photo unavailable'));img.replaceWith(box);};return img;
 }
@@ -154,7 +161,11 @@ function detail(p,{fromRoute=false,initialPhoto=0}={}){
  const thumbnails=el('div',null,'thumbnails'),position=el('span',null,'gallery-position');gallery.tabIndex=0;gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Photos of '+p.code+'; use the left and right arrows to change');position.setAttribute('aria-live','polite');
  function mainPhoto(){
   const img=galleryPhoto(p,images[currentIndex]);
-  if(images.length>1)enableSwipe(img,step=>showImage(currentIndex+step));
+  if(images.length>1){
+   enableSwipe(img,step=>showImage(currentIndex+step));
+   const next=p.media?.[images[(currentIndex+1)%images.length]]?.detail;
+   if(next&&!navigator.connection?.saveData)img.addEventListener('load',()=>{if(img.isConnected)new Image().src=next;},{once:true});
+  }
   return img;
  }
  function showImage(index){currentIndex=(index+images.length)%images.length;gallery.firstElementChild.replaceWith(mainPhoto());position.textContent=(currentIndex+1)+' / '+images.length;thumbnails.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentIndex)));}
@@ -712,7 +723,16 @@ $('#selectionDialog').addEventListener('close',()=>{$('#reorderResult').hidden=t
 $('#selectionClear').onclick=()=>{if(!confirm('Remove all products from your bag?'))return;selectedCodes.clear();requestDetails.clear();updateSelection();$('#selectionStatus').textContent='Your selection has been cleared.';};
 $('#selectionSend').onclick=()=>{const products=selectedProducts();if(products.length&&validateRequest())openWhatsApp(products);};
 
-// The viewer enlarges the original file and preserves left/right studio frames.
+// Originalul, la rezoluție maximă, se descarcă numai când clientul mărește poza.
+function loadOriginalPhoto(){
+ const image=photoFrame.firstElementChild,source=viewerImages[viewerIndex]?.split('#')[0];
+ if(!source||!viewerProduct.media?.[viewerImages[viewerIndex]]?.detail||image.dataset.original)return;
+ image.dataset.original='1';
+ const original=new Image();
+ original.onload=()=>{if(photoFrame.firstElementChild===image)image.src=source;};
+ original.src=source;
+}
+// The viewer preserves left/right studio frames.
 function galleryPhoto(product,source){const img=photo(product,source);img.classList.add('zoomable-photo');
  img.draggable=false;
  img.onclick=()=>openPhotoViewer(product,source,$('.gallery .photo-enlarge'));
@@ -738,7 +758,7 @@ function applyPhotoZoom(){
 function zoomPhoto(value,clientX,clientY){
  if(!viewerReady)return;
  const next=Math.max(1,Math.min(5,value)),rect=photoStage.getBoundingClientRect(),x=clientX===undefined?0:clientX-rect.left-rect.width/2,y=clientY===undefined?0:clientY-rect.top-rect.height/2,ratio=next/viewerScale;
- viewerX=x-(x-viewerX)*ratio;viewerY=y-(y-viewerY)*ratio;viewerScale=next;applyPhotoZoom();
+ viewerX=x-(x-viewerX)*ratio;viewerY=y-(y-viewerY)*ratio;viewerScale=next;applyPhotoZoom();if(next>1)loadOriginalPhoto();
 }
 function resetPhotoZoom(){viewerScale=1;viewerX=0;viewerY=0;applyPhotoZoom();}
 function loadViewerPhoto(){
@@ -746,9 +766,9 @@ function loadViewerPhoto(){
  if(meta?.frame){image.classList.add('studio-frame');image.style.objectFit='cover';image.style.objectPosition=meta.frame==='right'?'right center':'left center';}
  viewerReady=false;viewerSourceWidth=meta?.width||1200;viewerSourceHeight=meta?.height||1600;
  function ready(){if(viewerReady||photoFrame.firstElementChild!==image||!photoViewer.open||!image.naturalWidth)return;viewerSourceWidth=image.naturalWidth/(meta?.frame?2:1);viewerSourceHeight=image.naturalHeight;viewerReady=true;fitPhotoViewer();}
- image.onload=ready;image.onerror=()=>{if(photoFrame.firstElementChild!==image)return;viewerReady=false;photoFrame.replaceChildren(el('div','Photo unavailable','photo missing'));};
+ image.onload=ready;image.onerror=()=>{if(photoFrame.firstElementChild!==image)return;const file=source.split('#')[0];if(image.getAttribute('src')!==file){image.src=file;return;}viewerReady=false;photoFrame.replaceChildren(el('div','Photo unavailable','photo missing'));};
  photoFrame.replaceChildren(image);
-  viewerPointers.clear();fitPhotoViewer();image.src=source.split('#')[0];if(image.complete)ready();
+  viewerPointers.clear();fitPhotoViewer();image.src=meta?.detail||source.split('#')[0];if(image.complete)ready();
 }
 const thumbs=$('#viewerThumbs');
 let lastTap=null,tapTimer;

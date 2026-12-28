@@ -1,0 +1,38 @@
+"""Creează varianta optimizată pentru pozele al căror câmp `detail` trimite la fotografia originală.
+
+Originalele nu se modifică. Rulează automat pe GitHub; manual: python3 scripts/optimizeaza-poze.py
+"""
+import json
+import os
+import re
+from PIL import Image, ImageOps
+
+MIN_BYTES = 150 * 1024
+MAX_SIDE = 1600
+text = open('catalog.json', encoding='utf-8').read()
+done = {}
+for product in json.loads(text)['products']:
+    for source, media in (product.get('media') or {}).items():
+        original = source.split('#')[0]
+        if media.get('detail') != original or original in done:
+            continue
+        if not os.path.isfile(original) or os.path.getsize(original) < MIN_BYTES:
+            continue
+        target = 'assets/optimized/' + os.path.splitext(os.path.basename(original))[0] + '-detail.webp'
+        image = ImageOps.exif_transpose(Image.open(original))
+        profile = image.info.get('icc_profile')
+        image = image.convert('RGB')
+        image.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+        image.save(target, 'WEBP', quality=80, method=6, **({'icc_profile': profile} if profile else {}))
+        if os.path.getsize(target) >= os.path.getsize(original) * 0.8:
+            os.remove(target)
+            continue
+        done[original] = target
+        print(f'{original}: {os.path.getsize(original) // 1024} KB -> {os.path.getsize(target) // 1024} KB')
+for original, target in done.items():
+    # Se schimbă numai câmpul detail, ca restul fișierului să rămână neatins.
+    text = re.sub(r'("detail":\s*)' + re.escape(json.dumps(original, ensure_ascii=False)), lambda m: m[1] + json.dumps(target, ensure_ascii=False), text)
+if done:
+    json.loads(text)
+    open('catalog.json', 'w', encoding='utf-8').write(text)
+print(f'{len(done)} poze optimizate')

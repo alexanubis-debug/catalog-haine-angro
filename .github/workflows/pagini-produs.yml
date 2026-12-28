@@ -2,7 +2,7 @@ name: Actualizează paginile de produs
 on:
   push:
     branches: [main]
-    paths: [catalog.json, index.html, app.js, order-pdf.js, holiday-2027.js, 'i18n/**', 'scripts/build-*.mjs', .github/workflows/pagini-produs.yml]
+    paths: [catalog.json, index.html, app.js, order-pdf.js, holiday-2027.js, 'i18n/**', 'scripts/build-*.mjs', scripts/optimizeaza-poze.py, .github/workflows/pagini-produs.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,12 +18,15 @@ jobs:
         with:
           ref: main
       - run: node scripts/verifica-catalog.mjs
+      - name: Optimizează pozele noi
+        continue-on-error: true
+        run: pip install --quiet --break-system-packages pillow && python3 scripts/optimizeaza-poze.py
       - run: node scripts/build-seo.mjs
       - name: Salvează paginile și republică site-ul
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A p categorie en sitemap.xml robots.txt
+          git add -A p categorie en sitemap.xml robots.txt catalog.json assets/optimized
           if git diff --cached --quiet; then echo "Paginile sunt deja la zi."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
