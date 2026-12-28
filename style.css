@@ -694,20 +694,32 @@ body.paris{font-family:Inter,Arial,sans-serif}
   filter:drop-shadow(0 .55px .45px #34597666)
 }
 
-.holiday-hours{background:#f8f5ed;color:#123e34;font:400 14px/1.45 Inter,sans-serif;border-bottom:1px solid #e6decb}
+.holiday-hours{background:#123e34;color:#fff7e2;font:400 14px/1.4 Inter,sans-serif}
 #menuDialog .holiday-hours{margin:12px 0;flex:none}
-.holiday-hours summary{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;letter-spacing:.3px}
+.holiday-hours summary{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 40px;cursor:pointer;list-style:none;text-align:center}
 .holiday-hours summary::-webkit-details-marker{display:none}
-.holiday-hours summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
-.holiday-hours[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.holiday-hours>div{max-width:380px;margin:auto;padding:0 12px 12px}
-.holiday-hours p{text-align:center;margin:0 0 12px;font-size:13px}
+.holiday-hours summary::after{content:"";position:absolute;right:20px;top:calc(50% - 6px);width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.holiday-hours[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.hours-now{font-size:15px}.hours-now strong{font-weight:600;margin-right:4px}
+.hours-now i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f0a08f;margin-right:7px;vertical-align:1px}
+.holiday-hours.is-open .hours-now i{background:#7fdc9f}
+.hours-more{font-size:12.5px;color:#f0d6a4}
+.holiday-hours>div{max-width:380px;margin:auto;padding:2px 16px 12px}
+.holiday-hours p{text-align:center;margin:0 0 10px;font-size:13px}
 .holiday-hours dl{margin:0;display:grid;grid-template-columns:1fr auto}
-.holiday-hours dt,.holiday-hours dd{margin:0;padding:7px 0;border-top:1px solid #ad976b50}
-.holiday-hours dd{text-align:right;font:500 14px/1.45 Arial,sans-serif}
-.holiday-hours .closed{color:#953b37}
-html[data-theme=dark] .holiday-hours{color:#f7edd6;background:#102e27;border-color:#374941}
-html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
+.holiday-hours dt,.holiday-hours dd{margin:0;padding:7px 0;border-top:1px solid #f0d6a440}
+.holiday-hours dd{text-align:right;font-weight:500}
+.holiday-hours .closed{color:#ffb9aa}
+/* Urarea mică de jos (holiday-2027.js). */
+.holiday-card{position:fixed;z-index:19;left:20px;bottom:20px;width:min(380px,calc(100% - 40px));display:flex;gap:12px;box-sizing:border-box;padding:16px 44px 16px 14px;background:radial-gradient(ellipse at 30% 100%,#16483b,#062b23 75%);color:#fff7e2;border:1px solid #e5bc7b66;box-shadow:0 10px 34px #0005;animation:holiday-in .35s ease-out}
+@keyframes holiday-in{from{transform:translateY(16px);opacity:0}}
+.holiday-card svg{flex:none;width:50px;margin-top:-16px;align-self:flex-start}
+.holiday-card h2{font:400 27px/1.1 HolidayCG,Georgia,serif;margin:0 0 5px}
+.holiday-card p{font:400 13px/1.45 Inter,sans-serif;margin:0}
+.holiday-card .holiday-sign{font:400 17px/1.2 HolidayCG,Georgia,serif;color:#ffda92;margin-top:6px}
+.holiday-card button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
+@media(max-width:760px){.holiday-card{left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px)}}
+@media(prefers-reduced-motion:reduce){.holiday-card{animation:none}}
 
 .shop-map{display:flex;align-items:flex-start;gap:10px;font:400 13px/1.5 Inter,sans-serif;text-decoration:none;color:var(--ink);text-align:left}
 .shop-map svg{flex:none;margin-top:1px}
@@ -752,20 +764,16 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 #reorderButton{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);font:inherit;font-size:14px;cursor:pointer}
 #reorderForget{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:14px;cursor:pointer}
 .reorder-result{margin:12px 0;padding:12px 14px;background:var(--paper);font-size:14px;line-height:1.5}
-/* Bannerul de sezon (banner.js). */
-.season-banner{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#f6f0e6;color:#2b2620;border-bottom:1px solid #e6dccb}
-.season-banner>div{max-width:620px;margin:auto;padding:22px 52px 24px}
-.season-banner h2{font:400 clamp(33px,9vw,46px)/1.08 HolidayCG,Georgia,serif;letter-spacing:-.5px;margin:4px 0 8px}
-.season-banner p{font:400 14px/1.5 Inter,sans-serif;margin:0 auto;text-wrap:balance}
-.season-banner .season-eyebrow{font:400 13px/1.3 Georgia,serif;letter-spacing:5px;text-indent:5px;color:#8a6636}
-.season-action{min-height:44px;margin-top:14px;padding:0 26px;border:1px solid currentColor;background:transparent;color:inherit;font:500 13px/1 Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
-.season-action:hover{background:#2b2620;color:#f6f0e6}
-.season-close{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
-.season-tower{position:absolute;z-index:-1;left:-22px;bottom:-14px;height:88%;stroke-width:1.1;color:#a98354;opacity:.4}
-@media(min-width:761px){.season-banner>div{padding:20px 60px 22px}.season-banner p:not(.season-eyebrow){font-size:15px}.season-tower{left:calc(50% - 470px);bottom:-6px;height:94%;opacity:.7}}
+/* Banda de sezon (banner.js). */
+.season-banner{display:flex;align-items:center;justify-content:center;gap:4px 18px;min-height:58px;padding:6px 48px;position:relative;background:#f6f0e6;color:#2b2620;border-bottom:1px solid #e6dccb}
+.season-banner h2{font:400 25px/1.1 HolidayCG,Georgia,serif;margin:0}
+.season-banner p{font:400 14px/1.4 Inter,sans-serif;margin:0}
+.season-action{flex:none;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 14px/1 Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.season-close{position:absolute;top:calc(50% - 22px);right:0;width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
+.season-tower{flex:none;height:46px;stroke-width:3;color:#a98354}
+@media(max-width:760px){.season-banner{padding:6px 44px 6px 14px;justify-content:flex-start;gap:12px}.season-banner p{display:none}.season-banner h2{font-size:23px}.season-action{margin-left:auto}}
+@media(max-width:350px){.season-tower{display:none}}
 html[data-theme=dark] .season-banner{background:#1b1815;color:#f3ead9;border-color:#37302a}
-html[data-theme=dark] .season-eyebrow{color:#d8b27c}
-html[data-theme=dark] .season-action:hover{background:#f3ead9;color:#1b1815}
 
 /* Galeria produsului: poze alăturate, glisare nativă, bară de poziție. */
 .gallery-track{grid-area:1/1;position:relative;display:flex;gap:4px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}

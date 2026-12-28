@@ -61,6 +61,6 @@ export function buildEnglish(catalog) {
   for (const [, text] of visible.matchAll(/>([^<>]*[ăâîșțĂÂÎȘȚ][^<>]*)</g)) if (!/^Dragonul Roșu/.test(text)) missing.add(text.trim());
   for (const line of files['app.js'].split('\n')) if (!/^\s*\/\/|:'#|:'conic/.test(line))
     for (const [, text] of line.matchAll(/'([^'\\]*[ăâîșțĂÂÎȘȚ][^'\\]*)'/g)) if (!/^Gri.alb/.test(text)) missing.add(text);
-  for (const [, text] of files['banner.js'].matchAll(/>([^<>=]*[ăâîșțĂÂÎȘȚ][^<>=]*)</g)) missing.add(text.trim());
+  for (const [, text] of (files['banner.js'] + files['holiday-2027.js']).matchAll(/>([^<>=]*[ăâîșțĂÂÎȘȚ][^<>=]*)</g)) if (!/store · Dragonul Roșu$/.test(text.trim())) missing.add(text.trim());
   return {catalog: english, dict, missing: [...missing].filter(text => !/^; (mărime|cantitate)/.test(text))};
 }
