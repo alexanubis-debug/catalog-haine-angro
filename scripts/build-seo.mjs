@@ -25,7 +25,7 @@ const RO={
  askCategory:c=>`Bună! Mă interesează ${lower(c,'ro')} angro.`,askProduct:p=>`Bună! Aș dori prețul pentru modelul ${p.code} – ${p.name}.`,
  codeWord:'Cod',colorWord:'Culori',sizeWord:'Mărimi',onlyCity:'Vânzare exclusiv angro, București',only:'Vânzare exclusiv angro.',
  catalog:'Catalog',all:'Tot catalogul',categoriesLabel:'Categorii',here:'Ești aici',filter:'Filtrează și comandă din catalog',ask:'Întreabă pe WhatsApp',
- internal:'Cod intern',product:'Cod produs',askSize:'întreabă pe WhatsApp',ai:'Prezentare pe model generată cu AI',open:'Vezi în catalog',price:'Cere preț pe WhatsApp',seeAll:'Vezi toate',switchTo:'English',
+ internal:'Cod intern',product:'Cod produs',askSize:'întreabă pe WhatsApp',ai:'Prezentare pe model generată cu AI',open:'Vezi în catalog',price:'Cere preț pe WhatsApp',seeAll:'Vezi toate',language:'Limba',
 };
 const EN={
  lang:'en',ogLocale:'en_GB',home:'en/',catDir:'en/category/',products:english.catalog.products,categories:enCategories,
@@ -35,7 +35,7 @@ const EN={
  askCategory:c=>`Hello! I am interested in your wholesale ${lower(c,'en').replace('t-shirts','T-shirts')}.`,askProduct:p=>`Hello! I would like the price for model ${p.code} – ${p.name}.`,
  codeWord:'Code',colorWord:'Colours',sizeWord:'Sizes',onlyCity:'Wholesale only, Bucharest, Romania',only:'Wholesale only.',
  catalog:'Catalogue',all:'Full catalogue',categoriesLabel:'Categories',here:'You are here',filter:'Filter and order in the catalogue',ask:'Ask on WhatsApp',
- internal:'Internal code',product:'Product code',askSize:'ask on WhatsApp',ai:'Model image generated with AI',open:'View in catalogue',price:'Ask for the price on WhatsApp',seeAll:'View all',switchTo:'Română',
+ internal:'Internal code',product:'Product code',askSize:'ask on WhatsApp',ai:'Model image generated with AI',open:'View in catalogue',price:'Ask for the price on WhatsApp',seeAll:'View all',language:'Language',
 };
 // Pagina echivalentă în cealaltă limbă.
 const pair={
@@ -45,7 +45,7 @@ const pair={
 };
 
 function shell(L,urls,{title,description,ogTitle,ogDescription,image,imageAlt,data,nav,body}){
- const depth=urls[L.lang].split('/').length-1,root='../'.repeat(depth),other=L.lang==='ro'?'en':'ro',url=BASE+urls[L.lang];
+ const depth=urls[L.lang].split('/').length-1,root='../'.repeat(depth),url=BASE+urls[L.lang];
  const link=(target)=>root+target;
  return `<!doctype html>
 <html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
@@ -59,7 +59,7 @@ function shell(L,urls,{title,description,ogTitle,ogDescription,image,imageAlt,da
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json(data)}</script>
 <link rel="stylesheet" href="${root}product-page.css"></head>
-<body><header><a href="${link(L.home)||'./'}"><img src="${root}assets/ajparis-wordmark.webp" alt="AJ Paris Fashion" width="168" height="62"></a><a class="lang" href="${link(urls[other])}" lang="${other}" hreflang="${other}">${L.switchTo}</a></header>
+<body><header><a href="${link(L.home)||'./'}"><img src="${root}assets/ajparis-wordmark.webp" alt="AJ Paris Fashion" width="168" height="62"></a><nav class="lang" aria-label="${L.language}">${['ro','en'].map(l=>l===L.lang?`<span lang="${l}" aria-current="true">${l.toUpperCase()}</span>`:`<a href="${link(urls[l])}" lang="${l}" hreflang="${l}" aria-label="${l==='ro'?'Română':'English'}">${l.toUpperCase()}</a>`).join('')}</nav></header>
 ${nav(link)}
 ${body(link)}
 <footer>AJ PARIS FASHION SRL · Dragonul Roșu 1, Stand 84–85, ${L.city} · <a href="tel:+40722212459">0722 212 459</a></footer></body></html>

@@ -741,10 +741,14 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 .selection-share p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 #sharedExit{flex-shrink:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sharedNote{background:var(--paper)}#sharedText{font-size:13px}
-.language-link{padding:10px 0;font-size:14px;text-underline-offset:4px}.paris footer .language-link{flex-basis:100%;text-align:center}
-#menuDialog .language-link{display:block;padding:14px 0;color:var(--ink)}
-.language-hint{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;background:var(--paper);color:var(--ink);font:400 14px/1.4 Jost,sans-serif;border-bottom:1px solid var(--line)}
-.language-hint[hidden]{display:none}.language-hint button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
+/* Comutatorul de limbă, vizibil în antet pe telefon și pe desktop. */
+.language-switch{display:flex;align-items:center;font:500 13px/1 Jost,sans-serif;letter-spacing:.6px}
+.language-switch>*{display:grid;place-items:center;min-width:34px;height:44px;color:var(--muted);text-decoration:none}
+.language-switch>*+*{position:relative}.language-switch>*+*:before{content:"";position:absolute;left:0;height:13px;border-left:1px solid var(--line)}
+.language-switch [aria-current]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}.language-switch a:hover{color:var(--ink)}
+.paris .language-switch{grid-column:3;grid-row:1;justify-self:end;margin-right:max(3vw,calc(50vw - 600px));translate:-142px 0}
+@media(max-width:760px){.paris .language-switch{margin-right:56px;translate:none}}
+@media(max-width:350px){.language-switch>*{min-width:25px;font-size:12px}}
 .reorder-note{background:var(--paper)}.reorder-note p{font-size:13px}.reorder-note>div{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #reorderButton{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);font:inherit;font-size:14px;cursor:pointer}
 #reorderForget{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:14px;cursor:pointer}

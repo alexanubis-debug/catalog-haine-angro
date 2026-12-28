@@ -182,7 +182,7 @@ function openCategoryFromLink(){
  const url=new URL(location.href),wanted=url.searchParams.get('categorie');
  if(!wanted)return;
  const slug=name=>name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
- const category=CATEGORIES.find(name=>slug(name)===wanted);
+ const category=wanted==='noutati'?NEW_CATEGORY:CATEGORIES[wanted]||CATEGORIES.find(name=>slug(name)===wanted);
  url.searchParams.delete('categorie');history.replaceState(null,'',url);
  if(category)openCollection(category);
 }
@@ -253,6 +253,12 @@ function renderCategories(){
   }));
  }
 }
+// La schimbarea limbii se păstrează produsul, selecția sau categoria deschisă.
+for(const link of document.querySelectorAll('.language-switch a'))link.onclick=()=>{
+ const url=new URL(location.href);
+ if(selectedCategory)url.searchParams.set('categorie',selectedCategory===NEW_CATEGORY?'noutati':CATEGORIES.indexOf(selectedCategory));
+ link.search=url.search;
+};
 function openCollection(category){
  onlyFavorites=false;updateFavorites();
  selectedCategory=category;leaveSharedSelection();
@@ -280,8 +286,6 @@ function restoreFavorites(){
  } catch {}
  updateFavorites();
 }
-// Culorile au alt nume în engleză, deci variantele alese se țin separat pe limbă.
-const REQUEST_DETAILS_KEY='ajparis-request-details'+(document.documentElement.lang==='ro'?'':'-'+document.documentElement.lang);
 let onlyFavorites = false;
 // Modelele dintr-un link ?selectie=COD,COD primit de client; null când se vede tot catalogul.
 let sharedCodes=null;
@@ -380,6 +384,7 @@ const swatchPalette={
 };
 // Versiunea în engleză păstrează legătura cu numele românești, folosite în comenzi.
 function roColor(color){return catalog.roColors?.[color]||color;}
+function localColor(color){return Object.entries(catalog.roColors||{}).find(([,ro])=>ro===color)?.[0]||color;}
 function colorPreview(colors){
  const row=el('span',null,'color-preview');
  for(const color of colors){
@@ -590,12 +595,12 @@ function requestLines(product){
 }
 function persistSelection(){
  window.invalidateOrderPdf?.();
- try{sessionStorage.setItem('ajparis-selection',JSON.stringify([...selectedCodes]));sessionStorage.setItem(REQUEST_DETAILS_KEY,JSON.stringify(Object.fromEntries([...selectedCodes].map(code=>[code,requestDetails.get(code)||[]]))));}catch{}
+ try{sessionStorage.setItem('ajparis-selection',JSON.stringify([...selectedCodes]));sessionStorage.setItem('ajparis-request-details',JSON.stringify(Object.fromEntries([...selectedCodes].map(code=>[code,(requestDetails.get(code)||[]).map(line=>({...line,color:roColor(line.color)}))]))));}catch{}
 }
 function restoreSelection(){
  try{const saved=JSON.parse(sessionStorage.getItem('ajparis-selection')||'[]');if(Array.isArray(saved))saved.forEach(code=>{if(catalog.products.some(p=>p.code===code))selectedCodes.add(code);});}catch{}
- let details;try{details=JSON.parse(sessionStorage.getItem(REQUEST_DETAILS_KEY)||'{}');}catch{}
- for(const product of selectedProducts()){const lines=details?.[product.code];requestDetails.set(product.code,Array.isArray(lines)&&lines.length?lines.map(line=>cleanRequestLine(product,line)):[cleanRequestLine(product)]);}
+ let details;try{details=JSON.parse(sessionStorage.getItem('ajparis-request-details')||'{}');}catch{}
+ for(const product of selectedProducts()){const lines=details?.[product.code];requestDetails.set(product.code,Array.isArray(lines)&&lines.length?lines.map(line=>cleanRequestLine(product,{...line,color:localColor(line?.color)})):[cleanRequestLine(product)]);}
 }
 function selectedProducts(){return [...selectedCodes].map(code=>catalog.products.find(p=>p.code===code)).filter(Boolean);}
 function syncCartButton(button){

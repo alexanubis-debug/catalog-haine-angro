@@ -36,8 +36,8 @@ export function buildEnglish(catalog) {
     .replace(/>([^<>]+)</g, (all, text) => { const key = text.trim(); return ui[key] ? '>' + text.replace(key, () => ui[key]) + '<' : all; })
     .replace(/(aria-label|title|placeholder|content)="([^"]+)"/g, (all, name, text) => ui[text] ? `${name}="${ui[text].replace(/"/g, '&quot;')}"` : all);
 
-  let index = read('index.html').replace(/<!--limba-->[\s\S]*?<!--\/limba-->/, '')
-    .replace(/<a class="language-link"[^>]*>[^<]*<\/a>/g, '<a class="language-link" href="../" lang="ro" hreflang="ro" onclick="this.search=location.search">Versiunea în română</a>');
+  const switcher = '<nav class="language-switch" aria-label="Language"><a href="../" lang="ro" hreflang="ro" aria-label="Română">RO</a><span lang="en" aria-current="true">EN</span></nav>';
+  let index = read('index.html').replace(/<!--limba-->[\s\S]*?<!--\/limba-->/, '<!--limba-->' + switcher + '<!--/limba-->');
   index = markup(index).replace('<html lang="ro">', '<html lang="en">').replace('content="ro_RO"', 'content="en_GB"')
     .replace(/(rel="canonical" href|property="og:url" content)="([^"]+)"/g, '$1="$2en/"')
     .replace(/(src|href)="(assets\/|style\.css)/g, '$1="../$2')
@@ -56,7 +56,7 @@ export function buildEnglish(catalog) {
   mkdirSync('en', {recursive: true});
   for (const [name, content] of Object.entries(files)) writeFileSync('en/' + name, content);
   // Texte noi din cod sau din pagină care nu sunt încă în dicționar.
-  const visible = index.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<a class="language-link"[^>]*>[^<]*<\/a>/g, '');
+  const visible = index.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--limba-->[\s\S]*?<!--\/limba-->/, '');
   for (const [, text] of visible.matchAll(/>([^<>]*[ăâîșțĂÂÎȘȚ][^<>]*)</g)) if (!/^Dragonul Roșu/.test(text)) missing.add(text.trim());
   for (const line of files['app.js'].split('\n')) if (!/^\s*\/\/|:'#|:'conic/.test(line))
     for (const [, text] of line.matchAll(/'([^'\\]*[ăâîșțĂÂÎȘȚ][^'\\]*)'/g)) if (!/^Gri.alb/.test(text)) missing.add(text);
