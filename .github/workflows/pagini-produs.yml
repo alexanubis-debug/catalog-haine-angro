@@ -1,0 +1,32 @@
+name: Actualizează paginile de produs
+on:
+  push:
+    branches: [main]
+    paths: [catalog.json, scripts/build-seo.mjs, .github/workflows/pagini-produs.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pagini-produs
+jobs:
+  actualizare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node scripts/build-seo.mjs
+      - name: Salvează paginile și republică site-ul
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A p sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Paginile sunt deja la zi."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizează automat paginile de produs"
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          # Commiturile făcute de Actions nu pornesc singure publicarea GitHub Pages.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

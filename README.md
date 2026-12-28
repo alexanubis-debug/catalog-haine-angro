@@ -1,3 +1,3 @@
 # catalog-haine-angro
 
-După orice modificare în `catalog.json`, rulează `node scripts/build-seo.mjs` ca să regenerezi paginile de produs (`p/`) și `sitemap.xml`.
+Când `catalog.json` se schimbă pe `main`, GitHub Actions regenerează singur paginile de produs (`p/`) și `sitemap.xml`. Manual: `node scripts/build-seo.mjs`.

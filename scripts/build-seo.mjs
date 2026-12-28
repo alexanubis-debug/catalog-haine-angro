@@ -1,5 +1,5 @@
 // Generează p/<COD>/index.html, sitemap.xml și robots.txt din catalog.json.
-// Rulează din rădăcina proiectului după fiecare modificare a catalogului: node scripts/build-seo.mjs
+// Rulează automat pe GitHub la modificarea catalogului; manual: node scripts/build-seo.mjs
 import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 const BASE='https://www.ajparisfashion.ro/';
 const catalog=JSON.parse(readFileSync('catalog.json','utf8'));
@@ -18,7 +18,7 @@ function page(p){
  const related=[1,2,3,4].map(i=>same[(at+i)%same.length]).filter((q,i,a)=>q!==p&&a.indexOf(q)===i);
  const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Catalog',item:BASE},{'@type':'ListItem',position:2,name:p.name,item:url}]};
  return `<!doctype html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
