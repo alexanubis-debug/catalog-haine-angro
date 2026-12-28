@@ -27,9 +27,9 @@ function photo(p,src=p.image,mode='detail'){
   else if(mode==='card'){img.src=media.card;img.srcset=media.small+' 360w, '+media.card+' 640w';img.sizes='(max-width:700px) calc((100vw - 34px)/2), (max-width:1240px) calc((100vw - 96px)/3), 380px';nearPhotos?.observe(img);if(media.cardFit==='contain'){img.style.objectFit='contain';img.style.objectPosition='center';}}
   else{
    // Varianta optimizată, nu originalul de câțiva MB; până vine, se vede poza deja încărcată din listă.
-   img.style.background='url("'+encodeURI(media.card)+'") '+(media.frame||'center')+' / '+(media.frame?'cover':'contain')+' no-repeat';
+   img.style.background='url("'+encodeURI(mode==='slide'?media.small:media.card)+'") '+(media.frame||'center')+' / '+(media.frame?'cover':'contain')+' no-repeat';
    img.addEventListener('load',()=>{img.style.background='';},{once:true});
-   img.fetchPriority='high';img.src=media.detail||src.split('#')[0];
+   if(mode!=='slide')img.fetchPriority='high';img.src=media.detail||src.split('#')[0];
   }
  }else{img.src=src;}
  img.onerror=()=>{img.onerror=null;if(media&&img.getAttribute('src')!==src){img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=src;return;}const box=el('div',null,'photo missing');box.append(el('strong',p.code),el('small','Fotografie indisponibilă'));img.replaceWith(box);};return img;
@@ -93,7 +93,7 @@ function info(p,parent){
   const missing=fields.find(field=>!field.selected);
   if(missing){
    missing.value.textContent='Alege o opțiune';
-   missing.group.firstElementChild.focus();
+   missing.group.firstElementChild.focus({preventScroll:true});missing.group.scrollIntoView({block:'center'});
    return false;
   }
   if(!number.reportValidity()||!Number.isSafeInteger(number.valueAsNumber)){number.focus();return false;}
@@ -159,32 +159,47 @@ function detail(p,{fromRoute=false,initialPhoto=0}={}){
  hideSuggestions();
  const c=$('#detailContent'),description=el('div',null,'detail-info'),gallery=el('div',null,'gallery'),images=[...new Set([p.image,...(p.images||[])])];let currentIndex=0;
  const thumbnails=el('div',null,'thumbnails'),position=el('span',null,'gallery-position');gallery.tabIndex=0;gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Fotografii pentru '+p.code+'; săgeți stânga și dreapta pentru schimbare');position.setAttribute('aria-live','polite');
- function mainPhoto(){
-  const img=galleryPhoto(p,images[currentIndex]);
-  if(images.length>1){
-   enableSwipe(img,step=>showImage(currentIndex+step));
-   const next=p.media?.[images[(currentIndex+1)%images.length]]?.detail;
-   if(next&&!navigator.connection?.saveData)img.addEventListener('load',()=>{if(img.isConnected)new Image().src=next;},{once:true});
-  }
-  return img;
+ // Pozele stau una lângă alta și se glisează nativ, sub deget; bara arată poziția.
+ const track=el('div',null,'gallery-track'),progress=el('div',null,'gallery-progress'),bar=el('span');progress.append(bar);progress.setAttribute('aria-hidden','true');
+ const slides=images.map((source,index)=>galleryPhoto(p,source,index===initialPhoto?'detail':'slide'));
+ track.append(...slides);gallery.append(track);gallery.classList.toggle('single',images.length===1);
+ function markPhoto(index){
+  currentIndex=index;position.textContent=(index+1)+' / '+images.length;
+  bar.style.width=100/images.length+'%';bar.style.transform='translateX('+index*100+'%)';
+  thumbnails.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  // Vecinele se pregătesc înainte de glisare.
+  for(const near of [slides[index],slides[index+1],slides[index-1]])if(near)near.loading='eager';
  }
- function showImage(index){currentIndex=(index+images.length)%images.length;gallery.firstElementChild.replaceWith(mainPhoto());position.textContent=(currentIndex+1)+' / '+images.length;thumbnails.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentIndex)));}
- gallery.append(mainPhoto());
+ function showImage(index,behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'){
+  index=(index+images.length)%images.length;
+  track.scrollTo({left:slides[index].offsetLeft-slides[0].offsetLeft,behavior});
+ }
+ let queued=false;
+ track.addEventListener('scroll',()=>{
+  if(queued)return;queued=true;
+  requestAnimationFrame(()=>{
+   queued=false;
+   const left=track.scrollLeft,atEnd=left>0&&left+track.clientWidth>=track.scrollWidth-2;
+   const distance=slide=>Math.abs(slide.offsetLeft-slides[0].offsetLeft-left);
+   const index=atEnd?slides.length-1:slides.reduce((best,slide,i)=>distance(slide)<distance(slides[best])?i:best,0);
+   if(index!==currentIndex)markPhoto(index);
+  });
+ },{passive:true});
  if(images.length>1){
   const arrows=el('div',null,'gallery-arrows');
   for(const [direction,label,glyph] of [[-1,'Fotografia anterioară','←'],[1,'Fotografia următoare','→']]){const button=el('button',glyph);button.type='button';button.setAttribute('aria-label',label);button.onclick=()=>showImage(currentIndex+direction);arrows.append(button);}
-  position.textContent='1 / '+images.length;gallery.append(arrows,position);
+  position.className='sr-only';gallery.append(arrows,progress,position);
   gallery.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showImage(currentIndex+(event.key==='ArrowRight'?1:-1));}});
  }
  const enlarge=el('button',null,'photo-enlarge');enlarge.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7.5v6m-3-3h6"/></svg>';enlarge.type='button';enlarge.setAttribute('aria-label','Mărește fotografia');enlarge.title='Mărește fotografia';enlarge.setAttribute('aria-haspopup','dialog');enlarge.setAttribute('aria-controls','photoViewer');enlarge.onclick=()=>openPhotoViewer(p,images[currentIndex]);gallery.append(enlarge);
  if(images.length>1){images.forEach((source,index)=>{const thumb=el('button');thumb.type='button';thumb.setAttribute('aria-label','Fotografia '+(index+1)+' pentru '+p.code);thumb.setAttribute('aria-pressed',String(index===0));thumb.append(photo(p,source,'thumb'));thumb.onclick=()=>showImage(index);thumbnails.append(thumb);});gallery.append(thumbnails);}
- if(initialPhoto)showImage(initialPhoto);
  if(p.colorVariantsImage){const variants=galleryPhoto(p,p.colorVariantsImage);variants.classList.add('color-variants');variants.alt='Variante de culoare pentru '+p.name+' · '+p.code;gallery.append(variants);}
  c.replaceChildren(gallery,description);productBadge(p,description);info(p,description);gallery.append(favoriteButton(p));description.append(el('p','Vânzare exclusiv angro.','wholesale'));
  if(catalog.whatsapp){const link=el('a','Cere preț pe WhatsApp','contact');link.href='https://wa.me/'+catalog.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(priceInquiryMessage(p));link.target='_blank';link.rel='noopener';link.setAttribute('aria-haspopup','dialog');link.onclick=event=>{event.preventDefault();openWhatsApp(p);};description.append(link);}
  description.append(shareProduct(p));
  c.append(similarProducts(p));
  description.querySelector('h2').id='productTitle';$('#detail').dataset.code=p.code;if(!$('#detail').open){$('#detail').showModal();$('#detail').focus({preventScroll:true});}$('#detail').scrollTop=0;document.body.style.overflow='hidden';
+ markPhoto(initialPhoto);if(initialPhoto)showImage(initialPhoto,'instant');
  document.title=p.name+' · '+p.code+' · AJ Paris Fashion';
  if(!fromRoute&&new URL(location.href).searchParams.get('produs')!==p.code){const url=new URL(location.href);url.searchParams.set('produs',p.code);history.pushState(null,'',url);}
 }
@@ -733,7 +748,7 @@ function loadOriginalPhoto(){
  original.src=source;
 }
 // The viewer preserves left/right studio frames.
-function galleryPhoto(product,source){const img=photo(product,source);img.classList.add('zoomable-photo');
+function galleryPhoto(product,source,mode){const img=photo(product,source,mode);img.classList.add('zoomable-photo');
  img.draggable=false;
  img.onclick=()=>openPhotoViewer(product,source,$('.gallery .photo-enlarge'));
  return img;}
@@ -1100,3 +1115,5 @@ $('#headerBag').onclick=$('#dockBag').onclick=()=>{
  $('#bagHint').hidden=false;
  hintTimeout=setTimeout(()=>$('#bagHint').hidden=true,3200);
 };
+// Pozele deja văzute se păstrează pe dispozitiv (sw.js), ca la revenire să apară imediat.
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));

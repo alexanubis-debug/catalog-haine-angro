@@ -767,3 +767,19 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 html[data-theme=dark] .season-banner{background:#1b1815;color:#f3ead9;border-color:#37302a}
 html[data-theme=dark] .season-eyebrow{color:#d8b27c}
 html[data-theme=dark] .season-action:hover{background:#f3ead9;color:#1b1815}
+
+/* Galeria produsului: poze alăturate, glisare nativă, bară de poziție. */
+.gallery-track{grid-area:1/1;position:relative;display:flex;gap:4px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery-track::-webkit-scrollbar{display:none}
+#detail .gallery-track>.photo{flex:none;width:100%;height:auto;max-height:76dvh;object-fit:contain;margin:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+#detail .gallery-track>.studio-frame{width:auto;max-width:100%;margin-inline:auto}
+.gallery-progress{grid-area:1/1;align-self:end;justify-self:start;z-index:1;width:72px;height:3px;margin:0 0 16px 16px;background:#8b8b8b80;box-shadow:0 0 0 1px #ffffff40;overflow:hidden;pointer-events:none}
+.gallery-progress span{display:block;height:100%;background:#111;transition:transform .2s}
+@media(max-width:760px){
+ #detail .gallery-track>.photo{width:auto;height:min(118vw,70dvh);max-width:88vw;max-height:none;margin:0}
+ #detail .single .gallery-track>.photo{width:100%;max-width:100%;height:auto;max-height:72dvh}
+ #detail .thumbnails,#detail .gallery-arrows{display:none}
+ .paris #detail .purchase{position:fixed;z-index:6;left:0;right:0;bottom:0;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+ .paris #detailContent{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.gallery-progress span{transition:none}}
