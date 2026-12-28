@@ -466,6 +466,7 @@ function render(append=false){
  syncFilterSummary();
  const overview=!sharedCodes&&!onlyFavorites&&!selectedCategory&&!query&&!filtersActive();
  $('#portraits').hidden=!overview;
+ updateReorder();
  $('#mobileCategories').hidden=overview;
  $('#count').hidden=overview;
  $('#products').classList.toggle('grid',!overview);
@@ -635,6 +636,7 @@ function updateSelection(){
  document.querySelectorAll('[data-select-code]').forEach(syncCartButton);
  for(const id of ['#headerBag','#dockBag'])$(id).dataset.count=selectedCodes.size||'';
  $('#bagHint').hidden=true;
+ updateReorder();
  $('#selectionBar').hidden=!selectedCodes.size;$('#selectionCount').textContent=selectedCodes.size;document.body.classList.toggle('has-selection',!!selectedCodes.size);
  if($('#selectionDialog').open){if(selectedCodes.size)renderSelection();else $('#selectionDialog').close();}
 }
@@ -660,6 +662,48 @@ $('#selectionShare').onclick=()=>shareLink('AJ Paris Fashion selection',selectio
  $('#selectionShare').textContent='✓ Link copied';
  setTimeout(()=>{$('#selectionShare').textContent=shareLabel;},2500);
 });
+// Ultima comandă rămâne numai în browserul clientului: coduri, culori în română, mărimi și cantități.
+const LAST_ORDER_KEY='aj-last-order';
+function orderSnapshot(){return {date:new Date().toISOString(),items:selectedProducts().map(p=>({code:p.code,lines:orderRequestLines(p).map(l=>({color:roColor(l.color),size:l.size||'',quantity:Number(l.quantity)}))}))};}
+function saveLastOrder(order){try{localStorage.setItem(LAST_ORDER_KEY,JSON.stringify(order));}catch{}}
+function readLastOrder(){
+ try{
+  const order=JSON.parse(localStorage.getItem(LAST_ORDER_KEY)||'null');
+  if(!Number.isFinite(Date.parse(order?.date))||!Array.isArray(order.items))return null;
+  const items=order.items.filter(i=>typeof i?.code==='string'&&Array.isArray(i.lines));
+  return items.some(i=>catalog.products.some(p=>p.code===i.code))?{date:order.date,items}:null;
+ }catch{return null;}
+}
+function updateReorder(){
+ const order=!selectedCodes.size&&!$('#portraits').hidden?readLastOrder():null;
+ $('#reorderNote').hidden=!order;
+ if(!order)return;
+ const pieces=order.items.reduce((n,i)=>n+i.lines.reduce((m,l)=>m+(Number(l?.quantity)||0),0),0),count=order.items.length;
+ $('#reorderText').textContent='Your last order: '+new Date(order.date).toLocaleDateString(document.documentElement.lang==='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',year:'numeric'})+' · '+count+(count===1?' style':' styles')+', '+pieces+(pieces===1?' piece':' pieces');
+}
+function reorder(){
+ const order=readLastOrder();
+ if(!order)return;
+ const gone=[],changed=[];
+ for(const item of order.items){
+  const product=catalog.products.find(p=>p.code===item.code);
+  if(!product){gone.push(item.code);continue;}
+  const lines=item.lines.flatMap(l=>{
+   const color=product.colors.find(c=>roColor(c)===l?.color),sizeOk=!l?.size||!product.sizes?.length||product.sizes.includes(l.size);
+   return color&&sizeOk?[cleanRequestLine(product,{color,size:l.size||undefined,quantity:l.quantity})]:[];
+  });
+  if(lines.length<item.lines.length)changed.push(product.code);
+  selectedCodes.add(product.code);
+  requestDetails.set(product.code,lines.length?lines:[cleanRequestLine(product)]);
+ }
+ updateSelection();
+ $('#reviewSelection').click();
+ $('#reorderResult').textContent='Your last order is in your bag. Check or change the quantities, then send it.'+(gone.length?' No longer in the catalogue: '+gone.join(', ')+'.':'')+(changed.length?' Please choose the colour or size again for: '+changed.join(', ')+'.':'');
+ $('#reorderResult').hidden=false;
+}
+$('#reorderButton').onclick=reorder;
+$('#reorderForget').onclick=()=>{try{localStorage.removeItem(LAST_ORDER_KEY);}catch{}updateReorder();};
+$('#selectionDialog').addEventListener('close',()=>{$('#reorderResult').hidden=true;});
 $('#selectionClear').onclick=()=>{if(!confirm('Remove all products from your bag?'))return;selectedCodes.clear();requestDetails.clear();updateSelection();$('#selectionStatus').textContent='Your selection has been cleared.';};
 $('#selectionSend').onclick=()=>{const products=selectedProducts();if(products.length&&validateRequest())openWhatsApp(products);};
 

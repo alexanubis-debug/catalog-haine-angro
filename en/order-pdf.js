@@ -105,10 +105,10 @@
    const url=new URL('/comanda.html',location.href);url.hash='v1.'+encoded;
    if(url.href.length>18000)throw Error('This order is too large for one WhatsApp link. Please split it into two orders.');
    if(current!==job)return;
-   prepared={url:url.href,rows,person,id,created};ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' pieces · Your order link is ready.';
+   prepared={url:url.href,rows,person,id,created};const snapshot=orderSnapshot();ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' pieces · Your order link is ready.';
    $('#orderRecipientIntro').textContent='Choose a contact, then press “Send” in WhatsApp. The message includes your whole order.';
    $('#orderRecipientFallback').hidden=true;
-   list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Hello '+contact.name+'! I am '+person.name+' ('+person.phone+'). My AJ Paris order, '+id+':\n'+url.href+'\nPlease confirm availability.');return a;}));
+   list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.onclick=()=>saveLastOrder(snapshot);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Hello '+contact.name+'! I am '+person.name+' ('+person.phone+'). My AJ Paris order, '+id+':\n'+url.href+'\nPlease confirm availability.');return a;}));
    dialog.showModal();document.body.style.overflow='hidden';
   }catch(error){if(current===job)status.textContent=error.message||'The link could not be prepared. Please try again.';}
   finally{if(current===job){create.disabled=false;create.textContent='Continue on WhatsApp →';}}

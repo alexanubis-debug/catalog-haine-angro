@@ -105,10 +105,10 @@
    const url=new URL('/comanda.html',location.href);url.hash='v1.'+encoded;
    if(url.href.length>18000)throw Error('Comanda este prea mare pentru un singur link WhatsApp. Împarte selecția în două comenzi.');
    if(current!==job)return;
-   prepared={url:url.href,rows,person,id,created};ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' bucăți · Linkul comenzii este gata.';
+   prepared={url:url.href,rows,person,id,created};const snapshot=orderSnapshot();ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' bucăți · Linkul comenzii este gata.';
    $('#orderRecipientIntro').textContent='Alege un contact, apoi apasă „Trimite” în WhatsApp. Mesajul include întreaga comandă.';
    $('#orderRecipientFallback').hidden=true;
-   list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Bună, '+contact.name+'! Sunt '+person.name+' ('+person.phone+'). Comanda mea AJ Paris, '+id+':\n'+url.href+'\nTe rog să confirmi disponibilitatea.');return a;}));
+   list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.onclick=()=>saveLastOrder(snapshot);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Bună, '+contact.name+'! Sunt '+person.name+' ('+person.phone+'). Comanda mea AJ Paris, '+id+':\n'+url.href+'\nTe rog să confirmi disponibilitatea.');return a;}));
    dialog.showModal();document.body.style.overflow='hidden';
   }catch(error){if(current===job)status.textContent=error.message||'Linkul nu a putut fi pregătit. Reîncearcă.';}
   finally{if(current===job){create.disabled=false;create.textContent='Continuă pe WhatsApp →';}}

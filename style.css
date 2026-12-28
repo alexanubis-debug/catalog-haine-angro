@@ -745,3 +745,7 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 #menuDialog .language-link{display:block;padding:14px 0;color:var(--ink)}
 .language-hint{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;background:var(--paper);color:var(--ink);font:400 14px/1.4 Jost,sans-serif;border-bottom:1px solid var(--line)}
 .language-hint[hidden]{display:none}.language-hint button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}
+.reorder-note{background:var(--paper)}.reorder-note p{font-size:13px}.reorder-note>div{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#reorderButton{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);font:inherit;font-size:14px;cursor:pointer}
+#reorderForget{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:14px;cursor:pointer}
+.reorder-result{margin:12px 0;padding:12px 14px;background:var(--paper);font-size:14px;line-height:1.5}

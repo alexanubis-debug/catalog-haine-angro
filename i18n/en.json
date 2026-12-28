@@ -220,7 +220,13 @@
   "Vă dorim sărbători pline de magie, sănătate și un&nbsp;2027 cu bucurii, prosperitate și succes!": "We wish you a magical holiday season and a healthy, joyful and successful&nbsp;2027!",
   "Cu drag, echipa AJ PARIS": "With love, the AJ PARIS team",
   "Urare de sărbători": "Holiday greeting",
-  "Închide urarea": "Close greeting"
+  "Închide urarea": "Close greeting",
+  "Ultima ta comandă: ": "Your last order: ",
+  "Am pus în coș ultima comandă. Verifică și schimbă cantitățile, apoi trimite.": "Your last order is in your bag. Check or change the quantities, then send it.",
+  " Nu mai sunt în catalog: ": " No longer in the catalogue: ",
+  " Alege din nou culoarea sau mărimea la: ": " Please choose the colour or size again for: ",
+  "Comandă din nou": "Order again",
+  "Șterge ultima comandă de pe acest dispozitiv": "Remove the last order from this device"
  },
  "categories": {
   "Compleuri": "Sets",
