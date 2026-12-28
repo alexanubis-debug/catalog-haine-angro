@@ -45,3 +45,15 @@ test('catalog WhatsApp links do not add a quantity', () => {
   const {rows} = parse('A-86952\nhttps://example.org/?produs=A-86952\nVarianta 1: culoare negru; mărime TU; cantitate dorită 2\nVarianta 2: culoare verde; mărime TU; cantitate dorită 3');
   assert.deepEqual(rows.map(row=>row.qty),[2,3]);
 });
+
+test('linkurile /p/COD/ se citesc la fel ca ?produs=COD', () => {
+  const base = 'https://www.ajparisfashion.ro/';
+  for (const p of products) {
+    const order = url => `- ${p.code}\n${url}\n  Varianta 1: culoare ${p.colors[0]}; mărime de confirmat; cantitate dorită 2`;
+    for (const text of [order, url => url]) {
+      const before = parse(text(base + '?produs=' + p.code)), after = parse(text(base + 'p/' + p.code + '/'));
+      assert.deepEqual(after, before);
+      assert.deepEqual(after.products, [p]);
+    }
+  }
+});

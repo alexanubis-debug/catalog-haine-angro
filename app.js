@@ -453,7 +453,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};document.title=data.name+' · Catalog';initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');
@@ -462,7 +462,7 @@ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog
 dialog.addEventListener('close',()=>{if(dialog.open)return;document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';document.title=catalog.name+' · Catalog';const url=new URL(location.href);if(url.searchParams.get('produs')===dialog.dataset.code){url.searchParams.delete('produs');history.replaceState(null,'',url);}});
 
 const whatsappDialog=$('#whatsappDialog');
-function productLink(product){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('produs',product.code);return url.href;}
+function productLink(product){const url=new URL(location.href);url.search='';url.hash='';return new URL('p/'+encodeURIComponent(product.code)+'/',url).href;}
 function priceInquiryMessage(product){return 'Bună! Aș dori prețul pentru modelul '+product.code+' – '+product.name+'. Îmi confirmați și disponibilitatea și condițiile pentru angro?\n'+productLink(product);}
 function openWhatsApp(product,customMessage){
  const cart=$('#contactCart');

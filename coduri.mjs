@@ -25,7 +25,7 @@ export function createMatcher(products) {
 
   function parse(message) {
     const text = normalize(message)
-      .replace(/https?:\/\/[^\s]*[?&]PRODUS=([A-Z\d-]+)/g, ' $1 ')
+      .replace(/https?:\/\/[^\s]*(?:[?&]PRODUS=|\/P\/)([A-Z\d-]+)\/?/g, ' $1 ')
       .replace(/https?:\/\/\S+/g, ' ')
       .replace(/\b(\d{1,3})\s*BUC(?:ATI)?\b/g, '$1 BUC')
       .replace(/\bX(\d{1,3})\b/g, 'X $1')
