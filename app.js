@@ -280,6 +280,8 @@ function restoreFavorites(){
  } catch {}
  updateFavorites();
 }
+// Culorile au alt nume în engleză, deci variantele alese se țin separat pe limbă.
+const REQUEST_DETAILS_KEY='ajparis-request-details'+(document.documentElement.lang==='ro'?'':'-'+document.documentElement.lang);
 let onlyFavorites = false;
 // Modelele dintr-un link ?selectie=COD,COD primit de client; null când se vede tot catalogul.
 let sharedCodes=null;
@@ -376,12 +378,14 @@ const swatchPalette={
  'Roșu':'#ce2e36','Roșu cărămiziu':'#ab4534','Verde':'#28724a','Verde deschis':'#a2c695',
  'Multicolor':'conic-gradient(#db9268,#64887e,#8574a2,#db9268)'
 };
+// Versiunea în engleză păstrează legătura cu numele românești, folosite în comenzi.
+function roColor(color){return catalog.roColors?.[color]||color;}
 function colorPreview(colors){
  const row=el('span',null,'color-preview');
  for(const color of colors){
   const dot=el('span',null,'swatch');
   dot.title=color;
-  for(const part of color.split(' / ')){
+  for(const part of roColor(color).split(' / ')){
    const key=part.replace(/ (floral|melanj)$/,'').replace('Gri-albăstrui','Gri albăstrui');
    const segment=el('span');
    segment.style.background=swatchPalette[key]||'transparent';
@@ -585,11 +589,11 @@ function requestLines(product){
 }
 function persistSelection(){
  window.invalidateOrderPdf?.();
- try{sessionStorage.setItem('ajparis-selection',JSON.stringify([...selectedCodes]));sessionStorage.setItem('ajparis-request-details',JSON.stringify(Object.fromEntries([...selectedCodes].map(code=>[code,requestDetails.get(code)||[]]))));}catch{}
+ try{sessionStorage.setItem('ajparis-selection',JSON.stringify([...selectedCodes]));sessionStorage.setItem(REQUEST_DETAILS_KEY,JSON.stringify(Object.fromEntries([...selectedCodes].map(code=>[code,requestDetails.get(code)||[]]))));}catch{}
 }
 function restoreSelection(){
  try{const saved=JSON.parse(sessionStorage.getItem('ajparis-selection')||'[]');if(Array.isArray(saved))saved.forEach(code=>{if(catalog.products.some(p=>p.code===code))selectedCodes.add(code);});}catch{}
- let details;try{details=JSON.parse(sessionStorage.getItem('ajparis-request-details')||'{}');}catch{}
+ let details;try{details=JSON.parse(sessionStorage.getItem(REQUEST_DETAILS_KEY)||'{}');}catch{}
  for(const product of selectedProducts()){const lines=details?.[product.code];requestDetails.set(product.code,Array.isArray(lines)&&lines.length?lines.map(line=>cleanRequestLine(product,line)):[cleanRequestLine(product)]);}
 }
 function selectedProducts(){return [...selectedCodes].map(code=>catalog.products.find(p=>p.code===code)).filter(Boolean);}
@@ -971,7 +975,7 @@ function validateRequest(){
  return true;
 }
 function selectionMessage(products){
- const lines=products.map(product=>'- '+product.code+'\n'+productLink(product)+'\n'+orderRequestLines(product).map((line,index)=>'  Varianta '+(index+1)+': culoare '+(line.color||'de confirmat')+'; mărime '+(line.size?(line.size==='TU'?'Talie universală (TU)':line.size).replace(/[\r\n\t]+/g,' '):'de confirmat')+'; cantitate dorită '+(line.quantity?String(Number(line.quantity)):'de precizat')).join('\n'));
+ const lines=products.map(product=>'- '+product.code+'\n'+productLink(product)+'\n'+orderRequestLines(product).map((line,index)=>'  Varianta '+(index+1)+': culoare '+(roColor(line.color)||'de confirmat')+'; mărime '+(line.size?(line.size==='TU'?'Talie universală (TU)':line.size).replace(/[\r\n\t]+/g,' '):'de confirmat')+'; cantitate dorită '+(line.quantity?String(Number(line.quantity)):'de precizat')).join('\n'));
  return 'Bună! Mă interesează următoarele modele pentru angro:\n'+lines.join('\n')+'\nÎmi comunicați prețurile și îmi confirmați disponibilitatea variantelor și cantităților solicitate, precum și condițiile pentru angro?';
 }
 function filterValues(){return {size:$('#filterSize').value,color:$('#filterColor').value,newOnly:$('#filterNew').checked};}

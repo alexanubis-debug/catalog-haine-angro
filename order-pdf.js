@@ -12,12 +12,12 @@
  $('#orderCustomerForm').onsubmit=e=>{e.preventDefault();prepare();};
  function loadScript(){return new Promise((resolve,reject)=>{
   if(window.jspdf?.jsPDF){resolve();return;}
-  const script=document.createElement('script');script.src='assets/vendor/jspdf-4.2.1.umd.min.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Biblioteca PDF nu s-a încărcat. Reîncearcă.'));};document.head.append(script);
+  const script=document.createElement('script');script.src='/assets/vendor/jspdf-4.2.1.umd.min.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Biblioteca PDF nu s-a încărcat. Reîncearcă.'));};document.head.append(script);
  });}
  async function getBytes(path){const response=await fetch(path);if(!response.ok)throw Error('Fontul documentului nu s-a încărcat. Reîncearcă.');return new Uint8Array(await response.arrayBuffer());}
  function base64(bytes){let value='';for(let i=0;i<bytes.length;i+=8192)value+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(value);}
  function loadAssets(){
-  if(!assetsPromise)assetsPromise=Promise.all([loadScript(),getBytes('assets/fonts/DejaVuSans.ttf'),getBytes('assets/fonts/DejaVuSans-Bold.ttf')]).then(([,regular,bold])=>({regular:base64(regular),bold:base64(bold)})).catch(error=>{assetsPromise=null;throw error;});
+  if(!assetsPromise)assetsPromise=Promise.all([loadScript(),getBytes('/assets/fonts/DejaVuSans.ttf'),getBytes('/assets/fonts/DejaVuSans-Bold.ttf')]).then(([,regular,bold])=>({regular:base64(regular),bold:base64(bold)})).catch(error=>{assetsPromise=null;throw error;});
   return assetsPromise;
  }
  function readImage(source){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('O fotografie nu s-a încărcat. Reîncearcă înainte de a trimite comanda.'));img.src=source;});}
@@ -29,11 +29,13 @@
   return canvas.toDataURL('image/jpeg',0.88);
  }
  function dateParts(date){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));}
+ // Echipa primește comanda în română și când clientul folosește catalogul în engleză.
+ function romanian(product){return product.roName?{...product,name:product.roName,colors:product.colors.map(roColor)}:product;}
  function rowsForOrder(){
-  const rows=[];for(const product of selectedProducts())for(const line of orderRequestLines(product))rows.push({product,source:line.image||product.image,color:line.color||'De confirmat',size:line.size?(line.size==='TU'?'Talie universală (TU)':line.size):'De confirmat',quantity:Number(line.quantity)});return rows;
+  const rows=[];for(const product of selectedProducts())for(const line of orderRequestLines(product))rows.push({product:romanian(product),source:line.image||product.image,color:roColor(line.color)||'De confirmat',size:line.size?(line.size==='TU'?'Talie universală (TU)':line.size):'De confirmat',quantity:Number(line.quantity)});return rows;
  }
  async function makePdf(rows,person,id,created){
-  const fonts=await loadAssets(),images=new Map(),logoImage=await readImage('assets/ajparis-wordmark.svg?v=73');
+  const fonts=await loadAssets(),images=new Map(),logoImage=await readImage('/assets/ajparis-wordmark.svg?v=73');
   const logoCanvas=document.createElement('canvas');logoCanvas.width=1200;logoCanvas.height=Math.round(1200*logoImage.naturalHeight/logoImage.naturalWidth);logoCanvas.getContext('2d').drawImage(logoImage,0,0,logoCanvas.width,logoCanvas.height);const logo=logoCanvas.toDataURL('image/png');
   // Limit simultaneous decoding to keep large mobile selections responsive.
   const unique=[...new Map(rows.map(row=>[row.source,row])).values()];let cursor=0;
@@ -97,10 +99,10 @@
   const current=++job,person=customer(),created=new Date(),id='AJ-'+crypto.randomUUID().slice(0,8).toUpperCase();
   create.disabled=true;create.textContent='Se pregătește linkul…';
   try{
-   const data={v:1,id,date:created.toISOString(),name:person.name,phone:person.phone,rows:rows.map(r=>[r.product.code,r.product.name,r.color,r.size,r.quantity,r.source,r.product.media?.[r.source]?.frame||''])};
+   const data={v:1,id,date:created.toISOString(),name:person.name,phone:person.phone,rows:rows.map(r=>[r.product.code,r.product.name,r.color,r.size,r.quantity,r.source.replace(/^\//,''),r.product.media?.[r.source]?.frame||''])};
    const packed=await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
    const encoded=base64(new Uint8Array(packed)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-   const url=new URL('comanda.html',location.href);url.hash='v1.'+encoded;
+   const url=new URL('/comanda.html',location.href);url.hash='v1.'+encoded;
    if(url.href.length>18000)throw Error('Comanda este prea mare pentru un singur link WhatsApp. Împarte selecția în două comenzi.');
    if(current!==job)return;
    prepared={url:url.href,rows,person,id,created};ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' bucăți · Linkul comenzii este gata.';

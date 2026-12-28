@@ -2,7 +2,7 @@ name: Actualizează paginile de produs
 on:
   push:
     branches: [main]
-    paths: [catalog.json, scripts/build-seo.mjs, .github/workflows/pagini-produs.yml]
+    paths: [catalog.json, index.html, app.js, order-pdf.js, holiday-2027.js, 'i18n/**', 'scripts/build-*.mjs', .github/workflows/pagini-produs.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A p categorie sitemap.xml robots.txt
+          git add -A p categorie en sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "Paginile sunt deja la zi."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

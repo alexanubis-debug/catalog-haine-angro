@@ -1,0 +1,118 @@
+// Orders travel as a self-contained link; no file attachment or external storage.
+(()=>{
+ const $=s=>document.querySelector(s),create=$('#orderPdfCreate'),ready=$('#orderPdfReady'),status=$('#orderPdfStatus'),download=$('#orderPdfDownload'),dialog=$('#orderRecipientDialog'),list=$('#orderRecipientList');
+ let prepared=null,job=0,assetsPromise;
+ const contacts=[...document.querySelectorAll('#whatsappDialog .contact-list a')].map(a=>({name:a.querySelector('strong').textContent,phone:a.dataset.phone,display:a.querySelector('span').textContent}));
+ const customer=()=>({name:$('#orderCustomerName').value.trim(),phone:$('#orderCustomerPhone').value.trim(),address:'',notes:''});
+ function clear(){job++;prepared=null;ready.hidden=true;$('#orderLinkPreview').removeAttribute('href');status.textContent='';create.disabled=false;create.textContent='Continue on WhatsApp →';if(dialog.open)dialog.close();}
+ window.invalidateOrderPdf=clear;
+ $('#orderRecipientClose').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';});
+ for(const id of ['Name','Phone'])$('#orderCustomer'+id).addEventListener('input',clear);
+ $('#orderCustomerForm').onsubmit=e=>{e.preventDefault();prepare();};
+ function loadScript(){return new Promise((resolve,reject)=>{
+  if(window.jspdf?.jsPDF){resolve();return;}
+  const script=document.createElement('script');script.src='/assets/vendor/jspdf-4.2.1.umd.min.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('The PDF tool did not load. Please try again.'));};document.head.append(script);
+ });}
+ async function getBytes(path){const response=await fetch(path);if(!response.ok)throw Error('The document font did not load. Please try again.');return new Uint8Array(await response.arrayBuffer());}
+ function base64(bytes){let value='';for(let i=0;i<bytes.length;i+=8192)value+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(value);}
+ function loadAssets(){
+  if(!assetsPromise)assetsPromise=Promise.all([loadScript(),getBytes('/assets/fonts/DejaVuSans.ttf'),getBytes('/assets/fonts/DejaVuSans-Bold.ttf')]).then(([,regular,bold])=>({regular:base64(regular),bold:base64(bold)})).catch(error=>{assetsPromise=null;throw error;});
+  return assetsPromise;
+ }
+ function readImage(source){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('A photo did not load. Please try again before sending your order.'));img.src=source;});}
+ async function thumbnail(product,source){
+  const metadata=product.media?.[source],img=await readImage(metadata?.card||source.split('#')[0]);
+  const canvas=document.createElement('canvas');canvas.width=192;canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,192,256);
+  const frame=metadata?.frame,width=img.naturalWidth/(frame?2:1),height=img.naturalHeight,x=frame==='right'?width:0,scale=Math.min(192/width,256/height),w=width*scale,h=height*scale;
+  ctx.drawImage(img,x,0,width,height,(192-w)/2,(256-h)/2,w,h);
+  return canvas.toDataURL('image/jpeg',0.88);
+ }
+ function dateParts(date){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));}
+ // Echipa primește comanda în română și când clientul folosește catalogul în engleză.
+ function romanian(product){return product.roName?{...product,name:product.roName,colors:product.colors.map(roColor)}:product;}
+ function rowsForOrder(){
+  const rows=[];for(const product of selectedProducts())for(const line of orderRequestLines(product))rows.push({product:romanian(product),source:line.image||product.image,color:roColor(line.color)||'De confirmat',size:line.size?(line.size==='TU'?'Talie universală (TU)':line.size):'De confirmat',quantity:Number(line.quantity)});return rows;
+ }
+ async function makePdf(rows,person,id,created){
+  const fonts=await loadAssets(),images=new Map(),logoImage=await readImage('/assets/ajparis-wordmark.svg?v=73');
+  const logoCanvas=document.createElement('canvas');logoCanvas.width=1200;logoCanvas.height=Math.round(1200*logoImage.naturalHeight/logoImage.naturalWidth);logoCanvas.getContext('2d').drawImage(logoImage,0,0,logoCanvas.width,logoCanvas.height);const logo=logoCanvas.toDataURL('image/png');
+  // Limit simultaneous decoding to keep large mobile selections responsive.
+  const unique=[...new Map(rows.map(row=>[row.source,row])).values()];let cursor=0;
+  await Promise.all(Array.from({length:Math.min(3,unique.length)},async()=>{while(cursor<unique.length){const row=unique[cursor++];images.set(row.source,await thumbnail(row.product,row.source));}}));
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true,putOnlyUsedFonts:true});
+  doc.addFileToVFS('AJ-Regular.ttf',fonts.regular);doc.addFont('AJ-Regular.ttf','AJ','normal');doc.addFileToVFS('AJ-Bold.ttf',fonts.bold);doc.addFont('AJ-Bold.ttf','AJ','bold');
+  doc.setProperties({title:'Comandă '+id,subject:'Comandă client AJ Paris Fashion',author:'AJ Paris Fashion'});
+  const date=dateParts(created),day=date.day+'.'+date.month+'.'+date.year,margin=14,right=196,width=182,bottom=276;
+  const widths=[22,43,32,36,17,32],xs=[margin];widths.forEach(w=>xs.push(xs.at(-1)+w));
+  const text=(value,x,y,size=9,bold=false)=>{doc.setFont('AJ',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(35,33,40);doc.text(Array.isArray(value)?value:String(value),x,y);};
+  const lines=(value,w,size=9)=>{doc.setFont('AJ','normal');doc.setFontSize(size);return doc.splitTextToSize(String(value),w);};
+  let y=0;
+  function pageHeader(first){
+   doc.addImage(logo,'PNG',margin,10,52,52*logoCanvas.height/logoCanvas.width);doc.setDrawColor(115,87,190);doc.setLineWidth(0.55);doc.line(margin,34,right,34);
+   text(first?'COMANDĂ CLIENT':'COMANDĂ CLIENT · continuare',margin,44,17,true);doc.setFont('AJ','normal');doc.setFontSize(8);text(id,right-doc.getTextWidth(id),52,8);text('Data: '+day,margin,52,8);
+   if(first){
+    let rowY=61;
+    for(const [label,value] of [['Client',person.name||'De confirmat'],['Telefon',person.phone],['Livrare',person.address]].filter(([,value])=>value)){
+     const content=lines(value,width-28);text(label+':',margin,rowY,9,true);text(content,margin+28,rowY);rowY+=Math.max(6,content.length*4.5+2);
+    }y=rowY+3;
+   }else y=60;
+  }
+  function tableHeader(){
+   doc.setFillColor(242,239,249);doc.rect(margin,y,width,10,'F');doc.setDrawColor(215,211,222);doc.setLineWidth(0.2);doc.rect(margin,y,width,10);
+   ['Poză','Cod produs','Culoare','Mărime','Cant.','Verificat'].forEach((label,i)=>text(label,xs[i]+2,y+6.5,8,true));y+=10;
+  }
+  function nextPage(withTable=true){doc.addPage();pageHeader(false);if(withTable)tableHeader();}
+  pageHeader(true);tableHeader();
+  for(const row of rows){
+   const name=lines(row.product.name,widths[1]-4,7.5),color=lines(row.color,widths[2]-4,8),size=lines(row.size,widths[3]-4,8),qty=lines(row.quantity,widths[4]-4,8);
+   const height=Math.max(29,10+name.length*3.5,8+Math.max(color.length,size.length,qty.length)*4);
+   if(y+height>bottom)nextPage();
+   doc.setDrawColor(220,217,226);doc.setLineWidth(0.2);doc.rect(margin,y,width,height);for(const x of xs.slice(1,-1))doc.line(x,y,x,y+height);
+   doc.addImage(images.get(row.source),'JPEG',xs[0]+3,y+3,16,21.333);
+   text(row.product.code,xs[1]+2,y+7,8.5,true);text(name,xs[1]+2,y+12,7.5);
+   text(color,xs[2]+2,y+8,8);text(size,xs[3]+2,y+8,8);text(qty,xs[4]+2,y+8,8);
+   doc.setDrawColor(100,95,110);doc.rect(xs[5]+12,y+height/2-2,4,4);y+=height;
+  }
+  const total=rows.reduce((sum,row)=>sum+row.quantity,0);
+  if(y+15>bottom)nextPage(false);y+=9;text('TOTAL: '+total+' bucăți',right-65,y,12,true);y+=10;
+  if(person.notes){
+   if(y+13>bottom)nextPage(false);text('Observații',margin,y,10,true);y+=6;
+   for(const line of lines(person.notes,width,9)){if(y+5>bottom)nextPage(false);text(line,margin,y);y+=4.5;}
+   y+=4;
+  }
+  const note='Fotografiile identifică modelul. Culoarea și mărimea sunt cele solicitate în tabel. Disponibilitatea se confirmă separat.';
+  for(const line of lines(note,width,7.5)){if(y+5>bottom)nextPage(false);text(line,margin,y,7.5);y+=4;}
+  const pages=doc.getNumberOfPages();
+  for(let i=1;i<=pages;i++){doc.setPage(i);doc.setDrawColor(220,217,226);doc.line(margin,283,right,283);text('Document pentru verificarea comenzii · Nu este factură',margin,289,7);text(i+' / '+pages,186,289,7);}
+  return doc.output('blob');
+ }
+
+ async function prepare(){
+  clear();if(!selectedProducts().length||!validateRequest())return;
+  for(const p of selectedProducts())if(!orderRequestLines(p).length){status.textContent='Choose at least one colour and a quantity for '+p.code+'.';return;}
+  const rows=rowsForOrder();if(rows.some(r=>!Number.isSafeInteger(r.quantity)||r.quantity<1||(r.product.colors.length&&!r.product.colors.includes(r.color)))){status.textContent='Check the selected colours and quantities.';return;}
+  if(!Number.isSafeInteger(rows.reduce((n,r)=>n+r.quantity,0))){status.textContent='Check the total quantity.';return;}
+  if(!$('#orderCustomerForm').reportValidity())return;
+  if(!customer().name){status.textContent='Enter your name.';$('#orderCustomerName').focus();return;}
+  if(customer().phone.replace(/[^0-9]/g,'').length<7){status.textContent='Enter a valid phone number.';$('#orderCustomerPhone').focus();return;}
+  const current=++job,person=customer(),created=new Date(),id='AJ-'+crypto.randomUUID().slice(0,8).toUpperCase();
+  create.disabled=true;create.textContent='Preparing your link…';
+  try{
+   const data={v:1,id,date:created.toISOString(),name:person.name,phone:person.phone,rows:rows.map(r=>[r.product.code,r.product.name,r.color,r.size,r.quantity,r.source.replace(/^\//,''),r.product.media?.[r.source]?.frame||''])};
+   const packed=await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
+   const encoded=base64(new Uint8Array(packed)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+   const url=new URL('/comanda.html',location.href);url.hash='v1.'+encoded;
+   if(url.href.length>18000)throw Error('This order is too large for one WhatsApp link. Please split it into two orders.');
+   if(current!==job)return;
+   prepared={url:url.href,rows,person,id,created};ready.hidden=false;$('#orderLinkPreview').href=url.href;status.textContent=rows.reduce((n,r)=>n+r.quantity,0)+' pieces · Your order link is ready.';
+   $('#orderRecipientIntro').textContent='Choose a contact, then press “Send” in WhatsApp. The message includes your whole order.';
+   $('#orderRecipientFallback').hidden=true;
+   list.replaceChildren(...contacts.map(contact=>{const a=document.createElement('a');a.className='order-contact-link';a.target='_blank';a.rel='noopener noreferrer';const name=document.createElement('strong'),phone=document.createElement('span');name.textContent=contact.name;phone.textContent=contact.display;a.append(name,phone);a.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent('Hello '+contact.name+'! I am '+person.name+' ('+person.phone+'). My AJ Paris order, '+id+':\n'+url.href+'\nPlease confirm availability.');return a;}));
+   dialog.showModal();document.body.style.overflow='hidden';
+  }catch(error){if(current===job)status.textContent=error.message||'The link could not be prepared. Please try again.';}
+  finally{if(current===job){create.disabled=false;create.textContent='Continue on WhatsApp →';}}
+ }
+ create.onclick=prepare;
+ download.onclick=async()=>{if(!prepared)return;const p=prepared;download.disabled=true;try{const blob=await makePdf(p.rows,p.person,p.id,p.created),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Comanda-'+p.id+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(error){status.textContent=error.message;}finally{download.disabled=false;}};
+})();

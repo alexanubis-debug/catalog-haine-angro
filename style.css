@@ -741,3 +741,7 @@ html[data-theme=dark] .holiday-hours .closed{color:#ffb5ab}
 .selection-share p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 #sharedExit{flex-shrink:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sharedNote{background:var(--paper)}#sharedText{font-size:13px}
+.language-link{padding:10px 0;font-size:14px;text-underline-offset:4px}.paris footer .language-link{flex-basis:100%;text-align:center}
+#menuDialog .language-link{display:block;padding:14px 0;color:var(--ink)}
+.language-hint{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;background:var(--paper);color:var(--ink);font:400 14px/1.4 Jost,sans-serif;border-bottom:1px solid var(--line)}
+.language-hint[hidden]{display:none}.language-hint button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:14px;cursor:pointer}

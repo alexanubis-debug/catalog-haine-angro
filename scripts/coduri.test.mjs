@@ -72,3 +72,12 @@ test('fiecare categorie are pagină, iar subsolul trimite numai la pagini existe
   const listed = links.map(link => (read(link + 'index.html').match(/<li>/g) || []).length);
   assert.equal(listed.reduce((a, b) => a + b, 0), products.length);
 });
+
+test('versiunea în engleză păstrează codurile și trimite echipei culorile în română', () => {
+  const english = JSON.parse(readFileSync(new URL('../en/catalog.json', import.meta.url), 'utf8'));
+  assert.deepEqual(english.products.map(p => p.code), products.map(p => p.code));
+  english.products.forEach((p, i) => {
+    assert.equal(p.roName, products[i].name);
+    assert.deepEqual(p.colors.map(c => english.roColors[c]), products[i].colors);
+  });
+});
