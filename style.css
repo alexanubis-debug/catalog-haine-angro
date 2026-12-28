@@ -688,9 +688,9 @@ body.paris{font-family:Inter,Arial,sans-serif}
 /* A separate layer keeps the snow white when the wordmark is inverted. */
 .aj-winter .brand:has(> .wordmark-logo){position:relative}
 .aj-winter .brand:has(> .wordmark-logo)::after{
-  content:"";position:absolute;inset:0 0 auto;aspect-ratio:745/81;
-  transform:translateY(-40.74%);pointer-events:none;
-  background:url("assets/aj-snow.svg") center/contain no-repeat;
+  content:"";position:absolute;inset:0 0 auto;aspect-ratio:745/128;
+  transform:translateY(-62.5%);pointer-events:none;
+  background:url("assets/aj-snow.svg?v=2") center/contain no-repeat;
   filter:drop-shadow(0 .55px .45px #34597666)
 }
 
@@ -827,3 +827,4 @@ html[data-theme=dark] .season-banner{background:#1b1815;color:#f3ead9;border-col
 }
 /* Atingerile repetate pe butoane nu măresc pagina. */
 button,a,summary{touch-action:manipulation}
+.wholesale{color:#66666c}

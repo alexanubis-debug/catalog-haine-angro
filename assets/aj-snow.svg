@@ -1,21 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -33 745 81">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -80 745 128">
   <defs>
-    <linearGradient id="ice" x2="0" y2="1">
-      <stop stop-color="#fff"/>
-      <stop offset=".48" stop-color="#f6fcff"/>
-      <stop offset=".8" stop-color="#d4e9f4"/>
-      <stop offset="1" stop-color="#aac8dc"/>
-    </linearGradient>
-    <path id="peak" d="M56 31 Q54 26 61 15 Q62 5 69 3 C71 -10 87 -9 89 4 Q97 7 97 17 C106 30 95 36 90 26 Q85 14 80 20 C74 26 73 11 67 22 Q60 37 56 31Z"/>
-    <path id="cap" d="M154 12 Q152 2 163 1 C168 -9 180 -13 189 -6 Q202 -8 205 1 C218 6 209 18 201 15 Q194 12 191 20 C183 32 183 10 172 15 Q155 22 154 12Z"/>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f4fafd"/><stop offset="1" stop-color="#bcd6e5"/></linearGradient>
+    <linearGradient id="red" x1="1" x2="0" y2="1"><stop stop-color="#e0303a"/><stop offset=".6" stop-color="#c3141f"/><stop offset="1" stop-color="#8f0d17"/></linearGradient>
+    <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe5ea"/></linearGradient>
   </defs>
-  <g stroke="#86a8bd" stroke-width="2.8" stroke-linejoin="round" fill="url(#ice)">
-    <use href="#peak"/>
-    <use href="#cap"/>
-    <path d="M253 11 Q250 1 264 0 Q271 -12 286 -8 Q298 -18 312 -7 Q323 -8 331 2 C342 3 348 22 338 23 Q331 24 326 17 Q321 12 315 17 Q310 20 307 14 Q299 11 293 17 C284 27 285 13 277 16 Q254 23 253 11Z"/>
-    <use href="#peak" x="320"/>
-    <path d="M470 12 Q468 0 480 1 Q486 -8 496 -5 C509 -15 516 -9 522 -8 Q536 -10 543 1 Q558 3 555 17 Q551 23 542 17 Q532 11 528 16 C518 23 514 12 508 16 C501 17 502 30 495 24 Q492 12 483 16 Q471 19 470 12Z"/>
-    <use href="#cap" x="430"/>
-    <path d="M659 20 Q659 9 672 5 Q678 -6 690 -5 Q701 -16 713 -7 Q723 -9 730 2 Q742 3 738 21 C732 33 729 15 722 16 Q714 20 710 13 Q698 8 686 15 Q682 18 675 17 Q658 34 659 20Z"/>
+  <!-- Zăpadă așezată pe litere, mai groasă la mijloc și cu margini line. -->
+  <g fill="url(#ice)" stroke="#9dbdd0" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M150 15 C151 5 161 1 171 0 C183 -5 198 -3 206 5 C212 11 210 19 203 18 C197 17 194 13 189 15 C184 17 184 25 179 24 C174 23 174 16 168 15 C161 14 152 21 150 15Z"/>
+    <path d="M250 14 C250 4 262 0 274 -1 C290 -8 314 -7 328 1 C341 6 346 18 339 22 C332 25 327 17 319 16 C311 15 308 20 302 17 C296 14 292 15 288 21 C283 28 279 17 272 16 C264 15 251 22 250 14Z"/>
+    <path d="M371 31 C368 25 376 15 380 8 C384 0 395 0 398 8 C402 15 411 27 407 32 C402 36 399 25 393 22 C388 20 386 29 381 27 C377 26 374 36 371 31Z"/>
+    <path d="M468 14 C468 4 480 0 492 -1 C508 -8 532 -7 545 1 C557 6 560 18 554 21 C547 24 543 17 535 16 C527 15 524 25 518 23 C512 21 512 15 505 15 C498 15 496 21 490 18 C484 15 469 22 468 14Z"/>
+    <path d="M580 15 C581 5 591 1 601 0 C613 -5 628 -3 636 5 C642 11 640 19 633 18 C627 17 624 14 619 15 C613 17 611 23 606 21 C602 19 603 15 597 15 C591 14 582 21 580 15Z"/>
+    <path d="M657 25 C654 12 666 3 680 0 C696 -8 718 -6 730 2 C741 8 742 20 736 24 C730 27 727 18 719 16 C712 14 708 19 702 16 C694 12 686 15 681 19 C675 24 674 19 668 23 C664 27 659 31 657 25Z"/>
+  </g>
+  <!-- Căciulița de pe primul A. -->
+  <g transform="translate(75 13) rotate(-7) scale(1.08)">
+    <path d="M37 -7 C37 -38 18 -64 -8 -63 C-34 -62 -50 -42 -54 -20 C-46 -31 -38 -36 -29 -34 C-35 -26 -37 -16 -37 -7Z" fill="url(#red)"/>
+    <path d="M-29 -34 C-22 -39 -14 -41 -6 -40" fill="none" stroke="#7d0a13" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <g fill="url(#fur)" stroke="#b9c4cc" stroke-width="1.6">
+      <circle cx="-54" cy="-13" r="10.5"/>
+      <path d="M-40 6 C-49 3 -48 -11 -38 -12 C-32 -18 -24 -13 -20 -15 C-13 -19 -6 -14 0 -16 C7 -19 13 -14 20 -15 C26 -17 32 -16 37 -12 C48 -11 49 3 40 6 C33 10 26 6 20 8 C12 11 6 7 0 8 C-7 10 -13 7 -20 8 C-27 10 -34 9 -40 6Z"/>
+    </g>
   </g>
 </svg>

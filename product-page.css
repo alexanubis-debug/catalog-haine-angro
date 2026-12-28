@@ -18,3 +18,4 @@ li .muted{display:block}
 @media(max-width:700px){.cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.actions .button{width:100%}}
 header{position:relative}.lang{position:absolute;right:16px;top:50%;translate:0 -50%;display:flex;font-size:13px}.lang>*{display:grid;place-items:center;min-width:34px;height:44px;text-decoration:none;opacity:.65}.lang [aria-current]{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:400px){header img{width:128px;height:auto}}
+.category{display:block}

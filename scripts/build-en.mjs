@@ -36,7 +36,7 @@ export function buildEnglish(catalog) {
     .replace(/>([^<>]+)</g, (all, text) => { const key = text.trim(); return ui[key] ? '>' + text.replace(key, () => ui[key]) + '<' : all; })
     .replace(/(aria-label|title|placeholder|content)="([^"]+)"/g, (all, name, text) => ui[text] ? `${name}="${ui[text].replace(/"/g, '&quot;')}"` : all);
 
-  const switcher = '<nav class="language-switch" aria-label="Language"><a href="../" lang="ro" hreflang="ro" aria-label="Română">RO</a><span lang="en" aria-current="true">EN</span></nav>';
+  const switcher = '<nav class="language-switch" aria-label="Language"><a href="../" lang="ro" hreflang="ro" aria-label="RO – Română">RO</a><span lang="en" aria-current="true">EN</span></nav>';
   let index = read('index.html').replace(/<!--limba-->[\s\S]*?<!--\/limba-->/, '<!--limba-->' + switcher + '<!--/limba-->');
   index = markup(index).replace('<html lang="ro">', '<html lang="en">').replace('content="ro_RO"', 'content="en_GB"')
     .replace(/(rel="canonical" href|property="og:url" content)="([^"]+)"/g, '$1="$2en/"')

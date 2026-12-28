@@ -48,7 +48,7 @@ function shell(L,urls,{title,description,ogTitle,ogDescription,image,imageAlt,da
  const depth=urls[L.lang].split('/').length-1,root='../'.repeat(depth),url=BASE+urls[L.lang];
  const link=(target)=>root+target;
  return `<!doctype html>
-<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<html lang="${L.lang}"><head><meta charset="utf-8"><script>if(location.protocol==='http:'&&/ajparisfashion\\.ro$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script><link rel="icon" href="/assets/icon-48.png" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -58,8 +58,8 @@ function shell(L,urls,{title,description,ogTitle,ogDescription,image,imageAlt,da
 <meta property="og:url" content="${url}"><meta property="og:image" content="${esc(BASE+image.replace(/^\//,''))}"><meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json(data)}</script>
-<link rel="stylesheet" href="${root}product-page.css"></head>
-<body><header><a href="${link(L.home)||'./'}"><img src="${root}assets/ajparis-wordmark.webp" alt="AJ Paris Fashion" width="168" height="62"></a><nav class="lang" aria-label="${L.language}">${['ro','en'].map(l=>l===L.lang?`<span lang="${l}" aria-current="true">${l.toUpperCase()}</span>`:`<a href="${link(urls[l])}" lang="${l}" hreflang="${l}" aria-label="${l==='ro'?'Română':'English'}">${l.toUpperCase()}</a>`).join('')}</nav></header>
+<link rel="stylesheet" href="${root}product-page.css?v=2"></head>
+<body><header><a href="${link(L.home)||'./'}"><img src="${root}assets/ajparis-wordmark.webp" alt="AJ Paris Fashion" width="168" height="62"></a><nav class="lang" aria-label="${L.language}">${['ro','en'].map(l=>l===L.lang?`<span lang="${l}" aria-current="true">${l.toUpperCase()}</span>`:`<a href="${link(urls[l])}" lang="${l}" hreflang="${l}" aria-label="${l==='ro'?'RO – Română':'EN – English'}">${l.toUpperCase()}</a>`).join('')}</nav></header>
 ${nav(link)}
 ${body(link)}
 <footer>AJ PARIS FASHION SRL · Dragonul Roșu 1, Stand 84–85, ${L.city} · <a href="tel:+40722212459">0722 212 459</a></footer></body></html>
@@ -79,9 +79,9 @@ function categoryPage(L,i){
  return shell(L,urls,{title:`${title} ${L.city} · AJ Paris Fashion`,description:title+': '+intro,ogTitle:title,ogDescription:intro,image:items[0].media[items[0].image].card,imageAlt:items[0].name,
   data:[crumbs([[L.catalog,BASE+L.home],[c,url]]),list],
   nav:link=>`<nav class="cats" aria-label="${L.categoriesLabel}"><a href="${link(L.home)}">${L.all}</a>${L.categories.map((o,n)=>`<a href="${link(pair.category(n)[L.lang])}"${o===c?' aria-current="page"':''}>${esc(o)}</a>`).join('')}</nav>`,
-  body:link=>`<section class="category"><h1>${esc(title)}</h1><p>${esc(intro)}</p>
+  body:link=>`<main class="category"><h1>${esc(title)}</h1><p>${esc(intro)}</p>
 <div class="actions"><a class="button" href="${link(L.home)}?categorie=${slug(c)}">${L.filter}</a><a class="button light" href="${esc(whatsapp(L.askCategory(c)+'\n'+url))}" rel="noopener">${L.ask}</a></div>
-<ul>${items.map((p,n)=>tile(L,link,p,n>3)).join('')}</ul></section>`});
+<ul>${items.map((p,n)=>tile(L,link,p,n>3)).join('')}</ul></main>`});
 }
 function productPage(L,p){
  const m=p.media[p.image],urls=pair.product(p),url=BASE+urls[L.lang],i=L.categories.indexOf(p.category),category=pair.category(i)[L.lang];
@@ -101,7 +101,7 @@ ${(p.aiImages||[]).includes(p.image)?`<p class="muted">${L.ai}</p>`:''}
 <p>${L.only}</p>
 <a class="button" href="${link(L.home)}?produs=${code(p)}">${L.open}</a>
 <a class="button light" href="${esc(whatsapp(L.askProduct(p)+'\n'+url))}" rel="noopener">${L.price}</a></div></main>
-${related.length?`<section><h2>${esc(p.category)}</h2><ul>${related.map(q=>tile(L,link,q)).join('')}</ul><p><a href="${link(category)}">${L.seeAll}: ${esc(L.title(p.category))} →</a></p></section>`:''}`});
+${related.length?`<section aria-labelledby="similare"><h2 id="similare">${esc(p.category)}</h2><ul>${related.map(q=>tile(L,link,q)).join('')}</ul><p><a href="${link(category)}">${L.seeAll}: ${esc(L.title(p.category))} →</a></p></section>`:''}`});
 }
 
 for(const dir of ['p','categorie','en/p','en/category'])rmSync(dir,{recursive:true,force:true});

@@ -176,11 +176,11 @@ function similarProducts(p){
 function detail(p,{fromRoute=false,initialPhoto=0}={}){
  hideSuggestions();
  const c=$('#detailContent'),description=el('div',null,'detail-info'),gallery=el('div',null,'gallery'),images=[...new Set([p.image,...(p.images||[])])];let currentIndex=0;
- const thumbnails=el('div',null,'thumbnails'),position=el('span',null,'gallery-position');gallery.tabIndex=0;gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Photos of '+p.code+'; use the left and right arrows to change');position.setAttribute('aria-live','polite');
+ const thumbnails=el('div',null,'thumbnails'),position=el('span',null,'gallery-position');gallery.setAttribute('role','group');gallery.setAttribute('aria-label','Photos of '+p.code+'; use the left and right arrows to change');position.setAttribute('aria-live','polite');
  // Pozele stau una lângă alta și se glisează nativ, sub deget; bara arată poziția.
  const track=el('div',null,'gallery-track'),progress=el('div',null,'gallery-progress'),bar=el('span');progress.append(bar);progress.setAttribute('aria-hidden','true');
  const slides=images.map((source,index)=>galleryPhoto(p,source,index===initialPhoto?'detail':'slide'));
- track.append(...slides);gallery.append(track);gallery.classList.toggle('single',images.length===1);
+ track.tabIndex=0;track.append(...slides);gallery.append(track);gallery.classList.toggle('single',images.length===1);
  function markPhoto(index){
   currentIndex=index;position.textContent=(index+1)+' / '+images.length;
   bar.style.width=100/images.length+'%';bar.style.transform='translateX('+index*100+'%)';
