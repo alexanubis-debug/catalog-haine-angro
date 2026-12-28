@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - run: node scripts/verifica-catalog.mjs
       - run: node scripts/build-seo.mjs
       - name: Salvează paginile și republică site-ul
         env:
