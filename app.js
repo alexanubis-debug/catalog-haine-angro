@@ -303,6 +303,18 @@ for(const link of document.querySelectorAll('.language-switch a'))link.onclick=(
  if(selectedCategory)url.searchParams.set('categorie',selectedCategory===NEW_CATEGORY?'noutati':CATEGORIES.indexOf(selectedCategory));
  link.search=url.search;
 };
+// Bara de categorii se oprește mereu la un cuvânt întreg, lângă „Toate” care stă fix.
+function alignCategoryBar(){
+ const nav=$('#mobileCategories'),tabs=[...nav.children].slice(1);
+ if(!nav.clientWidth||!tabs.length)return;
+ nav.style.setProperty('--tail','0px');
+ const start=tabs[0].offsetLeft,max=nav.scrollWidth-nav.clientWidth;
+ const stop=tabs.map(tab=>tab.offsetLeft-start).find(left=>left>=max-1);
+ nav.style.setProperty('--tail',Math.max(0,(stop??max)-max)+'px');
+ nav.style.scrollPaddingLeft=start-nav.offsetLeft+'px';
+}
+window.addEventListener('resize',alignCategoryBar);
+document.fonts?.ready.then(alignCategoryBar);
 function openCollection(category){
  onlyFavorites=false;updateFavorites();
  selectedCategory=category;leaveSharedSelection();
@@ -314,6 +326,7 @@ function openCollection(category){
  window.scrollTo({top:0,behavior:'instant'});
  $('#collectionTitle').focus({preventScroll:true});
  const nav=$('#mobileCategories'),active=nav.querySelector('[aria-pressed=true]');
+ alignCategoryBar();
  if(active&&nav.clientWidth){
   // Keep the preceding tab fully visible beside the pinned All tab.
   const previous=active.previousElementSibling;

@@ -818,3 +818,12 @@ html[data-theme=dark] .season-banner{background:#1b1815;color:#f3ead9;border-col
  [data-view=small] .paris .grid,[data-view=small] .paris .grid:not(.category-preview){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
 }
 @media(max-width:760px){[data-view=small] .paris #products .model-meta>:not(.code){display:none}}
+
+/* Bara de categorii pe telefon: fără cuvinte tăiate lângă „Toate”. */
+@media(max-width:1099px){
+ #mobileCategories{scroll-snap-type:x mandatory}
+ #mobileCategories .category-button:not(:first-child){scroll-snap-align:start}
+ #mobileCategories:after{content:"";flex:0 0 var(--tail,0px)}
+}
+/* Atingerile repetate pe butoane nu măresc pagina. */
+button,a,summary{touch-action:manipulation}
