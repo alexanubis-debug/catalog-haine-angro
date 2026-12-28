@@ -185,3 +185,4 @@ Utilizatorul confirmă că deține doar maro. AJ-FOTO-006 afișează exclusiv cu
 - 222 de fotografii originale mari (peste 700 KB) sunt acum WebP la aceeași rezoluție: `assets` a scăzut de la 712 la 298 MB. Fișierele inițiale sunt în ramura `originale-2026-12-28`, care nu se șterge.
 - `comanda.js` recunoaște numele vechi `.png` din linkurile de comenzi trimise înainte de această dată.
 - Lipsa mărimilor nu este o eroare: comerciantul a precizat că unele modele sunt TU (talie universală).
+- De acum, `scripts/optimizeaza-poze.py` comprimă automat originalele PNG/JPG de peste 700 KB la fiecare actualizare a `catalog.json` pe `main` și schimbă numele în catalog. Fișierul inițial rămâne în istoricul Git. Pozele cu transparență sau cele care nu scad cu cel puțin 20% rămân neschimbate.

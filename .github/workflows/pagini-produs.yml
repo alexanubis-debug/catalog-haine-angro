@@ -21,12 +21,14 @@ jobs:
       - name: Optimizează pozele noi
         continue-on-error: true
         run: pip install --quiet --break-system-packages pillow && python3 scripts/optimizeaza-poze.py
+      - name: Verifică din nou, după optimizare
+        run: node scripts/verifica-catalog.mjs
       - run: node scripts/build-seo.mjs
       - name: Salvează paginile și republică site-ul
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A p categorie en sitemap.xml robots.txt catalog.json assets/optimized
+          git add -A p categorie en sitemap.xml robots.txt catalog.json assets
           if git diff --cached --quiet; then echo "Paginile sunt deja la zi."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
