@@ -550,7 +550,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Show '+Math.min(pageSize(),remaining)+' more products →';$('#pageStatus').textContent=products.length?'Showing '+shown+' of '+products.length+' products':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute();openSharedSelection()}).catch(()=>{$('#products').textContent='The catalogue could not be loaded. Please reload the page.'});
+fetch('catalog.json?v=97').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute();openSharedSelection()}).catch(()=>{$('#products').textContent='The catalogue could not be loaded. Please reload the page.'});
 $('#search').addEventListener('input',()=>{if(sharedCodes&&$('#search').value.trim())leaveSharedSelection();render();});$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=pageSize();render(true);});
 const dialog=$('#detail');

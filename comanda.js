@@ -20,6 +20,8 @@
   if(digits.length>=7){const actions=el('div','','customer-actions'),tel=el('a','Sună clientul');tel.href='tel:'+data.phone.replace(/[^+0-9]/g,'');actions.append(tel);details.append(actions);}
   // Pozele optimizate din catalog; dacă modelul nu mai există, rămâne fotografia originală.
   const media={};try{for(const p of (await (await fetch('catalog.json')).json()).products)Object.assign(media,p.media);}catch{}
+  // Comenzile trimise înainte de 28 dec. 2026 rețin numele vechi (.png) al pozelor comprimate în .webp.
+  for(const r of data.rows){const renamed=r[5].replace(/\.(png|jpe?g)(?=#|$)/i,'.webp');if(!media[r[5]]&&media[renamed])r[5]=renamed;}
   const photoFile=(r,size)=>media[r[5]]?.[size]||r[5].split('#')[0];
   const groups=new Map();for(const r of data.rows){const key=JSON.stringify([r[0],r[1]]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
   const modal=document.querySelector('#orderPhotoDialog'),large=document.querySelector('#orderLargePhoto');let opener=null,largeFrame='';

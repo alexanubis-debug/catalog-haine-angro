@@ -179,3 +179,9 @@ Utilizatorul confirmă că deține doar maro. AJ-FOTO-006 afișează exclusiv cu
 - Cardurile ilustrează nuanțele din `colors` prin mostre orientative. Combinațiile separate prin „ / ” sunt afișate într-un singur cerc.
 - „Nou” respectă fereastra existentă de 14 zile de la `addedAt` și opțiunea `isNew: false`.
 - Pentru o revenire confirmată, completați `restockedAt` cu data și ora reală în format ISO 8601 cu fus orar. Eticheta „Revenit în stoc” are prioritate pentru 14 zile și este ascunsă când `inStock` este `false`. Actualizarea unei fotografii nu indică revenirea în stoc.
+
+## 2026-12-28 · Originale comprimate
+
+- 222 de fotografii originale mari (peste 700 KB) sunt acum WebP la aceeași rezoluție: `assets` a scăzut de la 712 la 298 MB. Fișierele inițiale sunt în ramura `originale-2026-12-28`, care nu se șterge.
+- `comanda.js` recunoaște numele vechi `.png` din linkurile de comenzi trimise înainte de această dată.
+- Lipsa mărimilor nu este o eroare: comerciantul a precizat că unele modele sunt TU (talie universală).
