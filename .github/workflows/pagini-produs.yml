@@ -2,7 +2,7 @@ name: Actualizează paginile de produs
 on:
   push:
     branches: [main]
-    paths: [catalog.json, index.html, app.js, order-pdf.js, holiday-2027.js, 'i18n/**', 'scripts/build-*.mjs', scripts/optimizeaza-poze.py, .github/workflows/pagini-produs.yml]
+    paths: [catalog.json, index.html, app.js, order-pdf.js, holiday-2027.js, banner.js, 'i18n/**', 'scripts/build-*.mjs', scripts/optimizeaza-poze.py, .github/workflows/pagini-produs.yml]
   workflow_dispatch:
 permissions:
   contents: write

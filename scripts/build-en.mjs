@@ -51,6 +51,7 @@ export function buildEnglish(catalog) {
     'app.js': script('app.js'),
     'order-pdf.js': script('order-pdf.js', ORDER_IN_ROMANIAN),
     'holiday-2027.js': markup(script('holiday-2027.js')),
+    'banner.js': markup(script('banner.js')),
     'catalog.json': JSON.stringify(english),
   };
   mkdirSync('en', {recursive: true});
@@ -60,5 +61,6 @@ export function buildEnglish(catalog) {
   for (const [, text] of visible.matchAll(/>([^<>]*[ăâîșțĂÂÎȘȚ][^<>]*)</g)) if (!/^Dragonul Roșu/.test(text)) missing.add(text.trim());
   for (const line of files['app.js'].split('\n')) if (!/^\s*\/\/|:'#|:'conic/.test(line))
     for (const [, text] of line.matchAll(/'([^'\\]*[ăâîșțĂÂÎȘȚ][^'\\]*)'/g)) if (!/^Gri.alb/.test(text)) missing.add(text);
+  for (const [, text] of files['banner.js'].matchAll(/>([^<>=]*[ăâîșțĂÂÎȘȚ][^<>=]*)</g)) missing.add(text.trim());
   return {catalog: english, dict, missing: [...missing].filter(text => !/^; (mărime|cantitate)/.test(text))};
 }
