@@ -177,6 +177,15 @@ function detail(p,{fromRoute=false,initialPhoto=0}={}){
  document.title=p.name+' · '+p.code+' · AJ Paris Fashion';
  if(!fromRoute&&new URL(location.href).searchParams.get('produs')!==p.code){const url=new URL(location.href);url.searchParams.set('produs',p.code);history.pushState(null,'',url);}
 }
+// Linkurile ?categorie=rochii vin din paginile categorie/.
+function openCategoryFromLink(){
+ const url=new URL(location.href),wanted=url.searchParams.get('categorie');
+ if(!wanted)return;
+ const slug=name=>name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const category=CATEGORIES.find(name=>slug(name)===wanted);
+ url.searchParams.delete('categorie');history.replaceState(null,'',url);
+ if(category)openCollection(category);
+}
 function syncProductRoute(){
  if(!catalog)return;
  const code=new URL(location.href).searchParams.get('produs'),product=catalog.products.find(p=>p.code===code);
@@ -453,7 +462,7 @@ function render(append=false){
  $('#loadMore').hidden=remaining===0;$('#loadMore').textContent='Vezi încă '+Math.min(PAGE_SIZE,remaining)+' produse →';$('#pageStatus').textContent=products.length?'Afișate '+shown+' din '+products.length+' produse':'';
  if(append&&remaining===0&&batch.length)$('#products').children[start].querySelector('.product')?.focus({preventScroll:true});
 }
-fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
+fetch('catalog.json?v=96').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog={...data,products:discoveryOrder(data.products)};initFilters();restoreFavorites();restoreSelection();buildShowcase();renderCategories();render();updateSelection();openCategoryFromLink();syncProductRoute()}).catch(()=>{$('#products').textContent='Catalogul nu s-a putut încărca. Reîncarcă pagina.'});
 $('#search').addEventListener('input',()=>render());$('#sort').addEventListener('change',()=>render());
 $('#loadMore').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render(true);});
 const dialog=$('#detail');

@@ -64,3 +64,11 @@ test('index.html preîncarcă aceeași versiune de catalog pe care o cere app.js
   assert.ok(version(read('app.js')));
   assert.equal(version(read('index.html')), version(read('app.js')));
 });
+
+test('fiecare categorie are pagină, iar subsolul trimite numai la pagini existente', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const links = [...read('index.html').matchAll(/href="(categorie\/[a-z-]+\/)"/g)].map(m => m[1]);
+  assert.equal(links.length, new Set(products.map(p => p.category)).size);
+  const listed = links.map(link => (read(link + 'index.html').match(/<li>/g) || []).length);
+  assert.equal(listed.reduce((a, b) => a + b, 0), products.length);
+});
