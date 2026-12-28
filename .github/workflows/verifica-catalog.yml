@@ -30,7 +30,7 @@ jobs:
           REZULTAT: ${{ steps.catalog.outcome }}
           TITLU: Catalogul are greșeli de corectat
         run: |
-          alerta=$(gh issue list --state open --author "app/github-actions" --json number,title --jq "map(select(.title == env.TITLU))[0].number // empty")
+          alerta=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" --jq 'map(select(.title == env.TITLU and .user.login == "github-actions[bot]"))[0].number // empty')
           if [ "$REZULTAT" = failure ]; then
             printf '\nVerificat la commitul %s.\n' "$GITHUB_SHA" >> raport.md
             head -c 60000 raport.md > mesaj.md
