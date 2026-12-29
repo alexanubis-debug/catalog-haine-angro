@@ -186,3 +186,8 @@ Utilizatorul confirmă că deține doar maro. AJ-FOTO-006 afișează exclusiv cu
 - `comanda.js` recunoaște numele vechi `.png` din linkurile de comenzi trimise înainte de această dată.
 - Lipsa mărimilor nu este o eroare: comerciantul a precizat că unele modele sunt TU (talie universală).
 - De acum, `scripts/optimizeaza-poze.py` comprimă automat originalele PNG/JPG de peste 700 KB la fiecare actualizare a `catalog.json` pe `main` și schimbă numele în catalog. Fișierul inițial rămâne în istoricul Git. Pozele cu transparență sau cele care nu scad cu cel puțin 20% rămân neschimbate.
+
+## 2026-12-29 · Programul magazinului
+
+- `program.js` arată tot anul dacă magazinul este deschis: luni–sâmbătă 07:00–14:00, duminica închis (confirmat de comerciant). Până pe 4 ianuarie 2027 inclusiv se vede programul de sărbători.
+- Zilele speciale se adaugă în lista `special`, apoi se mărește `program.js?v=` în `index.html` și se rulează `node scripts/build-seo.mjs`.

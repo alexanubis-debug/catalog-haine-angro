@@ -828,3 +828,11 @@ html[data-theme=dark] .season-banner{background:#1b1815;color:#f3ead9;border-col
 /* Atingerile repetate pe butoane nu măresc pagina. */
 button,a,summary{touch-action:manipulation}
 .wholesale{color:#66666c}
+/* Programul obișnuit: o bandă subțire, mai discretă decât cea de sărbători. */
+.holiday-hours.is-regular{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.is-regular .hours-now{font-size:13.5px}.is-regular .hours-more{display:none}
+.is-regular summary{padding:8px 40px}
+.is-regular .hours-now i{background:#c8513b}.is-regular.is-open .hours-now i{background:#23935a}
+.is-regular dt,.is-regular dd{border-top-color:var(--line)}.is-regular .closed{color:#b23a26}
+[data-theme=dark] .is-regular .closed{color:#ffb9aa}
+@media(min-width:700px){.is-regular .hours-more{display:inline;color:inherit;opacity:.75;font-size:13.5px}.is-regular summary{display:flex;justify-content:center;gap:14px}}

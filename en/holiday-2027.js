@@ -1,61 +1,11 @@
-// Sărbători 2026–2027: programul magazinului, sus, și o urare mică, arătată o singură dată.
+// Sărbători 2026–2027: sigla de iarnă și o urare mică, arătată o singură dată. Programul este în program.js.
 (() => {
   // Orele sunt cele din București (iarna, UTC+2).
   const end = Date.parse('2027-01-09T00:00:00+02:00');
-  const hoursEnd = Date.parse('2027-01-05T00:00:00+02:00');
   const seenKey = 'aj-urare-2027';
   if (Date.now() >= end) return;
   document.documentElement.classList.add('aj-winter');
   setTimeout(() => document.documentElement.classList.remove('aj-winter'), Math.min(end - Date.now(), 2147483647));
-
-  // Zilele cu magazinul deschis; în celelalte este închis.
-  const open = {'12-28': [7, 14], '12-29': [7, 14], '12-30': [7, 14], '01-04': [7, 14]};
-  const HOUR = 3600000;
-  const dayKey = time => new Date(time + 2 * HOUR).toISOString().slice(5, 10);
-  function shopStatus(now) {
-    const today = open[dayKey(now)], hour = new Date(now + 2 * HOUR).getUTCHours();
-    if (today && hour >= today[0] && hour < today[1]) return {isOpen: true, label: 'Open now', next: 'Until 14:00'};
-    let next = '';
-    if (today && hour < today[0]) next = 'Opens today at 07:00';
-    else if (open[dayKey(now + 24 * HOUR)]) next = 'Opens tomorrow at 07:00';
-    else if (now < Date.parse('2027-01-04T00:00:00+02:00')) next = 'Opens on 4 January at 07:00';
-    return {isOpen: false, label: 'Closed now', next};
-  }
-
-  if (Date.now() < hoursEnd) {
-    const hours = document.createElement('details');
-    hours.className = 'holiday-hours';
-    hours.innerHTML = `
-      <summary>
-        <span class="hours-now"><i aria-hidden="true"></i><strong></strong> <span class="hours-next"></span></span>
-        <span class="hours-more"><span>Holiday opening hours</span><span class="hours-closed"> · Closed 31 Dec – 3 Jan</span></span>
-      </summary>
-      <div>
-        <p>AJ Paris store · Dragonul Roșu</p>
-        <dl>
-          <dt>28–30 December</dt><dd>07:00–14:00</dd>
-          <dt>31 Dec – 3 Jan</dt><dd class="closed">Closed</dd>
-          <dt>4 January</dt><dd>07:00–14:00</dd>
-        </dl>
-      </div>`;
-    const menuHours = hours.cloneNode(true);
-    const update = () => {
-      const now = Date.now();
-      if (now >= hoursEnd) { clearInterval(timer); hours.remove(); menuHours.remove(); return; }
-      const status = shopStatus(now);
-      for (const box of [hours, menuHours]) {
-        box.classList.toggle('is-open', status.isOpen);
-        box.querySelector('strong').textContent = status.label;
-        box.querySelector('.hours-next').textContent = status.next;
-        box.querySelector('.hours-closed').hidden = now >= Date.parse('2026-12-31T00:00:00+02:00');
-      }
-    };
-    const timer = setInterval(update, 60000);
-    update();
-    window.addEventListener('pageshow', update);
-    document.querySelector('.site-header').after(hours);
-    document.addEventListener('DOMContentLoaded', () => document.querySelector('#menuDialog #categories').before(menuHours), {once: true});
-  }
 
   // Cine vine printr-un link de produs, selecție sau categorie vede direct ce a primit.
   if (/[?&](produs|selectie|categorie)=/.test(location.search)) return;
