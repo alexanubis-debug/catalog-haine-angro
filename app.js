@@ -1148,3 +1148,24 @@ $('#headerBag').onclick=$('#dockBag').onclick=()=>{
 };
 // Pozele deja văzute se păstrează pe dispozitiv (sw.js), ca la revenire să apară imediat.
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+// Un tab rămas deschis de la o versiune mai veche se reîncarcă singur; coșul se păstrează.
+let versionCheckedAt=0;
+async function refreshOldPage(){
+ if(document.visibilityState!=='visible'||Date.now()-versionCheckedAt<300000)return;
+ versionCheckedAt=Date.now();
+ try{
+  const files=page=>[...page.querySelectorAll('script[src],link[rel=stylesheet]')].map(node=>node.getAttribute('src')||node.getAttribute('href')).filter(file=>/\?v=\d+$/.test(file));
+  const response=await fetch(location.pathname+location.search,{cache:'no-cache'});
+  if(!response.ok)return;
+  const current=new Set(files(document)),latest=files(new DOMParser().parseFromString(await response.text(),'text/html')),key=latest.join();
+  if(!latest.length||latest.every(file=>current.has(file)))return;
+  // Nu întrerupe un produs deschis, coșul sau scrisul; încearcă din nou la următoarea revenire.
+  if(document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')){versionCheckedAt=0;return;}
+  // O singură reîncărcare pentru fiecare versiune.
+  if(sessionStorage.getItem('aj-versiune')===key)return;
+  sessionStorage.setItem('aj-versiune',key);
+  location.reload();
+ }catch{}
+}
+document.addEventListener('visibilitychange',refreshOldPage);
+window.addEventListener('pageshow',refreshOldPage);
